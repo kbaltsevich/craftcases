@@ -330,6 +330,11 @@ body.light .fab{background:rgba(255,250,240,.95)}
 .saveTag{font-size:11.5px;color:var(--olive);font-weight:800;opacity:0;transition:.25s;align-self:center}
 .saveTag.show{opacity:1}
 @media(max-width:640px){.fab{left:10px;right:10px;bottom:10px;justify-content:center}.fab .btn{flex:1}.fab .btn.ghost{display:none}}
+#controls .grp>.gt{cursor:pointer;user-select:none;justify-content:flex-start}
+#controls .grp>.gt:after{content:"▾";margin-left:auto;color:var(--mut);font-size:11px;transition:.2s}
+#controls .grp.collapsed>.gt{margin-bottom:0}
+#controls .grp.collapsed>.gt:after{content:"▸"}
+#controls .grp.collapsed>*:not(.gt){display:none!important}
 </style>
 </head>
 <body>
@@ -367,7 +372,8 @@ body.light .fab{background:rgba(255,250,240,.95)}
 <span class="chip">Крой: <b id="chEdge">—</b></span>
 <span class="chip">Внутри: <b id="chDims">—</b></span>
 <span class="chip">Кожа: <b id="chThick">—</b></span>
-<span class="chip">Заготовка: <b id="chBlank">—</b></span>
+<span class="chip">Заготовка (купить): <b id="chBlank">—</b></span>
+<span class="chip">Ваши куски: <b id="chInv">—</b></span>
 <span class="chip">Частей: <b id="chParts">—</b></span>
 <span class="chip">Листов A4: <b id="chSheets">—</b></span>
 <span class="chip">Готовность: <b id="chReady">0/2</b></span>
@@ -387,7 +393,9 @@ body.light .fab{background:rgba(255,250,240,.95)}
 <div class="grp"><div class="gt"><em>00</em> Осталось выбрать</div><div class="ready" id="readyList"></div>
 <div class="row" style="margin-top:11px"><button class="btn ghost sm grow" id="bCustom">Свой размер</button><button class="btn ghost sm" id="resetPick">Сбросить выбор</button></div>
 <div class="row"><button class="btn brass sm grow" id="demoBtn">Демо-образ</button></div>
-<p class="hint">Остальные параметры заданы по умолчанию и запоминаются отдельно для каждой линии.</p></div>
+<div class="row"><select id="presetSel" class="grow" aria-label="Быстрый пресет изделия"><option value="">— Быстрый пресет изделия —</option><option value="macbook_air">MacBook Air 13 · слипкейс с карманом</option><option value="ipad_slip">iPad Pro 11 · слипкейс</option><option value="bifold6">Бифолд на 6 карт + отсек для денег</option><option value="slots_money">Слотовый на 6 карт + деньги</option><option value="ring_a5">Блокнот A5 на 6 кольцах + петля для ручки</option><option value="book_150">Обложка книги 150×220</option></select></div>
+<div class="row"><button class="btn ghost sm grow" id="saveProj">💾 Сохранить проект</button><button class="btn ghost sm grow" id="loadProj">📂 Открыть проект</button><input type="file" id="projFile" accept=".json,application/json" hidden></div>
+<p class="hint">Остальные параметры заданы по умолчанию и запоминаются отдельно для каждой линии. Заголовки групп можно сворачивать кликом.</p></div>
 <div class="grp" id="casePanel"><div class="gt"><em>01</em> Устройство</div>
 <div class="row"><div class="seg grow" id="typeSeg"><button data-type="laptop" class="on">Ноутбуки</button><button data-type="tablet">Планшеты</button><button data-type="ebook">Э-книги</button></div></div>
 <div class="cat"><input id="search" type="text" placeholder="Поиск: air 2015, ipad 2…"><select id="brand"></select></div>
@@ -414,6 +422,7 @@ body.light .fab{background:rgba(255,250,240,.95)}
 <div class="row" style="margin-top:8px"><label style="width:96px">Формат</label><select id="ringFormat" class="grow"><option value="a4">A4 · 210×297</option><option value="a5">A5 · 148×210</option><option value="a6">A6 · 105×148</option><option value="b5">B5 · 176×250</option><option value="b6">B6 · 128×188</option><option value="personal">Personal · 95×171</option><option value="pocket">Pocket · 81×120</option><option value="custom">Свой размер (поля выше)</option></select></div>
 <div class="row"><label style="width:96px">Схема колец</label><select id="ringPreset" class="grow"></select></div>
 <div class="sl"><label>Ø кольца</label><input id="ringD" type="range" min="10" max="45" step="1"><output id="ringDOut"></output></div>
+<div class="row"><label style="width:96px">Картон, мм</label><input id="ringBoard" type="number" min="1" max="3.5" step="0.5" style="width:90px"></div>
 <div class="dims">
 <div class="dim"><label>Колец, шт</label><input id="ringCnt" type="number" min="2" max="6" step="1"></div>
 <div class="dim"><label>Шаг, мм</label><input id="ringSp" type="number" min="5" max="120" step="0.5"></div>
@@ -457,6 +466,8 @@ body.light .fab{background:rgba(255,250,240,.95)}
 <div class="row"><label>Подкладка</label><select id="lining" class="grow"></select></div></div>
 <div class="grp"><div class="gt"><em>06</em> Студия 3D</div>
 <div class="row"><div class="seg grow" id="segView"><button data-view="product" class="on">Изделие</button><button data-view="flat">Заготовка</button><button data-view="layers">Слои</button></div></div>
+<div class="row"><label>Свет</label><select id="lightPreset" class="grow"><option value="studio">Студия</option><option value="day">Дневной</option><option value="warm">Тёплая мастерская</option><option value="night">Контраст</option></select></div>
+<div class="row"><label>Ракурс</label><div class="seg grow" id="camSeg"><button data-cam="hero" class="on">3/4</button><button data-cam="front">Фронт</button><button data-cam="top">Сверху</button><button data-cam="detail">Деталь</button></div></div>
 <div class="sl"><label>Свет · сила</label><input id="light" type="range" min="0.2" max="2.5" step="0.05"><output id="lightOut"></output></div>
 <div class="sl"><label>Свет · угол</label><input id="angle" type="range" min="0" max="360" step="1"><output id="angleOut"></output></div>
 <div class="sl"><label id="openLbl">Клапан</label><input id="open" type="range" min="0" max="180" step="1"><output id="openOut"></output></div>
@@ -570,10 +581,22 @@ body.light .fab{background:rgba(255,250,240,.95)}
 <div class="stats" id="stockSummary"></div>
 <div id="splitWarn"></div>
 <div id="stockMaps" class="stockmaps"></div>
-<ul class="join-list" id="joinList"></ul></div>
+<ul class="join-list" id="joinList"></ul>
+<div id="spliceScheme"></div></div>
 <div class="grid2">
 <div class="paper"><table><thead><tr><th>Формат</th><th>Размер · мм</th><th>По площади</th><th>Раскладка</th><th>Заполнение</th></tr></thead><tbody id="fmtBody"></tbody></table></div>
 <div class="card"><h4 style="font-size:13px;color:var(--brass2);margin-bottom:9px" id="nestTitle">Раскладка</h4><svg id="nestSvg" xmlns="http://www.w3.org/2000/svg"></svg><div class="legend" id="nestLegend"></div></div>
+</div>
+<div class="card" style="margin-top:16px" id="costCard">
+<h4 style="color:var(--brass2);margin-bottom:8px">Калькулятор себестоимости</h4>
+<div class="dims" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+<div class="dim"><label>Кожа, ₽/дм²</label><input id="priceSkin" type="number" min="0" step="1"></div>
+<div class="dim"><label>Работа, ₽/ч</label><input id="priceHour" type="number" min="0" step="10"></div>
+<div class="dim"><label>Фурнитура и расходники, ₽</label><input id="costHw" type="number" min="0" step="10"></div>
+<div class="dim"><label>Наценка, %</label><input id="margin" type="number" min="0" max="500" step="5"></div>
+</div>
+<div id="costOut" class="stats" style="margin-top:12px;margin-bottom:0"></div>
+<p class="hint">Ориентировочный расчёт для мастера: площадь кожи с запасом × цена за дм² + время × ставка + фурнитура, затем наценка.</p>
 </div>
 </section>
 <section id="catalog" class="reveal">
@@ -683,7 +706,7 @@ body.light .fab{background:rgba(255,250,240,.95)}
 </div></div>
 </section>
 </main>
-<footer>Ателье кожаных изделий · чехлы · картхолдеры · обложки для книг · расчёт заготовки · слои выкройки в 3D · штамп и STL · техкарта</footer>
+<footer>Ателье кожаных изделий · чехлы · картхолдеры · обложки книг и блокнотов на кольцах · запасы кожи и раскрой 1:1 · 3D · техкарта · штамп и STL-шаблоны · PWA</footer>
 <div id="printRoot"></div><div id="toasts"></div>
 <div class="fab" id="fabBar" aria-label="Быстрые действия">
 <button class="btn brass sm" id="fabPdf" disabled>PDF · A4</button>
@@ -885,6 +908,14 @@ ch_fan:"Веерные картхолдеры с винт-постом (Ekster-�
 book_cover:"Popov Book Cover · Saddleback Bible Cover · Oberon Design · Paper Republic",
 ring_cover:"Filofax A5/Personal · Moterm · Gillio · Kikki.K · Louis Vuitton Agenda (кольцевые обложки)"
 };
+const PRESETS={
+macbook_air:{family:"case",design:"slip",type:"laptop",brand:"all",model:"MacBook Air 13 M2/M3/M4",A:304.1,B:215,C:11.3,thick:2.2,finish:"crazy",lining:"suede",ease:6,seam:6,pocketCount:1,pocketType:"card",color:"#8a5a2b",picked:{device:true,design:true}},
+ipad_slip:{family:"case",design:"slip",type:"tablet",brand:"all",model:"iPad Pro 11 M4/M5",A:249.7,B:177.5,C:5.3,thick:1.8,finish:"smooth",lining:"suede",ease:5,seam:5,pocketCount:0,color:"#4a2e1c",picked:{device:true,design:true}},
+bifold6:{family:"card",cardDesign:"ch_bifold",cardCount:6,moneySlot:true,cardOrient:"h",passport:false,thick:1.4,lining:"suede",finish:"crazy",color:"#6e2f2a",picked:{device:true,design:true}},
+slots_money:{family:"card",cardDesign:"ch_slots",cardCount:6,moneySlot:true,cardOrient:"h",passport:false,thick:1.4,lining:"none",finish:"smooth",color:"#8a5a2b",picked:{device:true,design:true}},
+ring_a5:{family:"book",bookDesign:"ring_cover",bookW:148,bookH:210,ringPreset:"a5_6",ringD:20,ringCnt:6,ringSp:19,ringGap:51,ringBoard:2,penLoop:true,penDia:14,bookmark:true,thick:1.8,lining:"suede",finish:"smooth",color:"#6e2f2a",bookConfirmed:true,picked:{device:true,design:true}},
+book_150:{family:"book",bookDesign:"book_cover",bookW:150,bookH:220,bookD:25,bookmark:true,thick:1.8,lining:"suede",finish:"smooth",color:"#6e2f2a",bookConfirmed:true,picked:{device:true,design:true}}
+};
 const COLORS=["#4a2e1c","#8a5a2b","#a4713a","#6e2f2a","#26201c","#5c5233","#c9a876","#2e3a4d"];
 const FINISHES=[["crazy","Crazy Horse",1],["smooth","Гладкая",.92],["saffiano","Сафьян",.82]];
 const THREADS=[["cream","Кремовая","#e8d9bd"],["tone","В тон",null],["black","Чёрная","#221a14"],["red","Красная","#b0453a"]];
@@ -902,10 +933,10 @@ cardCount:4,passport:false,passportCount:1,cardOrient:"h",moneySlot:false,bookW:
 design:"",cardDesign:"",pocketCount:0,pocketType:"card",ease:6,seam:6,thick:2.2,color:"#8a5a2b",finish:"crazy",patina:45,thread:"cream",lining:"suede",
 edgeMode:"auto",stock:"a4",stockW:250,stockH:350,stockM:8,split:true,join:8,maxPart:220,waste:15,format:"a4",
 inv:[{id:"i1",name:"A4",w:210,h:297,qty:1}],
-view3d:"product",marks3d:true,open:0,explode:0,light:1.5,angle:35,autoRot:true,fill:true,quality:"high",economy:true,
+view3d:"product",marks3d:true,open:0,explode:0,light:1.5,angle:35,autoRot:true,fill:true,quality:"high",economy:true,lightPreset:"studio",priceSkin:25,priceHour:500,costHw:150,margin:60,
 print:{cal:true,legend:true,hardware:true,glue:true,stitch:true,joins:true,labels:true,mini:true,economy:true},
 picked:{device:false,design:false},dimT:{A:false,B:false,C:false},casePrefs:null,cardPrefs:null,bookPrefs:null,theme:"dark",
-ringPreset:"a5_6",ringD:20,ringCnt:6,ringSp:19,ringGap:51,penLoop:false,penDia:14};
+ringPreset:"a5_6",ringD:20,ringCnt:6,ringSp:19,ringGap:51,ringBoard:2,penLoop:false,penDia:14};
 function sanitize(x){
 const src=(x&&typeof x==="object")?x:{};
 const d=Object.assign({},DEF,src);
@@ -928,11 +959,13 @@ if(!LININGS.some(l=>l[0]===d.lining))d.lining="suede";
 if(["auto","flat","gusset"].indexOf(d.edgeMode)<0)d.edgeMode="auto";
 if(["product","flat","layers"].indexOf(d.view3d)<0)d.view3d="product";
 if(["low","med","high"].indexOf(d.quality)<0)d.quality="high";
+if(["studio","day","warm","night"].indexOf(d.lightPreset)<0)d.lightPreset="studio";
 if(["h","v"].indexOf(d.cardOrient)<0)d.cardOrient="h";
 if(["dark","light"].indexOf(d.theme)<0)d.theme="dark";
 if(!RING_PRESETS[d.ringPreset])d.ringPreset="a5_6";
 d.ringD=clamp(nv(d.ringD,20),10,45);d.ringCnt=clamp(Math.round(nv(d.ringCnt,6)),2,6);
 d.ringSp=clamp(nv(d.ringSp,19),5,120);d.ringGap=clamp(nv(d.ringGap,51),0,200);
+d.ringBoard=clamp(nv(d.ringBoard,2),1,3.5);
 d.penDia=clamp(nv(d.penDia,14),8,22);d.penLoop=!!d.penLoop;
 d.moneySlot=!!d.moneySlot;
 if(Array.isArray(src.inv)&&src.inv.length){
@@ -944,8 +977,9 @@ else if(st)d.inv=[{id:"i1",name:st.name,w:st.w,h:st.h,qty:1}];
 else d.inv=DEF.inv.map(x=>Object.assign({},x));
 }
 if(!/^#[0-9a-f]{6}$/i.test(d.color))d.color=DEF.color;
-const nums=["A","B","C","ease","seam","thick","stockW","stockH","stockM","join","maxPart","waste","open","explode","light","angle","patina","cardCount","passportCount","pocketCount","bookW","bookH","bookD"];
+const nums=["A","B","C","ease","seam","thick","stockW","stockH","stockM","join","maxPart","waste","open","explode","light","angle","patina","cardCount","passportCount","pocketCount","bookW","bookH","bookD","priceSkin","priceHour","costHw","margin"];
 nums.forEach(k=>{d[k]=nv(d[k],DEF[k])});
+d.priceSkin=clamp(d.priceSkin,0,1000000);d.priceHour=clamp(d.priceHour,0,1000000);d.costHw=clamp(d.costHw,0,1000000);d.margin=clamp(d.margin,0,500);
 d.cardCount=clamp(Math.round(d.cardCount),1,14);
 d.passportCount=clamp(Math.round(d.passportCount),1,3);
 d.pocketCount=clamp(Math.round(d.pocketCount),0,4);
@@ -1144,6 +1178,7 @@ return [Q.p[0]+Q.d[0]*t,Q.p[1]+Q.d[1]*t];
 }
 const polyPath=p=>"M"+p.map(pt=>fx(pt[0],2)+","+fx(pt[1],2)).join("L")+"Z";
 function polyLen(p){let l=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];l+=Math.hypot(b[0]-a[0],b[1]-a[1])}return l}
+function polyArea(p){let a=0;for(let i=0;i<p.length;i++){const q=p[i],r=p[(i+1)%p.length];a+=q[0]*r[1]-r[0]*q[1]}return Math.abs(a)/2}
 function dotsAlong(poly,step){
 const out=[];let acc=0;
 for(let i=0;i<poly.length;i++){
@@ -1321,7 +1356,8 @@ const t=S.thick,s=S.seam,P=[];
 const easeW=4,easeH=6,turnIn=18;
 const ringD=clamp(S.ringD,10,45),cnt=clamp(Math.round(S.ringCnt),2,6),sp=Math.max(5,S.ringSp),gap=Math.max(0,S.ringGap);
 const pos=ringPositions(cnt,sp,gap);
-const spine=ringD+8;
+const boardT=clamp(nv(S.ringBoard,2),1,3.5);
+const spine=Math.round((ringD+2*(t+boardT)+4)*10)/10;
 const flapW=clamp(S.bookW*.3,32,64);
 const panelW=S.bookW+easeW,coverH=S.bookH+easeH;
 const WW=2*panelW+spine+2*flapW+2*s;
@@ -1331,12 +1367,13 @@ const folds=[
 mark(x1,0,x1,HH,"клапан левый"),mark(x2,0,x2,HH,"корешок 1"),mark(x3,0,x3,HH,"корешок 2"),mark(x4,0,x4,HH,"клапан правый"),
 mark(0,s+turnIn,WW,s+turnIn,"подгибка верх"),mark(0,HH-s-turnIn,WW,HH-s-turnIn,"подгибка низ")
 ];
-const holes=[hole("circle",x3+8,s+turnIn+22,3.5,3.5,"винт кольца"),hole("circle",x3+8,HH-s-turnIn-22,3.5,3.5,"винт кольца")];
-P.push(piece("wrap","Обложка · развёртка",WW,HH,roundedRect(0,0,WW,HH,10),{folds,holes,notes:"блокнот "+fmt(S.bookW)+"×"+fmt(S.bookH)+" · корешок "+fmt(spine)+" · кольца Ø"+fmt(ringD)}));
+const screwX=12,screwTop=22,screwBot=coverH-22;
+const holes=[hole("circle",x3+screwX,s+turnIn+screwTop,3.5,3.5,"винт кольца"),hole("circle",x3+screwX,s+turnIn+screwBot,3.5,3.5,"винт кольца")];
+P.push(piece("wrap","Обложка · развёртка",WW,HH,roundedRect(0,0,WW,HH,10),{folds,holes,notes:"блокнот "+fmt(S.bookW)+"×"+fmt(S.bookH)+" · корешок "+fmt(spine)+" · кольца Ø"+fmt(ringD)+" · картон "+fmt(boardT)+" мм"}));
 P.push(piece("stiff","Усилитель корешка",spine+2*s,coverH+2*s,roundedRect(0,0,spine+2*s,coverH+2*s,5),{notes:"жёсткая вставка под механизм колец"}));
-P.push(piece("board","Усилитель обложки",panelW-10+2*s,coverH-10+2*s,roundedRect(0,0,panelW-10+2*s,coverH-10+2*s,5),{qty:2,notes:"картон 1,5–2 мм или прессованная кожа"}));
-const padW=30,padH=coverH+2*s;
-P.push(piece("ringpad","Усилитель под кольца",padW,padH,roundedRect(0,0,padW,padH,4),{holes:[hole("circle",padW/2,22,3.5,3.5,"винт кольца"),hole("circle",padW/2,padH-22,3.5,3.5,"")],notes:"под площадку механизма · 2 винта"}));
+P.push(piece("board","Усилитель обложки",panelW-10+2*s,coverH-10+2*s,roundedRect(0,0,panelW-10+2*s,coverH-10+2*s,5),{qty:2,notes:"картон "+fmt(boardT)+" мм или прессованная кожа"}));
+const padW=30,padH=coverH;
+P.push(piece("ringpad","Усилитель под кольца",padW,padH,roundedRect(0,0,padW,padH,4),{holes:[hole("circle",screwX,screwTop,3.5,3.5,"винт кольца"),hole("circle",screwX,screwBot,3.5,3.5,"")],notes:"приклеить между линиями подгибки; отверстия совпадают с развёрткой"}));
 if(S.bookmark){
 const bl=S.bookH+90;
 P.push(piece("bookmark","Закладка-ляссе",18,bl,roundedRect(0,0,18,bl,4),{folds:[mark(0,24,18,24,"якорь"),mark(0,bl-18,18,bl-18,"кончик")],notes:"ляссе "+fmt(bl)+" мм"}));
@@ -1345,7 +1382,7 @@ if(S.penLoop){
 const pd=clamp(S.penDia,8,22),pl=Math.round(Math.PI*(pd+2*t))+14;
 P.push(piece("penloop","Петля для ручки",pl,20,roundedRect(0,0,pl,20,3),{folds:[mark(6,0,6,20,"подгибка"),mark(pl-6,0,pl-6,20,"подгибка")],notes:"ручка Ø"+fmt(pd)+" мм · под обложку"}));
 }
-return finalize({family:"book",gusset:false,ring:true,ringD:ringD,ringSpine:spine,ringPositions:pos,ringCnt:cnt,ringSp:sp,ringGap:gap,depth:ringD+2*t,finW:WW-2*s,finH:HH-2*s,cardW:S.bookW,cardH:S.bookH,flapD:flapW,edgeWrap:0,spine,turnIn,flapW,outer:{w:WW+2*t,h:HH+2*t,c:spine+2*t},pieces:P});
+return finalize({family:"book",gusset:false,ring:true,ringD:ringD,ringBoard:boardT,ringSpine:spine,ringPositions:pos,ringCnt:cnt,ringSp:sp,ringGap:gap,screwX:screwX,screwTop:screwTop,screwBot:screwBot,depth:ringD+2*t,finW:WW-2*s,finH:HH-2*s,cardW:S.bookW,cardH:S.bookH,flapD:flapW,edgeWrap:0,spine,turnIn,flapW,outer:{w:WW+2*t,h:HH+2*t,c:spine+2*t},pieces:P});
 }
 function deriveRaw(){
 if(isBook())return S.bookDesign==="ring_cover"?deriveRing():deriveBook();
@@ -1354,9 +1391,9 @@ return deriveCase();
 }
 function finalize(M){
 M.t=S.thick;M.s=S.seam;M.seam=S.seam;M.flatLimit=flatLimit();M.pitch=pitchOf();
-M.area=0;M.stitchLen=0;M.edge=0;M.holes=0;
-M.pieces.forEach(p=>{M.area+=p.w*p.h*p.qty;M.stitchLen+=polyLen(p.stitch)*p.qty;M.edge+=polyLen(p.poly)*p.qty;M.holes+=p.holes.length*p.qty});
-M.area/=10000;M.edge/=1000;
+M.area=0;M.bboxArea=0;M.stitchLen=0;M.edge=0;M.holes=0;
+M.pieces.forEach(p=>{M.area+=polyArea(p.poly)*p.qty;M.bboxArea+=p.w*p.h*p.qty;M.stitchLen+=polyLen(p.stitch)*p.qty;M.edge+=polyLen(p.poly)*p.qty;M.holes+=p.holes.length*p.qty});
+M.area/=10000;M.bboxArea/=10000;M.edge/=1000;
 M.wasteArea=M.area*(1+S.waste/100);
 M.ft2=M.wasteArea/9.2903;
 M.vol=M.area*100*(M.t/10);
@@ -1463,6 +1500,39 @@ let L=0;
 us.forEach(b=>{if(other<=b.uw+.01)L=Math.max(L,b.uh);if(other<=b.uh+.01)L=Math.max(L,b.uw)});
 return L;
 }
+function forbiddenIntervals(it,axis){
+const out=[],pad=8;
+const add=(c,r)=>{if(Number.isFinite(c))out.push([c-r,c+r])};
+(it.holes||[]).forEach(h=>{if(Number.isFinite(h.x)&&Number.isFinite(h.y)){add(axis==="x"?h.x:h.y,Math.max(h.w||0,h.h||0,8)/2+pad)}});
+const addLine=m=>{
+if(!Number.isFinite(m.x1)||!Number.isFinite(m.x2)||!Number.isFinite(m.y1)||!Number.isFinite(m.y2))return;
+if(Math.abs(m.x1-m.x2)<.01&&Math.abs(m.y1-m.y2)>.5){if(axis==="x")add(m.x1,pad)}
+else if(Math.abs(m.y1-m.y2)<.01&&Math.abs(m.x1-m.x2)>.5){if(axis==="y")add(m.y1,pad)}
+};
+(it.folds||[]).forEach(addLine);
+(it.marks||[]).forEach(m=>{if(/сгиб|fold|обхват/i.test(m.label||""))addLine(m)});
+return out;
+}
+function adjustSplits(len,n,maxSeg,forbidden){
+const cuts=[];const inForb=(v)=>forbidden.some(iv=>v>=iv[0]&&v<=iv[1]);
+let ok=true;
+for(let i=1;i<n;i++){
+const prev=cuts.length?cuts[cuts.length-1]:0;
+const ideal=len*i/n;
+const lo=Math.max(prev+12,len-(n-i)*maxSeg);
+const hi=Math.min(prev+maxSeg,len-(n-i)*12);
+let pick=null;
+for(let off=0;off<=45&&pick===null;off++){
+for(const sign of (off===0?[1]:[1,-1])){
+const cand=ideal+sign*off;
+if(cand>=lo-.001&&cand<=hi+.001&&!inForb(cand)){pick=cand;break}
+}
+}
+if(pick===null){pick=Math.min(hi,Math.max(lo,ideal));ok=false}
+cuts.push(pick);
+}
+return{cuts:cuts,ok:ok};
+}
 function splitForInventory(p,us,jm,seq){
 let items=[{poly:p.poly,w:p.w,h:p.h,holes:p.holes,folds:p.folds,marks:p.marks,notches:p.notches,joins:[]}];
 for(let pass=0;pass<6;pass++){
@@ -1476,12 +1546,16 @@ const prefX=/gusset|side|ribbon|handle|tie|wrap|bookmark|div/.test(p.id);
 let axis;
 if(prefX&&it.w>limX+.01)axis="x";
 else axis=(it.w/limX>=it.h/limY)?"x":"y";
-const lim=axis==="x"?limX:limY,usable=lim-2*S.join;
+const lim=axis==="x"?limX:limY,usable=lim-S.join;
 if(usable<20){next.push(it);return}
-const len=axis==="x"?it.w:it.h,n=Math.max(2,Math.ceil(len/usable)),stepLen=len/n,ids=[];
+const len=axis==="x"?it.w:it.h,n=Math.max(2,Math.ceil(len/usable));
+const half=S.join/2;
+const adj=adjustSplits(len,n,usable,forbiddenIntervals(it,axis));
+const cuts=adj.cuts,ids=[];
 for(let i=0;i<n-1;i++){seq.v++;const id="J"+seq.v;ids.push(id);jm.set(id,{id,axis,allow:S.join,parts:[]})}
 for(let i=0;i<n;i++){
-const a=i*stepLen,b=(i+1)*stepLen,aa=i>0?a-S.join:a,bb=i<n-1?b+S.join:b;
+const a=i>0?cuts[i-1]:0,b=i<n-1?cuts[i]:len;
+const aa=i>0?a-half:0,bb=i<n-1?b+half:len;
 const rect=axis==="x"?{x:aa,y:0,w:bb-aa,h:it.h}:{x:0,y:aa,w:it.w,h:bb-aa};
 const poly=clipPoly(it.poly,rect).map(pt=>[pt[0]-rect.x,pt[1]-rect.y]);
 if(poly.length<3)continue;
@@ -1547,12 +1621,32 @@ const items=splitForInventory(p,us,jm,seq);
 items.forEach((it,i)=>{emit(p,e.qq,it,items.length>1,i,items.length)});
 });
 M.pieces=out;M.joins=Array.from(jm.values()).filter(j=>j.parts.length>1);
-M.bins=bins.map(b=>({index:b.index,parent:b.parent,copy:b.copy,name:b.u.name,w:b.u.w,h:b.u.h,uw:b.u.uw,uh:b.u.uh,usedArea:b.usedArea,rects:b.rects.map(r=>Object.assign({},r))}));
+M.bins=bins.map(b=>({index:b.index,parent:b.parent,copy:b.copy,name:b.u.name,w:b.u.w,h:b.u.h,uw:b.u.uw,uh:b.u.uh,usedArea:b.usedArea,rects:b.rects.map(r=>Object.assign({},r)),free:b.free.map(r=>({x:r.x,y:r.y,w:r.w,h:r.h}))}));
 M.unplaced=unplaced;M.oversize=unplaced.length;M.invCount=copies.length;M.invUsed=bins.length;
-M.area=0;M.stitchLen=0;M.edge=0;M.holes=0;
-M.pieces.forEach(p=>{M.area+=p.w*p.h*p.qty;M.stitchLen+=polyLen(p.stitch)*p.qty;M.edge+=polyLen(p.poly)*p.qty;M.holes+=p.holes.length*p.qty});
-M.area/=10000;M.edge/=1000;M.wasteArea=M.area*(1+S.waste/100);M.ft2=M.wasteArea/9.2903;M.vol=M.area*100*(M.t/10);M.weight=M.vol*.86;M.stitches=Math.round(M.stitchLen/M.pitch);M.threadM=M.stitchLen/1000*2.5+.3;
+M.area=0;M.bboxArea=0;M.stitchLen=0;M.edge=0;M.holes=0;
+M.pieces.forEach(p=>{M.area+=polyArea(p.poly)*p.qty;M.bboxArea+=p.w*p.h*p.qty;M.stitchLen+=polyLen(p.stitch)*p.qty;M.edge+=polyLen(p.poly)*p.qty;M.holes+=p.holes.length*p.qty});
+M.area/=10000;M.bboxArea/=10000;M.edge/=1000;M.wasteArea=M.area*(1+S.waste/100);M.ft2=M.wasteArea/9.2903;M.vol=M.area*100*(M.t/10);M.weight=M.vol*.86;M.stitches=Math.round(M.stitchLen/M.pitch);M.threadM=M.stitchLen/1000*2.5+.3;
 return M;
+}
+function leftoverRects(M){
+const out=[];
+(M.bins||[]).forEach(b=>{(b.free||[]).forEach(r=>{if(r.w>=50&&r.h>=50)out.push({bin:b,name:"Остаток "+b.name+(b.copy>1?" №"+b.copy:""),w:Math.floor(r.w),h:Math.floor(r.h)})})});
+return out;
+}
+function spliceSVG(a){
+const ov=Math.max(22,Math.round(clamp(a,3,18)*4.2)),lx=16,lw=150,rx=lx+lw-ov,y=30,hh=30;
+let g='<svg viewBox="0 0 320 92" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;display:block">';
+g+='<rect x="'+lx+'" y="'+y+'" width="'+lw+'" height="'+hh+'" rx="3" fill="#8a5a2b" stroke="#3a2712" stroke-width="1.1"/>';
+g+='<rect x="'+rx+'" y="'+y+'" width="152" height="'+hh+'" rx="3" fill="#a4713a" stroke="#3a2712" stroke-width="1.1"/>';
+g+='<rect x="'+rx+'" y="'+y+'" width="'+ov+'" height="'+hh+'" fill="#e0a437" fill-opacity=".55" stroke="#9c5a12" stroke-width=".8" stroke-dasharray="3 2"/>';
+g+='<line x1="'+(rx+ov/2)+'" y1="'+(y-4)+'" x2="'+(rx+ov/2)+'" y2="'+(y+hh+4)+'" stroke="#b03030" stroke-width="1.4" stroke-dasharray="3 2"/>';
+g+='<text x="'+(lx+4)+'" y="'+(y-7)+'" font-size="8" font-family="Arial" fill="currentColor">Деталь J1A</text>';
+g+='<text x="292" y="'+(y-7)+'" font-size="8" font-family="Arial" text-anchor="end" fill="currentColor">Деталь J1B</text>';
+g+='<line x1="'+rx+'" y1="'+(y+hh+8)+'" x2="'+(rx+ov)+'" y2="'+(y+hh+8)+'" stroke="currentColor" stroke-width=".8"/>';
+g+='<text x="'+(rx+ov/2)+'" y="'+(y+hh+20)+'" font-size="8" font-family="Arial" text-anchor="middle" fill="currentColor">нахлёст '+fmt(a)+' мм</text>';
+g+='<text x="'+(rx+ov/2+44)+'" y="'+(y+hh+20)+'" font-size="8" font-family="Arial" fill="currentColor">← линия шва</text>';
+g+='</svg>';
+return g;
 }
 function deriveWith(g){
 const keep=S.edgeMode;
@@ -1895,9 +1989,11 @@ setTimeout(()=>window.print(),80);
 }
 function openPreview(){
 if(!ready())return;
+window.__pvFocus=document.activeElement;
 const pages=buildPages(derive());
 htm("previewPages",pages.map(p=>'<div><div class="thumb">'+p.svg.replace('width="210mm"','width="100%"').replace('height="297mm"','')+'</div><div class="cap">'+p.cap+'</div></div>').join(""));
 hid("preview",false);
+setTimeout(()=>{const b=el("closePreview");if(b)b.focus()},60);
 }
 function packSheets(M,W,H,gap){
 gap=gap===undefined?4:gap;
@@ -1909,8 +2005,7 @@ const ns=()=>{cur={rects:[]};sheets.push(cur);shY=0;shH=0;x=0};
 ns();
 items.forEach(it=>{
 let w=it.w,h=it.h,tmp;
-if(w>W&&h<=W){tmp=w;w=h;h=tmp}
-else if(w<=W&&h<=H&&h>w&&w<=H){tmp=w;w=h;h=tmp}
+if(w>W||h>H){if(h<=W&&w<=H){tmp=w;w=h;h=tmp}}
 if(w>W||h>H){over++;return}
 if(x+w>W){shY+=shH;shH=0;x=0}
 if(shY+h>H)ns();
@@ -1924,8 +2019,9 @@ return{sheets,over,util:clamp(sheets.length?area/(sheets.length*W*H)*100:0,0,100
 }
 function blankAnalysis(M){
 const margin=Math.max(4,S.stockM);
+const src=(M.rawPieces&&M.rawPieces.length)?M.rawPieces:M.pieces;
 const rows=BLANKS.map(b=>{
-const pk=packSheets(M,Math.max(20,b.w-2*margin),Math.max(20,b.h-2*margin),4);
+const pk=packSheets({pieces:src},Math.max(20,b.w-2*margin),Math.max(20,b.h-2*margin),4);
 return{b,sheets:pk.sheets.length,over:pk.over,util:pk.util,usedW:pk.usedW,usedH:pk.usedH};
 });
 const single=rows.find(r=>r.sheets===1&&r.over===0)||null;
@@ -1939,17 +2035,18 @@ return "крупный кусок";
 }
 function renderBlank(M){
 const r=blankAnalysis(M);
+const raw=(M.rawPieces&&M.rawPieces.length)?M.rawPieces:M.pieces;
 let hero="";
 if(r.single){
-hero='<div class="blank-hero"><h3>Рекомендуемая заготовка: '+r.single.b.name+' — '+fmt(r.single.b.w)+' × '+fmt(r.single.b.h)+' мм</h3>'
-+'<p>Все '+M.pieces.length+' деталей помещаются на одном куске. Заполнение '+fmt(r.single.util)+'%, фактически занятая область <b>'+fmt(r.single.usedW)+' × '+fmt(r.single.usedH)+' мм</b>. С запасом '+S.waste+'% нужно '+fmt(M.wasteArea)+' дм² кожи.</p>'
+hero='<div class="blank-hero"><h3>Рекомендуемая заготовка (если покупать кожу): '+r.single.b.name+' — '+fmt(r.single.b.w)+' × '+fmt(r.single.b.h)+' мм</h3>'
++'<p>Все '+raw.length+' цельных деталей помещаются на одном куске. Заполнение '+fmt(r.single.util)+'%, фактически занятая область <b>'+fmt(r.single.usedW)+' × '+fmt(r.single.usedH)+' мм</b>. С запасом '+S.waste+'% нужно '+fmt(M.wasteArea)+' дм² кожи. Рекомендация считается по цельным деталям; фактическая раскладка по вашим кускам — в блоке «Мои запасы кожи».</p>'
 +'<div class="alt"><span>минимум: '+fmt(r.single.usedW+2*r.margin)+'×'+fmt(r.single.usedH+2*r.margin)+' мм</span><span>площадь: '+fmt(M.area)+' дм²</span><span>с запасом: '+fmt(M.wasteArea)+' дм²</span></div></div>';
 }else if(r.a4&&r.a4.over===0){
 hero='<div class="blank-hero"><h3>Одним куском не выходит — берите '+r.a4.sheets+' × A4</h3>'
 +'<p>Детали раскладываются на '+r.a4.sheets+' лист(а) A4 без стыков: каждая деталь целая. Если нужен один кусок — возьмите A3/A2 или крупнее.</p>'
 +'<div class="alt"><span>A4 × '+r.a4.sheets+'</span><span>заполнение '+fmt(r.a4.util)+'%</span><span>площадь '+fmt(M.wasteArea)+' дм²</span></div></div>';
 }else{
-const maxDim=Math.max.apply(null,M.pieces.map(p=>Math.max(p.w,p.h)));
+const maxDim=Math.max.apply(null,raw.map(p=>Math.max(p.w,p.h)));
 hero='<div class="blank-hero" style="border-color:rgba(224,164,55,.45)"><h3>Нужен крупный кусок или деление деталей</h3>'
 +'<p>Часть деталей больше стандартных форматов. Включите «Делить детали» в блоке 07 или возьмите чепрак. Крупнейшая деталь: <b>'+fmt(maxDim)+' мм</b>.</p></div>';
 }
@@ -1965,17 +2062,24 @@ table+='</tbody></table></div>';
 htm("blankCard",hero+table);
 txt("chBlank",r.single?r.single.b.name:(r.a4&&r.a4.over===0?r.a4.sheets+" × A4":"—"));
 }
+function renderCost(M){
+const box=el("costOut");if(!box)return;
+const skin=M.wasteArea*Math.max(0,S.priceSkin),labor=M.hours*Math.max(0,S.priceHour),hw=Math.max(0,S.costHw);
+const cost=skin+labor+hw,price=cost*(1+Math.max(0,S.margin)/100);
+htm("costOut",[["Кожа",Math.round(skin)+" ₽"],["Работа ≈ "+fmt(M.hours)+" ч",Math.round(labor)+" ₽"],["Фурнитура",Math.round(hw)+" ₽"],["Себестоимость",Math.round(cost)+" ₽"],["Цена с наценкой "+fmt(S.margin)+"%",Math.round(price)+" ₽"]].map(x=>'<div class="stat"><div class="v">'+x[1]+'</div><div class="l">'+x[0]+'</div></div>').join(""));
+}
 function renderLeather(M){
 txt("lvArea",fmt(M.area)+" дм²");
 txt("lvWaste",fmt(M.wasteArea)+" дм²");
 txt("lvFt",fmt(M.ft2)+" ft²");
 txt("lvVol",fmt(M.vol*(1+S.waste/100))+" см³");
 txt("lvWeight","≈ "+Math.round(M.weight*(1+S.waste/100))+" г");
+const rawM={pieces:(M.rawPieces&&M.rawPieces.length)?M.rawPieces:M.pieces};
 htm("fmtBody",STOCKS.map((f,i)=>{
-const by=Math.ceil(M.wasteArea/(f.w*f.h/10000)),pk=packSheets(M,f.w,f.h),col=HUES[i%HUES.length];
+const by=Math.ceil(M.wasteArea/(f.w*f.h/10000)),pk=packSheets(rawM,f.w,f.h),col=HUES[i%HUES.length];
 return '<tr><td><b style="color:'+col+'">●</b> '+f.name+'</td><td class="mono">'+fmt(f.w)+'×'+fmt(f.h)+'</td><td class="mono">'+by+'</td><td class="mono">'+pk.sheets.length+(pk.over?" ⚠":"")+'</td><td><div class="bar"><i style="width:'+fx(pk.util,1)+'%;background:'+col+'"></i></div><span style="font:10px monospace;color:#6b3f16">'+fmt(pk.util)+'%</span></td></tr>';
 }).join(""));
-const f=formatOf(),pk=packSheets(M,f.w,f.h);
+const f=formatOf(),pk=packSheets(rawM,f.w,f.h);
 txt("nestTitle",f.name+" · лист 1 из "+pk.sheets.length+" · "+fmt(pk.util)+"%"+(pk.over?" · ⚠ "+pk.over+" дет. больше листа":""));
 const svg=el("nestSvg"),pad=12;
 if(svg){
@@ -1989,7 +2093,7 @@ g+='<text x="'+(pad+r.x+3)+'" y="'+(pad+r.y+7)+'" font-size="6.5" fill="#3a2712"
 });
 svg.innerHTML=g;
 }
-htm("nestLegend",M.pieces.map((p,i)=>'<span><i style="background:'+HUES[i%HUES.length]+'"></i>'+p.name+'</span>').join(""));
+htm("nestLegend",rawM.pieces.map((p,i)=>'<span><i style="background:'+HUES[i%HUES.length]+'"></i>'+p.name+'</span>').join(""));
 }
 function renderCompare(){
 if(isBook()){
@@ -2034,7 +2138,7 @@ h.push("Объём "+fmt(M.vol)+" см³ · вес ≈ "+Math.round(M.weight)+" 
 h.push("Нить вощёная "+(M.t>=2.6?"1,0":(isCard()?"0,6":"0,8"))+" мм · "+fmt(M.threadM)+" м · иглы "+M.needle);
 h.push("Стежков ≈ "+M.stitches+" · шаг "+fmt(M.pitch)+" мм");
 h.push("Урез полировать ≈ "+fmt(M.edge)+" м");
-if(liningT()>0)h.push("Подкладка: "+liningName()+" · ≈ "+fmt(M.area*.55)+" дм²");
+if(liningT()>0){const lp=(M.rawPieces||M.pieces).filter(p=>p.id!=="gusset"&&p.id!=="side");const larea=lp.reduce((a,p)=>a+polyArea(inset(p.poly,1.5)),0)/10000;h.push("Подкладка: "+liningName()+" · "+lp.length+" дет. по контуру с отступом 1,5 мм"+(lp.length?" ("+lp.slice(0,6).map(p=>p.name).join(", ")+(lp.length>6?"…":"")+")":"")+" · ≈ "+fmt(larea)+" дм²")}
 if(isBook()){
 if(S.bookDesign==="ring_cover"){
 const rp=ringPositions(S.ringCnt,S.ringSp,S.ringGap),span=rp.length>1?rp[rp.length-1]-rp[0]:0;
@@ -2238,9 +2342,52 @@ const ids=M.pieces.map(p=>p.id);
 const rp=M.ringPositions||[];
 const span=rp.length>=2?rp[rp.length-1]-rp[0]:0;
 const wrapOk=M.pieces.filter(p=>p.id==="wrap").some(p=>p.holes.length===2);
-const ok=M.spine===28&&Math.abs(span-127)<1e-6&&rp.length===6&&ids.indexOf("ringpad")>=0&&ids.indexOf("penloop")>=0&&wrapOk&&M.pieces.filter(p=>p.id==="board").length>=2;
-res.push(["Кольца: корешок, размах, усилитель, петля",ok,"корешок "+fmt(M.spine)+" мм · размах "+fmt(span)+" мм · деталей "+M.pieces.length]);
+const expSpine=Math.round((20+2*(1.8+2)+4)*10)/10;
+const padOk=M.pieces.filter(p=>p.id==="ringpad").some(p=>p.holes.length===2&&Math.abs(p.h-(216))<.05);
+const ok=Math.abs(M.spine-expSpine)<.05&&Math.abs(span-127)<1e-6&&rp.length===6&&ids.indexOf("ringpad")>=0&&ids.indexOf("penloop")>=0&&wrapOk&&padOk&&M.pieces.filter(p=>p.id==="board").length>=2;
+res.push(["Кольца: корешок, размах, усилитель, петля",ok,"корешок "+fmt(M.spine)+" мм (ожид. "+fmt(expSpine)+") · размах "+fmt(span)+" мм · деталей "+M.pieces.length]);
 }catch(e){res.push(["Кольца: корешок, размах, усилитель, петля",false,e.message])}
+})();
+// кондуктор пробивки листов под кольцевой механизм
+(function(){
+try{
+S=sanitize(Object.assign({},backup,{family:"book",bookDesign:"ring_cover",bookW:148,bookH:210,ringD:20,ringCnt:6,ringSp:19,ringGap:51,bookConfirmed:true,inv:[I("A3",297,420,5)],thick:1.8}));
+const M=derive();const old=TPL.piece;TPL.piece="__ring_punch__";const p=tplCurrentPiece(M);TPL.piece=old;
+const plan=tplPlan(p,{name:"t",w:220,h:220},{hole:1.6,stitch:false,hw:true,pitch:3.5});
+const span=p&&p.holes.length>=2?p.holes[p.holes.length-1].y-p.holes[0].y:0;
+const ok=!!p&&p.holes.length===6&&Math.abs(span-127)<1e-6&&plan.tiles.length>=1&&plan.tiles[0].holes.length===6;
+res.push(["Кондуктор пробивки листов под кольца",ok,"отверстий "+p.holes.length+" · размах "+fmt(span)+" мм · плиток "+plan.tiles.length]);
+}catch(e){res.push(["Кондуктор пробивки листов под кольца",false,e.message])}
+})();
+// заготовка считается по цельным деталям, а не по частям деления
+(function(){
+try{
+S=sanitize(Object.assign({},backup,{family:"case",design:"slip",A:304,B:215,C:12,thick:2.2,inv:[I("A4",210,297,10)],pocketCount:0}));
+const M=derive();
+const a4=blankAnalysis(M).rows.find(r=>r.b.id==="a4");
+const a4s=blankAnalysis({pieces:M.pieces}).rows.find(r=>r.b.id==="a4");
+res.push(["Заготовка — по цельным деталям",!!a4&&a4.over>0&&!!a4s&&a4s.over===0,"цельные: не влезает "+a4.over+" · части: помещаются"]);
+}catch(e){res.push(["Заготовка — по цельным деталям",false,e.message])}
+})();
+// площадь по полигону меньше bbox для фигурных деталей
+(function(){
+try{
+S=sanitize(Object.assign({},backup,{family:"case",design:"lock",A:310,B:220,C:15,thick:2.2,inv:[I("A4",210,297,10)],pocketCount:0}));
+const M=derive();
+res.push(["Площадь кожи по полигону",M.area>0&&M.bboxArea>M.area&&M.area<M.bboxArea*.97,"полигон "+fmt(M.area)+" дм² · bbox "+fmt(M.bboxArea)+" дм²"]);
+}catch(e){res.push(["Площадь кожи по полигону",false,e.message])}
+})();
+// нахлёст стыка равен S.join (полный)
+(function(){
+try{
+S=sanitize(Object.assign({},backup,{family:"case",design:"slip",A:304,B:215,C:12,thick:2.2,inv:[I("A4",210,297,10)],pocketCount:0}));
+const M=derive();
+const raw=M.rawPieces.find(p=>p.id==="front");
+const parts=M.pieces.filter(p=>p.partOf==="front"&&p.id==="front");
+const sum=parts.reduce((a,p)=>a+p.w,0);
+const ok=parts.length===2&&!!raw&&Math.abs(sum-S.join-raw.w)<.02;
+res.push(["Нахлёст стыка = "+(S.join)+" мм (полный)",ok,parts.length+" частей · сумма "+fmt(sum)+" − нахлёст = "+fmt(sum-S.join)+" vs "+fmt(raw?raw.w:0)]);
+}catch(e){res.push(["Нахлёст стыка",false,e.message])}
 })();
 S=sanitize(backup);
 const pass=res.filter(r=>r[1]).length;
@@ -2252,7 +2399,7 @@ const lim=flatLimit();
 if(isBook()&&S.bookDesign==="ring_cover"){
 const rpos=ringPositions(S.ringCnt,S.ringSp,S.ringGap),span=rpos.length>1?rpos[rpos.length-1]-rpos[0]:0;
 txt("ruleIntro","Обложка блокнота на кольцевом механизме: корешок рассчитывается от диаметра колец, под механизм добавляются усилитель корешка, два усилителя обложки и усилитель под кольца с отверстиями под винты. Клапаны и подгибка входят в единую развёртку.");
-htm("ruleFormula","корешок = Ø колец + 8 мм = <b>"+fmt(S.ringD+8)+" мм</b><br>панель = ширина + 4 · высота обложки = высота + 6<br>клапан = clamp(ширина × 0,3; 32; 64) = <b>"+fmt(clamp(S.bookW*.3,32,64))+" мм</b><br>подгибка = 18 мм · развёртка = 2×панель + корешок + 2×клапан + 2×припуск");
+htm("ruleFormula","корешок = Ø колец + 2×(толщина кожи + картон) + 4 мм = <b>"+fmt(S.ringD+2*(S.thick+S.ringBoard)+4)+" мм</b><br>панель = ширина + 4 · высота обложки = высота + 6<br>клапан = clamp(ширина × 0,3; 32; 64) = <b>"+fmt(clamp(S.bookW*.3,32,64))+" мм</b><br>подгибка = 18 мм · развёртка = 2×панель + корешок + 2×клапан + 2×припуск");
 htm("ruleExplain","Блокнот <b>"+fmt(S.bookW)+"×"+fmt(S.bookH)+" мм</b>, механизм: <b>"+S.ringCnt+" колец Ø"+fmt(S.ringD)+" мм</b>, шаг "+fmt(S.ringSp)+" мм"+(S.ringGap?" между группами "+fmt(S.ringGap)+" мм":"")+", размах колец "+fmt(span)+" мм. Закладка "+(S.bookmark?"включена":"отключена")+(S.penLoop?", петля для ручки Ø"+fmt(S.penDia)+" мм":"")+".");
 txt("rulePractice","Практика: A5/Personal — 6 колец 19/51 мм, A6 — 13/38 мм, A4 — 4 кольца 80 мм или 3 кольца 108 мм. Кольца Ø15–25 мм; кожа 1,4–2,0 мм + картон 1,5–2 мм для жёсткости обложки. Отверстия в блоке листов — Ø5–6 мм по шагу колец.");
 txt("ruleSkin",fmt(S.thick)+" мм · "+finishName()+" · "+liningName());
@@ -2358,6 +2505,15 @@ return st;
 function techWarn(M){
 const w=[],kind=def()[1];
 if(isBook()){
+if(S.bookDesign==="ring_cover"){
+const rp=ringPositions(S.ringCnt,S.ringSp,S.ringGap),span=rp.length>1?rp[rp.length-1]-rp[0]:0;
+if(span+30>S.bookH)w.push("Кольца: размах "+fmt(span)+" мм + отступы 30 мм не помещаются в высоту блокнота "+fmt(S.bookH)+" мм — уменьшите шаг колец или возьмите формат выше.");
+if(S.ringCnt%2===1&&S.ringGap>0)w.push("Для нечётного числа колец параметр «между группами» не используется.");
+if(S.ringBoard<1.5)w.push("Картон "+fmt(S.ringBoard)+" мм тонковат для обложки на кольцах — рекомендуется 1,5–2,5 мм.");
+if(S.thick<1.2)w.push("Тонкая кожа для обложки блокнота: добавьте подкладку или усилители обложки.");
+if(!S.bookmark)w.push("Закладка отключена — при желании включите ляссе.");
+return w;
+}
 if(S.bookD>60)w.push("Очень толстый том: усилитель корешка обязателен, иначе корешок заломится.");
 if(S.thick<1.2)w.push("Тонкая кожа для обложки книги: добавьте подкладку или усилитель корешка.");
 if(!S.bookmark)w.push("Закладка отключена: книгу можно носить, но быстро отмечать страницу будет нечем.");
@@ -2826,7 +2982,7 @@ d[i]=clamp(b[0]*m,0,255);d[i+1]=clamp(b[1]*m,0,255);d[i+2]=clamp(b[2]*m,0,255);d
 }
 x.putImageData(im,0,0);return c;
 }
-let T3=null,OC=null,RBG=null,RE=null,FL=null,STLE=null,MERGE=null;
+let T3=null,OC=null,RBG=null,RE=null,FL=null,STLE=null,MERGE=null,EC=null,RPASS=null,UBP=null,OPASS=null;
 async function ensureThree(){
 try{
 if(!T3)T3=await import("three");
@@ -2836,11 +2992,35 @@ if(!RE)RE=(await import("three/addons/environments/RoomEnvironment.js")).RoomEnv
 if(!FL)FL=(await import("three/addons/loaders/FontLoader.js")).FontLoader;
 if(!STLE)STLE=(await import("three/addons/exporters/STLExporter.js")).STLExporter;
 if(!MERGE)MERGE=(await import("three/addons/utils/BufferGeometryUtils.js")).mergeGeometries;
+try{if(!EC)EC=(await import("three/addons/postprocessing/EffectComposer.js")).EffectComposer;
+if(!RPASS)RPASS=(await import("three/addons/postprocessing/RenderPass.js")).RenderPass;
+if(!UBP)UBP=(await import("three/addons/postprocessing/UnrealBloomPass.js")).UnrealBloomPass;
+if(!OPASS)OPASS=(await import("three/addons/postprocessing/OutputPass.js")).OutputPass;}catch(ePost){}
 return true;
 }catch(e){console.warn(e);return false}
 }
-let renderer,scene,camera,controls,group,keyL,rimL,floorMesh,dust;
+let renderer,scene,camera,controls,group,keyL,rimL,hemiL,floorMesh,dust,composer=null,lastFrame=null;
 let ready3=false,started3=false,fallbackMode=false,disp=[],rotTimer=0,studioVisible=true;
+function applyLightPreset(){
+if(!keyL)return;
+const pr={studio:{key:0xffe6c4,rim:0x9dc4ff,hemi:0xfff2e0,keyI:2.15,rimI:.9,exp:1.12},day:{key:0xfff7ee,rim:0xc6dcff,hemi:0xffffff,keyI:2.6,rimI:.55,exp:1.05},warm:{key:0xffd3a2,rim:0xffb377,hemi:0xffe6c8,keyI:2.2,rimI:1.25,exp:1.16},night:{key:0xdfe8ff,rim:0xff8a5a,hemi:0x8ea2c4,keyI:2.4,rimI:1.7,exp:1.0}}[S.lightPreset]||{key:0xffe6c4,rim:0x9dc4ff,hemi:0xfff2e0,keyI:2.15,rimI:.9,exp:1.12};
+keyL.color.setHex(pr.key);rimL.color.setHex(pr.rim);if(hemiL)hemiL.color.setHex(pr.hemi);
+keyL.intensity=pr.keyI*Math.max(.35,S.light/1.5);rimL.intensity=pr.rimI*Math.max(.35,S.light/1.5);
+if(renderer)renderer.toneMappingExposure=pr.exp;
+}
+function setupPost(){
+if(!ready3||!renderer||!scene||!camera)return;
+if(composer){try{composer.dispose&&composer.dispose()}catch(e){}composer=null}
+if(S.quality!=="high"||!EC||!RPASS||!UBP||!OPASS)return;
+try{
+composer=new EC(renderer);
+composer.addPass(new RPASS(scene,camera));
+if(!REDUCED)composer.addPass(new UBP(new T3.Vector2(1,1),.16,.42,.86));
+composer.addPass(new OPASS());
+composer.setPixelRatio(renderer.getPixelRatio());
+const st=el("stage");composer.setSize(Math.max(1,st.clientWidth),Math.max(1,st.clientHeight));
+}catch(e){console.warn("post",e);composer=null}
+}
 const track=o=>{disp.push(o);return o};
 function tex(cv,srgb,rx,ry){
 const t=new T3.CanvasTexture(cv);
@@ -2852,7 +3032,7 @@ return track(t);
 function leatherMat(rx,ry){
 const m=leatherMaps(S.color,S.finish,S.patina);
 const cc={crazy:.16,smooth:.34,saffiano:.22}[S.finish]||.2;
-return track(new T3.MeshPhysicalMaterial({map:tex(m.albedo,true,rx,ry),normalMap:tex(m.normal,false,rx,ry),roughnessMap:tex(m.rough,false,rx,ry),normalScale:new T3.Vector2(.85,.85),roughness:1,clearcoat:cc,clearcoatRoughness:.55,envMapIntensity:.9,sheen:.25,sheenRoughness:.8}));
+return track(new T3.MeshPhysicalMaterial({map:tex(m.albedo,true,rx,ry),normalMap:tex(m.normal,false,rx,ry),roughnessMap:tex(m.rough,false,rx,ry),normalScale:new T3.Vector2(1.25,1.25),roughness:1,clearcoat:cc,clearcoatRoughness:.42,envMapIntensity:.9,sheen:.25,sheenRoughness:.8}));
 }
 function suedeMat(){
 const n=parseInt(S.color.slice(1),16);
@@ -2860,7 +3040,7 @@ return track(new T3.MeshPhysicalMaterial({map:tex(suedeCanvas(S.color),true,2,2)
 sheenColor:new T3.Color(Math.min(1,((n>>16)&255)/255*.6+.35),Math.min(1,((n>>8)&255)/255*.6+.32),Math.min(1,(n&255)/255*.6+.3)),envMapIntensity:.5}));
 }
 const threadMat=()=>track(new T3.MeshStandardMaterial({color:new T3.Color(threadHex()),roughness:.75}));
-const brassMat=()=>track(new T3.MeshStandardMaterial({color:0xb08d57,metalness:1,roughness:.26}));
+const brassMat=()=>track(new T3.MeshStandardMaterial({color:0xc29a5c,metalness:1,roughness:.22,envMapIntensity:1.35}));
 function panel(w,h,t,mat,parent,r){
 const rad=Math.min(r===undefined?t*.42:r,Math.min(w,h)/2*.9,t/2*.92);
 const g=track(new RBG(Math.max(w,.001),Math.max(h,.001),Math.max(t,.0004),4,Math.max(rad,.0002)));
@@ -2961,7 +3141,7 @@ if(!(await ensureThree())){fallback3D();return}
 try{
 renderer=new T3.WebGLRenderer({canvas:el("gl"),antialias:true,alpha:true,preserveDrawingBuffer:true});
 renderer.outputColorSpace=T3.SRGBColorSpace;
-renderer.toneMapping=T3.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+renderer.toneMapping=T3.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=T3.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
 scene=new T3.Scene();scene.fog=new T3.Fog(0x171009,1.1,3.4);
 camera=new T3.PerspectiveCamera(34,1,.005,30);
@@ -2970,13 +3150,14 @@ controls.addEventListener("start",()=>{controls.autoRotate=false;clearTimeout(ro
 controls.addEventListener("end",()=>{clearTimeout(rotTimer);rotTimer=setTimeout(()=>{if(S.autoRot&&controls)controls.autoRotate=true},5000)});
 const pm=new T3.PMREMGenerator(renderer);
 const env=pm.fromScene(new RE(),.04);scene.environment=env.texture;track(env);pm.dispose();
-scene.add(new T3.HemisphereLight(0xfff2e0,0x241a12,.55));
+hemiL=new T3.HemisphereLight(0xfff2e0,0x241a12,.55);scene.add(hemiL);
 keyL=new T3.DirectionalLight(0xffe6c4,2.1);keyL.position.set(.6,1,.8);keyL.castShadow=true;
-keyL.shadow.bias=-.0004;keyL.shadow.normalBias=.002;
+keyL.shadow.bias=-.0004;keyL.shadow.normalBias=.002;keyL.shadow.radius=3;
 scene.add(keyL);scene.add(keyL.target);
 rimL=new T3.DirectionalLight(0x9dc4ff,.9);rimL.position.set(-.7,.35,-.6);scene.add(rimL);
+const fillL=new T3.DirectionalLight(0xfff2e0,.38);fillL.position.set(-.5,.4,.9);scene.add(fillL);
 const wt=tex(woodCanvas(),true,4,4);
-floorMesh=new T3.Mesh(track(new T3.CircleGeometry(1.6,64)),track(new T3.MeshStandardMaterial({map:wt,roughness:.85})));
+floorMesh=new T3.Mesh(track(new T3.CircleGeometry(1.6,64)),track(new T3.MeshStandardMaterial({map:wt,roughness:.72,metalness:.04,envMapIntensity:.7})));
 floorMesh.rotation.x=-Math.PI/2;floorMesh.receiveShadow=true;scene.add(floorMesh);
 const dp=new Float32Array(480),dr=noiseGen(4);
 for(let i=0;i<160;i++){dp[i*3]=(dr.rnd()-.5)*1.2;dp[i*3+1]=dr.rnd()*.7-.05;dp[i*3+2]=(dr.rnd()-.5)*1.2}
@@ -2989,7 +3170,7 @@ dust=new T3.Points(dg,track(new T3.PointsMaterial({size:.005,map:track(new T3.Ca
 scene.add(dust);
 group=new T3.Group();scene.add(group);
 ready3=true;if(veil)veil.classList.add("off");
-resize3D();build3D();startLoop();
+applyLightPreset();applyShadowQuality();resize3D();setupPost();build3D();startLoop();
 if("ResizeObserver" in window)new ResizeObserver(resize3D).observe(el("stage"));
 if("IntersectionObserver" in window)new IntersectionObserver(es=>es.forEach(en=>{studioVisible=en.isIntersecting}),{threshold:.05}).observe(el("stage"));
 asmInit();
@@ -3000,16 +3181,27 @@ if(!ready3)return;
 const st=el("stage"),w=Math.max(1,st.clientWidth),h=Math.max(1,st.clientHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,{low:1,med:1.5,high:2}[S.quality]));
 renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+if(composer){composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(w,h)}
 }
 function applyShadowQuality(){
 if(!ready3||!keyL)return;
-const sm={low:1024,med:2048,high:2048}[S.quality];
+const sm={low:1024,med:2048,high:4096}[S.quality];
 if(keyL.shadow.mapSize.x!==sm){keyL.shadow.mapSize.set(sm,sm);if(keyL.shadow.map){keyL.shadow.map.dispose();keyL.shadow.map=null}}
 if(dust)dust.geometry.setDrawRange(0,{low:60,med:120,high:160}[S.quality]);
 renderer.shadowMap.needsUpdate=true;
 }
+function setCamView(kind){
+if(!ready3||!camera||!controls)return;
+const fr=lastFrame||{W:.3,H:.2,D:.03};
+const d=Math.max(fr.W,fr.H,.06);
+const pos={hero:[d*.62,d*.42,d*1.18],front:[0,d*.06,d*1.45],top:[0,d*1.5,d*.02],detail:[d*.3,d*.16,d*.38]}[kind]||[d*.62,d*.42,d*1.18];
+camera.position.set(pos[0],pos[1],pos[2]);
+controls.target.set(0,0,0);controls.update();
+renderer.shadowMap.needsUpdate=true;
+}
 function frameModel(W,H,D){
 const d=Math.max(W,H,.05);
+lastFrame={W:W,H:H,D:D};
 camera.position.set(d*.62,d*.42,d*1.18);
 controls.target.set(0,0,0);controls.minDistance=d*.4;controls.maxDistance=d*5;controls.update();
 if(floorMesh)floorMesh.position.y=-H/2-.004;
@@ -3317,6 +3509,16 @@ const pk=panel(pw,ph,t*.75,lm2,group,panelRad(pw,ph)*.75);
 pk.position.set(0,-H*.12+i*.014,D/2+t*.4+.001+ex);
 projectMarks(p,pw,ph,t*.38+.0005,pk,false);
 });
+if(isCard()&&!/wrap|zip|acc|fan/.test(kind)){
+const vert=S.cardOrient==="v",cw=(vert?BANK_CARD.h:BANK_CARD.w)/1000,ch=(vert?BANK_CARD.w:BANK_CARD.h)/1000,ct=BANK_CARD.t/1000;
+const cmat=track(new T3.MeshStandardMaterial({color:0xe9e4d8,roughness:.48,metalness:0}));
+const cn=Math.min(S.cardCount,8);
+for(let i=0;i<cn;i++){
+const c=new T3.Mesh(track(new T3.BoxGeometry(cw,ch,ct)),cmat);
+c.position.set((i%2?.0005:-.0005),H/2-ch/2-.008-i*.0004,D/2-t-ct*1.3-i*ct*1.06+ex);
+c.castShadow=true;c.receiveShadow=true;group.add(c);
+}
+}
 if(M.joins.length){
 const jm=markMat(0x9b3fbf,.9),n=Math.min(M.joins.length,6);
 for(let i=0;i<n;i++){
@@ -3771,11 +3973,9 @@ controls.update();
 if(keyL){
 const a=S.angle*DEG,d=Math.max(.12,camera.position.length());
 keyL.position.set(Math.sin(a)*d*1.1,d*1.2,Math.cos(a)*d*1.1);
-keyL.intensity=S.light*1.5;
 }
-if(rimL)rimL.intensity=S.light*.55;
 if(!REDUCED&&dust){dust.rotation.y+=.0003;dust.position.y=Math.sin(elapsed*.18)*.012}
-renderer.render(scene,camera);
+if(composer)composer.render();else renderer.render(scene,camera);
 }
 asmLoop();
 stampLoop();
@@ -3956,6 +4156,12 @@ return{name:p.name,w:p.w,h:p.h};
 }
 function tplCurrentPiece(M){
 if(!M||!M.rawPieces||!M.rawPieces.length)return null;
+if(TPL.piece==="__ring_punch__"){
+const cnt=clamp(S.ringCnt,2,6),pos=ringPositions(cnt,S.ringSp,S.ringGap),minP=Math.min.apply(null,pos),maxP=Math.max.apply(null,pos),span=maxP-minP;
+const w=36,h=span+28,holes=[];
+pos.forEach(p=>holes.push({type:"circle",x:w/2,y:14+(p-minP),r:2.5}));
+return{id:"__ring_punch__",name:"Кондуктор отверстий листов Ø5 · "+cnt+" кол. (размах "+fmt(span)+" мм)",w:w,h:h,poly:roundedRect(0,0,w,h,5),stitch:[],holes:holes};
+}
 if(TPL.piece==="__ruler__"){
 const pitch=pitchOf(),len=120,w=16,holes=[];
 for(let x=8;x<=len-8+.01;x+=pitch)holes.push({type:"circle",x:x,y:8,r:1.5});
@@ -3970,8 +4176,9 @@ const seen={};const opts=[];
 raw.forEach(p=>{if(!seen[p.id]){seen[p.id]=1;opts.push({id:p.id,name:p.name})}});
 let h=opts.map(o=>'<option value="'+o.id+'">'+o.name+'</option>').join("");
 h+='<option value="__ruler__">Линейка-пробойник (шаг '+fmt(pitchOf())+' мм)</option>';
+h+='<option value="__ring_punch__">Кондуктор пробивки листов под кольца (Ø5, '+S.ringCnt+' кол.)</option>';
 sel.innerHTML=h;
-if(!TPL.piece||(!seen[TPL.piece]&&TPL.piece!=="__ruler__"))TPL.piece=opts.length?opts[0].id:"__ruler__";
+if(!TPL.piece||(!seen[TPL.piece]&&TPL.piece!=="__ruler__"&&TPL.piece!=="__ring_punch__"))TPL.piece=opts.length?opts[0].id:"__ruler__";
 sel.value=TPL.piece;
 }
 function tplStatus(msg,color){const e=el("tplStatus");if(!e)return;e.textContent=msg||"";e.style.color=color||"var(--mut)"}
@@ -4001,7 +4208,11 @@ geo.dispose();
 return Object.assign({},t,{stl:stl,tri:tri});
 });
 renderTplTiles(piece,pr,plan);
+TPL.sig=tplSig(M);
 }catch(e){console.error(e);tplStatus("Ошибка шаблона: "+e.message,"#ff6666")}
+}
+function tplSig(M){
+return [designId(),S.family,S.bookDesign,S.ringD,S.ringCnt,S.ringSp,S.ringGap,S.ringBoard,S.bookW,S.bookH,S.thick,S.seam,S.penLoop,S.penDia,TPL.piece,TPL.printer,TPL.thick,TPL.hole,TPL.stitch,TPL.hw].join("|");
 }
 function fillSelects(){
 const brands=["all"].concat(Array.from(new Set(DEVICES[S.type].map(d=>d[0]))));
@@ -4064,7 +4275,7 @@ const b=el("themeBtn");if(b){b.textContent=S.theme==="light"?"☾":"☀";b.title
 }
 function syncUI(){
 const r=ready();
-applyTheme();
+applyTheme();applyLightPreset();
 hid("casePanel",S.family!=="case");
 hid("cardPanel",S.family!=="card");
 hid("bookPanel",S.family!=="book");
@@ -4074,6 +4285,7 @@ hid("commonDims",isBook());
 hid("pocketPanel",S.family!=="case");
 hid("lock",r);hid("asmLock",r);
 renderInv();
+txt("chInv",invTitle());
 let msg="Нужно выбрать модель/формат и конструкцию.";
 if(isBook())msg=isRing?"Задайте размеры блокнота (или формат), настройте кольца и подтвердите размер, затем выберите конструкцию.":"Задайте размеры книги и подтвердите их, затем выберите конструкцию.";
 else if(isCard())msg="Задайте количество карт и выберите конструкцию картхолдера.";
@@ -4136,11 +4348,11 @@ atr("bookmarkToggle","aria-checked",String(S.bookmark));
 atr("penLoopToggle","aria-checked",String(S.penLoop));
 val("penDia",S.penDia);txt("penDiaOut","Ø"+fmt(S.penDia)+" мм");dis("penDia",!S.penLoop);
 val("ringD",S.ringD);txt("ringDOut","Ø"+fmt(S.ringD)+" мм");
-val("ringCnt",S.ringCnt);val("ringSp",S.ringSp);val("ringGap",S.ringGap);val("ringPreset",S.ringPreset);
+val("ringCnt",S.ringCnt);val("ringSp",S.ringSp);val("ringGap",S.ringGap);val("ringBoard",S.ringBoard);val("ringPreset",S.ringPreset);dis("ringGap",S.ringCnt%2===1);
 let rfk="custom";["a4","a5","a6","b5","b6","personal","pocket"].forEach(k=>{const f=RING_FORMATS[k];if(f&&Math.abs(f[1]-S.bookW)<.5&&Math.abs(f[2]-S.bookH)<.5)rfk=k});val("ringFormat",rfk);
 const ri=el("ringInfo");
 if(ri){
-if(isRing){const rp=ringPositions(S.ringCnt,S.ringSp,S.ringGap),span=rp.length>1?rp[rp.length-1]-rp[0]:0;ri.textContent="Корешок "+fmt(S.ringD+8)+" мм (Ø колец + 8) · размах колец "+fmt(span)+" мм · 2 винта Ø3,5 в усилителе под кольца"+(S.penLoop?" · петля для ручки Ø"+fmt(S.penDia)+" мм":"");}
+if(isRing){const rp=ringPositions(S.ringCnt,S.ringSp,S.ringGap),span=rp.length>1?rp[rp.length-1]-rp[0]:0;const spW=Math.round((S.ringD+2*(S.thick+S.ringBoard)+4)*10)/10;ri.textContent="Корешок "+fmt(spW)+" мм (Ø колец + 2×(кожа + картон) + 4) · размах колец "+fmt(span)+" мм · 2 винта Ø3,5 в усилителе под кольца"+(S.penLoop?" · петля для ручки Ø"+fmt(S.penDia)+" мм":"");}
 else ri.textContent="";
 }
 const bi=el("bookInfo");
@@ -4165,7 +4377,8 @@ else txt("openLbl","Клапан / крышка");
 val("joinAllow",S.join);txt("joinOut",S.join+" мм");
 val("waste",S.waste);txt("wasteOut",S.waste+"%");
 val("color",S.color);val("finish",S.finish);val("thread",S.thread);val("lining",S.lining);
-val("format",S.format);val("quality",S.quality);
+val("format",S.format);val("quality",S.quality);val("lightPreset",S.lightPreset);
+val("priceSkin",S.priceSkin);val("priceHour",S.priceHour);val("costHw",S.costHw);val("margin",S.margin);
 val("stockM",S.stockM);
 atr("splitToggle","aria-checked",String(S.split));
 atr("rotToggle","aria-checked",String(S.autoRot));
@@ -4265,7 +4478,12 @@ return '<div class="stockmap"><h5>'+b.name+(b.copy>1?' №'+b.copy:'')+' · '+fm
 htm("joinList",M.joins.length?M.joins.map(j=>'<li><b>'+j.id+'</b> · '+j.parts.join(" ↔ ")+'<br><code>'+(j.axis==="x"?"вертикальный":"горизонтальный")+' стык · припуск '+j.allow+' мм</code></li>').join(""):"<li>Стыков нет: все детали цельные.</li>");
 if(!us.length||!totalCopies)htm("splitWarn",'<div class="errbar">⚠ Запасы кожи не заданы — добавьте кусок в блоке «07 · Мои запасы кожи».<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn brass sm" data-quick-inv="a4">+ A4</button><button class="btn sm" data-quick-inv="a3">+ A3</button></div></div>');
 else if(M.unplaced&&M.unplaced.length)htm("splitWarn",'<div class="errbar">⚠ Не помещается деталей: '+M.unplaced.length+' — '+M.unplaced.map(u=>u.name+' ('+fmt(u.w)+'×'+fmt(u.h)+')').join("; ")+'. Включите «Делить детали», уменьшите стык или добавьте кусок большего размера.<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn brass sm" data-quick-inv="a4">+ A4</button><button class="btn sm" data-quick-inv="a3">+ A3</button><button class="btn sm" data-quick-inv="a2">+ A2</button>'+(!S.split?'<button class="btn sm" data-quick-split="1">Включить деление деталей</button>':"")+'</div></div>');
-else htm("splitWarn",'<div class="okbar">✓ Все детали размещены в ваших запасах: кусков использовано '+(M.invUsed||0)+' из '+totalCopies+', стыков '+M.joins.length+'.</div>');
+else{
+const leftN=leftoverRects(M).length;
+htm("splitWarn",'<div class="okbar">✓ Все детали размещены в ваших запасах: кусков использовано '+(M.invUsed||0)+' из '+totalCopies+', стыков '+M.joins.length+'.'+(leftN?' <button class="btn sm" data-add-leftovers="1" style="margin-left:8px">+ Остатки в запасы ('+leftN+')</button>':'')+'</div>');
+}
+const sp=el("spliceScheme");
+if(sp)htm("spliceScheme",M.joins.length?('<div class="card" style="background:transparent;border:1px dashed var(--line);margin-top:10px;padding:12px"><h4 style="font-size:12.5px;color:var(--brass2);margin-bottom:4px">Схема стыка деталей (J)</h4>'+spliceSVG(S.join)+'<p class="hint" style="margin:6px 0 0">Спустите края на 0,5–0,6 толщины кожи, нанесите клей на зону нахлёста '+fmt(S.join)+' мм, прикатайте, пробейте и прошейте по линии шва. Совместите парные метки J1A/J1B.</p></div>'):"");
 }
 let buildTimer=0;
 function render(light){
@@ -4274,7 +4492,7 @@ syncUI();renderRule();
 if(!ready()){
 const svg=el("patternSvg");if(svg)svg.innerHTML="";
 htm("specBody","<tr><td colspan='5'>Выберите параметры и конструкцию</td></tr>");
-["joinList","stockSummary","checkList","splitWarn","stockMaps","printSummary","printWarn","testReport","hwList","compareBox","nestLegend","fmtBody","blankCard"].forEach(id=>htm(id,""));
+["joinList","stockSummary","checkList","splitWarn","stockMaps","spliceScheme","printSummary","printWarn","testReport","hwList","compareBox","nestLegend","fmtBody","blankCard"].forEach(id=>htm(id,""));
 htm("techBody",'<div class="dlhint">Техкарта, 3D-сборка и расход появятся после выбора параметров и конструкции.</div>');
 htm("tplTiles","");tplStatus("Выберите параметры и конструкцию — шаблоны станут доступны.");
 const ls=el("layerSvg");if(ls)ls.innerHTML="";
@@ -4286,8 +4504,9 @@ return;
 }
 const M=derive();
 renderSteps(M);
-renderBoard(M);renderPrint(M);renderSplit(M);renderSpec(M);renderBlank(M);renderLeather(M);renderCompare();renderTech(M);renderLayer(M);
+renderBoard(M);renderPrint(M);renderSplit(M);renderSpec(M);renderBlank(M);renderLeather(M);renderCost(M);renderCompare();renderTech(M);renderLayer(M);
 tplRefreshPieces(M);txt("tplPitch",fmt(M.pitch)+" мм");
+if(TPL.tiles&&TPL.tiles.length&&TPL.sig&&TPL.sig!==tplSig(M)){TPL.tiles=[];TPL.sig="";htm("tplTiles","");dis("tplAll",true);tplStatus("Параметры изделия изменились — пересчитайте 3D-шаблон.");}
 txt("chParts",M.pieces.length);txt("chSheets",sheetsOf(M));
 txt("patternSub",M.gusset
 ?("Крой с кромкой: панели по размеру + полоса, задающая глубину "+fmt(M.depth+2*M.t)+" мм.")
@@ -4402,6 +4621,7 @@ on("penDia","input",e=>set({penDia:+e.target.value},true));
 on("ringFormat","change",e=>{const f=RING_FORMATS[e.target.value];if(!f)return;set({bookW:f[1],bookH:f[2],bookConfirmed:true})});
 on("ringPreset","change",e=>{const k=e.target.value,p=RING_PRESETS[k];if(!p)return;if(k==="custom"){set({ringPreset:k});return}set({ringPreset:k,ringCnt:p.cnt,ringSp:p.sp,ringGap:p.gap})});
 on("ringD","input",e=>set({ringD:+e.target.value},true));
+on("ringBoard","change",e=>set({ringBoard:+e.target.value}));
 ["ringCnt","ringSp","ringGap"].forEach(k=>on(k,"change",e=>{const p={};p[k]=+e.target.value;p.ringPreset="custom";set(p)}));
 on("bookConfirm","click",()=>{set({bookConfirmed:true});toast("Размер подтверждён")});
 ["A","B","C"].forEach(k=>{on("dim"+k,"change",e=>{if(isCard())return;const p={};p[k]=+e.target.value;if(!isBook())p.model="custom";set(p)})});
@@ -4467,13 +4687,21 @@ const swarn=el("splitWarn");
 if(swarn)swarn.addEventListener("click",e=>{
 const b=e.target.closest("[data-quick-inv]");
 if(b){addInvPreset(b.dataset.quickInv);toast("Кусок кожи добавлен");return}
-if(e.target.closest("[data-quick-split]")){set({split:true});toast("Деление деталей включено")}
+if(e.target.closest("[data-quick-split]")){set({split:true});toast("Деление деталей включено");return}
+if(e.target.closest("[data-add-leftovers]")){
+const M=derive(),lr=leftoverRects(M);
+if(!lr.length){toast("Свободных остатков ≥ 50×50 мм нет");return}
+S.inv=S.inv.concat(lr.map((x,i)=>({id:"r"+Date.now()+"_"+i,name:x.name+" "+x.w+"×"+x.h,w:x.w,h:x.h,qty:1})));
+save();syncUI();render();toast("Остатки добавлены в запасы: "+lr.length);
+}
 });
 const il=el("invList");
 if(il){
 il.addEventListener("click",e=>{
 const b=e.target.closest("[data-del]");if(!b)return;
-const i=+b.dataset.del;S.inv=S.inv.filter((_,k)=>k!==i);save();syncUI();render();
+const i=+b.dataset.del;
+if(!confirm("Удалить кусок «"+(S.inv[i]?S.inv[i].name:"")+"» из запасов?"))return;
+S.inv=S.inv.filter((_,k)=>k!==i);save();syncUI();render();
 });
 il.addEventListener("change",e=>{
 const inp=e.target.closest("[data-qty]");if(!inp)return;
@@ -4483,7 +4711,10 @@ const i=+inp.dataset.qty;S=sanitize(Object.assign({},S,{inv:S.inv.map((it,k)=>k=
 on("splitToggle","click",()=>set({split:!S.split}));
 on("rotToggle","click",()=>set({autoRot:!S.autoRot},true));
 on("marksToggle","click",()=>set({marks3d:!S.marks3d}));
-on("quality","change",e=>{S=sanitize(Object.assign({},S,{quality:e.target.value}));save();resize3D();applyShadowQuality()});
+on("quality","change",e=>{S=sanitize(Object.assign({},S,{quality:e.target.value}));save();resize3D();applyShadowQuality();setupPost();if(ready3)build3D()});
+on("lightPreset","change",e=>{S=sanitize(Object.assign({},S,{lightPreset:e.target.value}));save();applyLightPreset();if(renderer)renderer.shadowMap.needsUpdate=true});
+["priceSkin","priceHour","costHw","margin"].forEach(k=>on(k,"change",e=>{const p={};p[k]=+e.target.value;S=sanitize(Object.assign({},S,p));save();if(ready())renderCost(derive())}));
+const camSeg=el("camSeg");if(camSeg)camSeg.addEventListener("click",e=>{const b=e.target.closest("[data-cam]");if(!b)return;setCamView(b.dataset.cam);qa("#camSeg button").forEach(x=>x.classList.toggle("on",x===b))});
 const pm={pCal:"cal",pLegend:"legend",pHardware:"hardware",pGlue:"glue",pStitch:"stitch",pJoins:"joins",pLabels:"labels",pMini:"mini",pEconomy:"economy"};
 Object.keys(pm).forEach(id=>on(id,"change",e=>setPrint(pm[id],e.target.checked)));
 on("showStitch","change",e=>setPrint("stitch",e.target.checked));
@@ -4510,7 +4741,38 @@ on("fabTop","click",()=>window.scrollTo({top:0,behavior:REDUCED?"auto":"smooth"}
 window.addEventListener("scroll",()=>{const f=el("fabBar");if(f)f.classList.toggle("show",window.scrollY>360)},{passive:true});
 qa(".switch").forEach(b=>{if(!b.hasAttribute("aria-label")){const p=b.parentElement,lab=p?p.querySelector("label"):null;if(lab)b.setAttribute("aria-label",lab.textContent.trim())}});
 qa("input[type=range],input[type=number],input[type=text],select").forEach(i=>{if(i.id&&!i.hasAttribute("aria-label")&&!i.closest("label")){const p=i.closest(".row,.sl,.dim"),lab=p?p.querySelector("label"):null;if(lab)i.setAttribute("aria-label",lab.textContent.trim())}});
-on("resetAll","click",()=>{S=sanitize(DEF);fillSelects();fillModels();fillDesigns();buildRefs();save();render();toast("Всё сброшено к умолчаниям")});
+on("resetAll","click",()=>{if(!confirm("Сбросить всё к заводским настройкам? Инвентарь кожи, конструкция и настройки будут удалены."))return;S=sanitize(DEF);TPL.tiles=[];TPL.sig="";htm("tplTiles","");fillSelects();fillModels();fillDesigns();buildRefs();save();render();toast("Всё сброшено к умолчаниям")});
+const psel=el("presetSel");
+if(psel)psel.addEventListener("change",e=>{
+const key=e.target.value,p=PRESETS[key];e.target.value="";
+if(!p)return;
+set(Object.assign({},p));
+fillSelects();fillModels();
+toast("Пресет применён · "+designName());
+});
+on("saveProj","click",()=>{
+const data={app:"craftcases",version:2,savedAt:new Date().toISOString(),state:S};
+downloadBlob(new Blob([JSON.stringify(data,null,1)],{type:"application/json"}),"craftcases_project_"+(designId()||"project")+".json");
+toast("Проект сохранён в JSON");
+});
+on("loadProj","click",()=>{const f=el("projFile");if(f)f.click()});
+on("projFile","change",e=>{
+const f=e.target.files&&e.target.files[0];if(!f)return;
+const rd=new FileReader();
+rd.onload=()=>{
+try{
+const obj=JSON.parse(String(rd.result));
+const st=(obj&&obj.state)?obj.state:obj;
+if(!st||typeof st!=="object")throw new Error("нет состояния");
+S=sanitize(st);
+TPL.tiles=[];TPL.sig="";htm("tplTiles","");
+fillSelects();fillModels();fillDesigns();buildRefs();save();render();
+toast("Проект загружен");
+}catch(err){toast("Не удалось открыть проект: "+err.message)}
+e.target.value="";
+};
+rd.readAsText(f);
+});
 on("randomBtn","click",()=>{
 const keys=Object.keys(designs()),id=keys[Math.floor(Math.random()*keys.length)];
 const p={color:COLORS[Math.floor(Math.random()*COLORS.length)],finish:FINISHES[Math.floor(Math.random()*FINISHES.length)][0],thick:Math.round((isCard()?1+Math.random()*1.2:1.4+Math.random()*1.8)*10)/10};
@@ -4527,7 +4789,7 @@ on("dxfBtn","click",()=>{if(ready())downloadDXF(derive())});
 on("bTechPrint","click",()=>{if(ready())techPrint(derive())});
 ["bDlPng","pngBtn","pngBtn2"].forEach(id=>on(id,"click",snapshot));
 ["previewBtn","previewBtn2"].forEach(id=>on(id,"click",openPreview));
-const close=()=>hid("preview",true);
+const close=()=>{hid("preview",true);if(window.__pvFocus&&window.__pvFocus.focus){try{window.__pvFocus.focus()}catch(e){}}};
 on("closePreview","click",close);on("closePreview2","click",close);on("previewScrim","click",close);
 on("doPrint","click",()=>printPages(false));
 ["camBtn","camBtn2"].forEach(id=>on(id,"click",()=>{if(ready3)build3D()}));
@@ -4572,7 +4834,7 @@ on("tplThick","change",e=>{TPL.thick=clamp(nv(e.target.value,3),1.5,6)});
 on("tplHole","change",e=>{TPL.hole=clamp(nv(e.target.value,1.6),.8,3)});
 on("tplStitch","change",e=>{TPL.stitch=e.target.checked});
 on("tplHw","change",e=>{TPL.hw=e.target.checked});
-on("tplPiece","change",e=>{TPL.piece=e.target.value});
+on("tplPiece","change",e=>{TPL.piece=e.target.value;TPL.tiles=[];TPL.sig="";htm("tplTiles","");dis("tplAll",true);tplStatus("Нажмите «Рассчитать шаблон» для выбранной детали.")});
 on("tplBuild","click",tplGenerate);
 on("tplAll","click",()=>{
 const piece=tplCurrentPiece(derive());const base="shablon_"+((piece&&piece.id)||"detail")+"_";
@@ -4587,7 +4849,29 @@ const b=e.target.closest("[data-tpl-dl]");if(!b)return;
 const t=TPL.tiles[+b.dataset.tplDl];if(!t||!t.stl)return;
 downloadBlob(new Blob([t.stl],{type:"model/stl"}),base+t.key+".stl");
 });
-document.addEventListener("keydown",e=>{if(e.key==="Escape")hid("preview",true)});
+document.addEventListener("keydown",e=>{
+if(e.key==="Escape"){hid("preview",true);if(window.__pvFocus&&window.__pvFocus.focus){try{window.__pvFocus.focus()}catch(x){}}}
+if(e.key==="Tab"&&!el("preview").hidden){
+const m=el("preview").querySelector(".modal");if(!m)return;
+const f=Array.from(m.querySelectorAll("button,select,input,a[href]")).filter(x=>!x.disabled&&!x.hidden&&x.offsetParent!==null);
+if(!f.length)return;const first=f[0],last=f[f.length-1];
+if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+}
+});
+// сворачивание групп управления
+(function(){
+const KEY="atelier_grps";
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){st={}}
+qa("#controls .grp").forEach((g,i)=>{
+if(st[i])g.classList.add("collapsed");
+const h=g.querySelector(":scope > .gt");if(!h)return;
+h.setAttribute("role","button");h.tabIndex=0;h.title="Свернуть / развернуть блок";h.setAttribute("aria-expanded",String(!g.classList.contains("collapsed")));
+const tog=()=>{g.classList.toggle("collapsed");h.setAttribute("aria-expanded",String(!g.classList.contains("collapsed")));st[i]=g.classList.contains("collapsed");try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+h.addEventListener("click",tog);
+h.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tog()}});
+});
+})();
 window.addEventListener("resize",()=>{
 if(ready3)resize3D();
 if(aReady)asmResize();
