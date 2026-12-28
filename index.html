@@ -288,11 +288,16 @@ footer b{color:var(--brass)}#printRoot{display:none}
 @media print{body>*:not(#printRoot){display:none!important}#printRoot{display:block!important}.print-page{page-break-after:always;break-after:page;width:210mm;height:297mm;overflow:hidden;background:#fff}.print-page:last-child{page-break-after:auto}.print-page svg{display:block}.tech-page{width:210mm;padding:14mm 15mm;background:#fff;color:#111;font:11pt/1.5 Arial,sans-serif;page-break-after:always}.tech-page h1{font-size:17pt;margin-bottom:4mm}.tech-page h2{font-size:12.5pt;margin:5mm 0 2mm;border-bottom:1px solid #999;padding-bottom:1mm}.tech-page ol,.tech-page ul{padding-left:6mm}.tech-page li{margin-bottom:1.6mm}.tech-page table{width:100%;border-collapse:collapse;font-size:10pt}.tech-page td,.tech-page th{border:1px solid #999;padding:1.6mm 2mm;text-align:left}}
 @page{size:A4;margin:0}
 .invlist{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
-.invitem{display:flex;align-items:center;gap:8px;background:#1d130c;border:1px solid var(--line);border-radius:9px;padding:6px 9px;font-size:12px}
+.invitem{display:flex;align-items:center;flex-wrap:wrap;gap:8px;background:#1d130c;border:1px solid var(--line);border-radius:9px;padding:6px 9px;font-size:12px}
 .invitem b{color:var(--brass2);font-weight:800}.invitem .grow{flex:1;color:var(--dim)}
 .invitem input{width:52px!important;padding:4px 6px!important;text-align:center}
 .invitem button{background:transparent;border:0;color:var(--mut);cursor:pointer;font-size:15px;line-height:1}
 .invitem button:hover{color:var(--ox)}
+.invdefs{flex-basis:100%;display:flex;flex-direction:column;gap:4px;border-top:1px dashed var(--line);padding-top:5px}
+.invdef{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:11px;color:var(--dim)}
+.invdef input{width:44px!important;padding:2px 4px!important}
+.invdef select{padding:2px 4px!important;font-size:11px;width:auto}
+.invdef label{display:inline-flex;align-items:center;gap:3px}
 .stockmaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:10px}
 .stockmap{background:var(--paper);color:#3a2712;border-radius:10px;padding:9px}
 .stockmap h5{font-size:12px;margin-bottom:5px}
@@ -331,8 +336,11 @@ body.light .fab{background:rgba(255,250,240,.95)}
 .saveTag.show{opacity:1}
 @media(max-width:640px){.fab{left:10px;right:10px;bottom:10px;justify-content:center}.fab .btn{flex:1}.fab .btn.ghost{display:none}}
 #controls .grp>.gt{cursor:pointer;user-select:none;justify-content:flex-start}
+#controls .grp>.gt .gsum{display:none}
+#controls .grp.collapsed>.gt .gsum{display:inline-block;margin-left:auto;padding-left:8px;font-size:10.5px;font-weight:700;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%;letter-spacing:0}
 #controls .grp>.gt:after{content:"▾";margin-left:auto;color:var(--mut);font-size:11px;transition:.2s}
 #controls .grp.collapsed>.gt{margin-bottom:0}
+#controls .grp.collapsed>.gt .gsum+.x,#controls .grp.collapsed>.gt:after{margin-left:6px}
 #controls .grp.collapsed>.gt:after{content:"▸"}
 #controls .grp.collapsed>*:not(.gt){display:none!important}
 </style>
@@ -395,6 +403,8 @@ body.light .fab{background:rgba(255,250,240,.95)}
 <div class="row"><button class="btn brass sm grow" id="demoBtn">Демо-образ</button></div>
 <div class="row"><select id="presetSel" class="grow" aria-label="Быстрый пресет изделия"><option value="">— Быстрый пресет изделия —</option><option value="macbook_air">MacBook Air 13 · слипкейс с карманом</option><option value="ipad_slip">iPad Pro 11 · слипкейс</option><option value="bifold6">Бифолд на 6 карт + отсек для денег</option><option value="slots_money">Слотовый на 6 карт + деньги</option><option value="ring_a5">Блокнот A5 на 6 кольцах + петля для ручки</option><option value="book_150">Обложка книги 150×220</option></select></div>
 <div class="row"><button class="btn ghost sm grow" id="saveProj">💾 Сохранить проект</button><button class="btn ghost sm grow" id="loadProj">📂 Открыть проект</button><input type="file" id="projFile" accept=".json,application/json" hidden></div>
+<div class="row"><select id="slotSel" class="grow" aria-label="Слоты проекта"><option value="">— Слоты проекта (0/5) —</option></select><button class="btn ghost sm" id="slotSave" title="Сохранить текущий проект в слот" aria-label="Сохранить в слот">💾+</button><button class="btn ghost sm" id="slotLoad" title="Загрузить выбранный слот" aria-label="Загрузить слот">📂</button><button class="btn ghost sm" id="slotDel" title="Удалить выбранный слот" aria-label="Удалить слот">🗑</button></div>
+<div class="row"><button class="btn ghost sm grow" id="shareLink">🔗 Скопировать ссылку на проект</button></div>
 <p class="hint">Остальные параметры заданы по умолчанию и запоминаются отдельно для каждой линии. Заголовки групп можно сворачивать кликом.</p></div>
 <div class="grp" id="casePanel"><div class="gt"><em>01</em> Устройство</div>
 <div class="row"><div class="seg grow" id="typeSeg"><button data-type="laptop" class="on">Ноутбуки</button><button data-type="tablet">Планшеты</button><button data-type="ebook">Э-книги</button></div></div>
@@ -410,6 +420,7 @@ body.light .fab{background:rgba(255,250,240,.95)}
 <div class="sl"><label>Паспортов</label><input id="passportCount" type="range" min="1" max="3" step="1"><output id="passportCountOut"></output></div>
 <p class="hint" id="cardInfo"></p></div>
 <div class="grp" id="bookPanel" hidden><div class="gt"><em>01</em> Книга</div>
+<div class="row" id="bookFmtRow"><label style="width:96px">Формат книги</label><select id="bookFormat" class="grow"><option value="">— свой размер —</option><option value="a5">A5 · 148×210</option><option value="a4">A4 · 210×297</option><option value="b5">B5 · 176×250</option><option value="a6">A6 · 105×148</option><option value="b60">60×90/16 · 145×215</option><option value="b84_32">84×108/32 · 130×200</option><option value="b84_16">84×108/16 · 205×260</option><option value="b70_16">70×100/16 · 170×240</option></select></div>
 <div class="dims">
 <div class="dim"><label>Ширина</label><div class="step"><button data-book="bookW:-1">−</button><input id="bookW" type="number" min="70" max="320" step="1"><button data-book="bookW:1">+</button></div></div>
 <div class="dim"><label>Высота</label><div class="step"><button data-book="bookH:-1">−</button><input id="bookH" type="number" min="100" max="420" step="1"><button data-book="bookH:1">+</button></div></div>
@@ -485,14 +496,14 @@ body.light .fab{background:rgba(255,250,240,.95)}
 <div class="row"><label class="grow">Автоповорот</label><button class="switch" id="rotToggle" role="switch"></button></div>
 <div class="row"><label>Качество</label><select id="quality" class="grow"><option value="high">Высокое</option><option value="med">Среднее</option><option value="low">Эконом</option></select></div>
 <div class="row" style="margin-top:11px"><button class="btn ghost sm grow" id="resetAll">Сбросить всё</button><button class="btn ghost sm" id="randomBtn">Random</button></div>
-<p class="hint">Наполнение убрано из превью: показывается только изделие со слоями выкройки. Наполнение осталось в 3D-сборке.</p></div>
+<p class="hint">В превью «Изделие» — изделие с лёгким наполнением (карты в картхолдерах) и слоями выкройки; полный набор наполнения (книга, листы, паспорт, купюры) — в 3D-сборке.</p></div>
 <div class="grp"><div class="gt"><em>07</em> Мои запасы кожи</div>
 <div class="row"><select id="invPreset" class="grow"></select><button class="btn brass sm" id="invAdd">+ Добавить</button></div>
 <div class="invlist" id="invList"></div>
 <div class="row"><label>Поле отступа</label><input id="stockM" type="number" min="0" max="30" step="1" style="width:82px"></div>
 <div class="row"><label class="grow">Делить детали под куски</label><button class="switch" id="splitToggle" role="switch"></button></div>
 <div class="sl"><label>Стык (склейка)</label><input id="joinAllow" type="range" min="3" max="18" step="1"><output id="joinOut"></output></div>
-<p class="hint">Добавьте куски, которые есть в наличии: A4, A3, A2, обрезки, чепрак. Детали, не влезающие в кусок, делятся на части со стыком J и печатаются 1:1 на A4.</p></div>
+<p class="hint">Добавьте куски, которые есть в наличии: A4, A3, A2, обрезки, чепрак. Детали, не влезающие в кусок, делятся на части со стыком J и печатаются 1:1 на A4. Кнопка «⚠» у куска отмечает дефект (дыру, царапину, клеймо): раскрой обходит его, а зона показывается на карте.</p></div>
 <div class="grp"><div class="gt"><em>08</em> Печать A4 · состав</div>
 <div class="opts">
 <label class="check"><input type="checkbox" id="pCal">Калибровка</label>
@@ -505,7 +516,9 @@ body.light .fab{background:rgba(255,250,240,.95)}
 <label class="check"><input type="checkbox" id="pMini">Мини-легенда</label>
 <label class="check"><input type="checkbox" id="pEconomy">Экономная раскладка</label>
 <label class="check"><input type="checkbox" id="pLining">Подкладка (лекала)</label>
-</div></div>
+</div>
+<div class="row" style="margin-top:8px"><label class="grow" style="font-size:11.5px">Детали к печати</label><button class="btn ghost sm" id="printSelAll">Все</button><button class="btn ghost sm" id="printSelNone">Снять</button></div>
+<div id="printPieces" class="opts" style="max-height:140px;overflow:auto;margin-top:4px;padding-right:4px"></div></div>
 </aside>
 <div class="stagecol">
 <div class="stage" id="stage">
@@ -899,6 +912,7 @@ letter_3:{name:"Letter / A4 · 3 кольца (108 мм)",cnt:3,sp:108,gap:0},
 custom:{name:"Свой шаг колец",cnt:6,sp:19,gap:51}
 };
 const RING_FORMATS={a4:["A4",210,297],a5:["A5",148,210],a6:["A6",105,148],b5:["B5",176,250],b6:["B6",128,188],personal:["Personal",95,171],pocket:["Pocket",81,120]};
+const BOOK_FORMATS={a5:["A5",148,210],a4:["A4",210,297],b5:["B5",176,250],a6:["A6",105,148],b60:["60×90/16",145,215],b84_32:["84×108/32",130,200],b84_16:["84×108/16",205,260],b70_16:["70×100/16",170,240]};
 const ANALOGS={
 slip:"Bellroy Classic/Laptop Sleeve · Harber London Slim · Woolnut · Mujjo",
 strap:"Hardgraft Flat Pack · Woolnut/Harber с ремешком-петлёй",
@@ -944,7 +958,7 @@ design:"",cardDesign:"",pocketCount:0,pocketType:"card",ease:6,seam:6,thick:2.2,
 edgeMode:"auto",stock:"a4",stockW:250,stockH:350,stockM:8,split:true,join:8,maxPart:220,waste:15,format:"a4",
 inv:[{id:"i1",name:"A4",w:210,h:297,qty:1}],
 view3d:"product",marks3d:true,open:0,explode:0,light:1.5,angle:35,autoRot:true,fill:true,quality:"high",economy:true,lightPreset:"studio",priceSkin:25,priceHour:500,costHw:150,margin:60,version:2,hwSnapHole:3.5,hwLockW:16,hwLockH:9,hwRivetD:3,hwPostD:4,
-print:{cal:true,legend:true,hardware:true,glue:true,stitch:true,joins:true,labels:true,mini:true,economy:true,lining:true},
+print:{cal:true,legend:true,hardware:true,glue:true,stitch:true,joins:true,labels:true,mini:true,economy:true,lining:true},skipPieces:[],
 picked:{device:false,design:false},dimT:{A:false,B:false,C:false},casePrefs:null,cardPrefs:null,bookPrefs:null,theme:"dark",
 ringPreset:"a5_6",ringD:20,ringCnt:6,ringSp:19,ringGap:51,ringBoard:2,penLoop:false,penDia:14};
 function sanitize(x){
@@ -982,7 +996,9 @@ d.ringBoard=clamp(nv(d.ringBoard,2),1,3.5);
 d.penDia=clamp(nv(d.penDia,14),8,22);d.penLoop=!!d.penLoop;
 d.moneySlot=!!d.moneySlot;
 if(Array.isArray(src.inv)&&src.inv.length){
-d.inv=src.inv.slice(0,40).map((it,i)=>{it=(it&&typeof it==="object")?it:{};const w=clamp(nv(it.w,210),40,2000),h=clamp(nv(it.h,297),40,2000);return{id:String(it.id||("i"+(i+1))),name:String(it.name||("Кусок "+(i+1))).slice(0,48),w:Math.round(w*10)/10,h:Math.round(h*10)/10,qty:clamp(Math.round(nv(it.qty,1)),1,60)}});
+d.inv=src.inv.slice(0,40).map((it,i)=>{it=(it&&typeof it==="object")?it:{};const w=clamp(nv(it.w,210),40,2000),h=clamp(nv(it.h,297),40,2000);
+const defects=(Array.isArray(it.defects)?it.defects.slice(0,12):[]).map(dd=>{dd=(dd&&typeof dd==="object")?dd:{};const dw=clamp(nv(dd.w,20),5,2000),dh=clamp(nv(dd.h,20),5,2000);return{x:Math.round(clamp(nv(dd.x,0),0,Math.max(0,w-dw))*10)/10,y:Math.round(clamp(nv(dd.y,0),0,Math.max(0,h-dh))*10)/10,w:Math.round(Math.min(dw,w)*10)/10,h:Math.round(Math.min(dh,h)*10)/10,type:["hole","scratch","stamp"].indexOf(dd.type)>=0?dd.type:"hole"}});
+return{id:String(it.id||("i"+(i+1))),name:String(it.name||("Кусок "+(i+1))).slice(0,48),w:Math.round(w*10)/10,h:Math.round(h*10)/10,qty:clamp(Math.round(nv(it.qty,1)),1,60),defects:defects}});
 }else{
 const st=STOCKS.find(x=>x.id===d.stock);
 if(d.stock==="custom")d.inv=[{id:"i1",name:"Свой кусок",w:clamp(nv(d.stockW,250),40,2000),h:clamp(nv(d.stockH,350),40,2000),qty:1}];
@@ -1005,12 +1021,25 @@ d.light=clamp(d.light,.2,2.5);d.angle=clamp(d.angle,0,360);d.patina=clamp(d.pati
 d.split=!!d.split;d.autoRot=!!d.autoRot;d.fill=!!d.fill;d.marks3d=!!d.marks3d;
 d.passport=!!d.passport;d.bookmark=!!d.bookmark;d.bookConfirmed=!!d.bookConfirmed;
 Object.keys(DEF.print).forEach(k=>{d.print[k]=!!d.print[k]});
+d.skipPieces=Array.isArray(src.skipPieces)?src.skipPieces.filter(x=>typeof x==="string"&&x.length<80).slice(0,80):[];
 Object.keys(DEF.picked).forEach(k=>{d.picked[k]=!!d.picked[k]});
 Object.keys(DEF.dimT).forEach(k=>{d.dimT[k]=!!d.dimT[k]});
 return d;
 }
 let S=sanitize(null);
 try{S=sanitize(JSON.parse(localStorage.getItem("atelier23")||"null"))}catch(e){S=sanitize(null)}
+const SLOTS_KEY="atelier23_slots";
+function loadSlots(){try{const a=JSON.parse(localStorage.getItem(SLOTS_KEY)||"[]");return Array.isArray(a)?a.slice(0,5):[]}catch(e){return[]}}
+function saveSlots(a){try{localStorage.setItem(SLOTS_KEY,JSON.stringify(a.slice(0,5)))}catch(e){}}
+function encodeShare(st){const j=JSON.stringify(st);return btoa(unescape(encodeURIComponent(j))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function decodeShare(str){const b=String(str).replace(/-/g,"+").replace(/_/g,"/");const pad=b+"=".repeat((4-b.length%4)%4);return JSON.parse(decodeURIComponent(escape(atob(pad))))}
+try{
+if(location.hash&&location.hash.indexOf("#s=")===0){
+const st=decodeShare(location.hash.slice(3));S=sanitize(st);
+if(history.replaceState)history.replaceState(null,"",location.pathname+location.search);
+window.__shareLoaded=true;
+}
+}catch(eShare){console.warn("share link",eShare)}
 let cal=100;
 try{cal=clamp(parseFloat(localStorage.getItem("atelier23cal"))||100,60,170)}catch(e){cal=100}
 let saveT=0,saveTagT=0;
@@ -1482,7 +1511,12 @@ function invUsables(){
 const m=invMargin();
 return (S.inv||[]).map((it,idx)=>{
 const uw=Math.max(10,it.w-2*m),uh=Math.max(10,it.h-2*m);
-return{idx,name:it.name,w:it.w,h:it.h,qty:it.qty,uw:uw,uh:uh};
+const defects=(Array.isArray(it.defects)?it.defects:[]).map(dd=>{
+const x=dd.x-m,y=dd.y-m,x0=Math.max(0,x),y0=Math.max(0,y),x1=Math.min(uw,x+dd.w),y1=Math.min(uh,y+dd.h);
+if(x1<=x0+.5||y1<=y0+.5)return null;
+return{x:Math.round(x0*10)/10,y:Math.round(y0*10)/10,w:Math.round((x1-x0)*10)/10,h:Math.round((y1-y0)*10)/10,type:dd.type||"hole"};
+}).filter(Boolean);
+return{idx,name:it.name,w:it.w,h:it.h,qty:it.qty,uw:uw,uh:uh,defects:defects};
 });
 }
 function rectOverlap(a,b){return a.x<b.x+b.w-.001&&a.x+a.w>b.x+.001&&a.y<b.y+b.h-.001&&a.y+a.h>b.y+.001}
@@ -1609,7 +1643,10 @@ M.rawPieces=raw;M.inv=us;M.stock={name:invTitle(),m:m};
 const copies=[];
 us.forEach(u=>{for(let k=0;k<u.qty;k++)copies.push({u:u,parent:u.idx,copy:k+1})});
 const bins=[];let opened=0;
-const openBin=()=>{if(opened>=copies.length)return null;const c=copies[opened++];const b=mkBin(c.u,c.parent,c.copy);b.index=bins.length;bins.push(b);return b};
+const openBin=()=>{if(opened>=copies.length)return null;const c=copies[opened++];const b=mkBin(c.u,c.parent,c.copy);b.index=bins.length;
+const defs=c.u.defects||[];
+if(defs.length){defs.forEach(d=>binPlace(b,{x:d.x,y:d.y,w:d.w,h:d.h,rot:false},0));b.defects=defs.map(d=>({x:d.x,y:d.y,w:d.w,h:d.h,type:d.type}));b.rects=[];b.usedArea=0}
+bins.push(b);return b};
 const tryPlace=(w,h,gap,noRot)=>{
 let best=null;
 for(let k=0;k<bins.length;k++){const f=binFit(bins[k],w,h,gap,noRot);if(f){const sc=f.sm*1000+f.lg;if(!best||sc<best.sc)best={bin:bins[k],fit:f,sc:sc}}}
@@ -1651,7 +1688,7 @@ const items=splitForInventory(p,us,jm,seq);
 items.forEach((it,i)=>{emit(p,e.qq,it,items.length>1,i,items.length)});
 });
 M.pieces=out;M.joins=Array.from(jm.values()).filter(j=>j.parts.length>1);
-M.bins=bins.map(b=>({index:b.index,parent:b.parent,copy:b.copy,name:b.u.name,w:b.u.w,h:b.u.h,uw:b.u.uw,uh:b.u.uh,usedArea:b.usedArea,rects:b.rects.map(r=>Object.assign({},r)),free:b.free.map(r=>({x:r.x,y:r.y,w:r.w,h:r.h}))}));
+M.bins=bins.map(b=>({index:b.index,parent:b.parent,copy:b.copy,name:b.u.name,w:b.u.w,h:b.u.h,uw:b.u.uw,uh:b.u.uh,usedArea:b.usedArea,rects:b.rects.map(r=>Object.assign({},r)),defects:(b.defects||[]).map(r=>Object.assign({},r)),free:b.free.map(r=>({x:r.x,y:r.y,w:r.w,h:r.h}))}));
 M.unplaced=unplaced;M.oversize=unplaced.length;M.invCount=copies.length;M.invUsed=bins.length;
 M.area=0;M.bboxArea=0;M.stitchLen=0;M.edge=0;M.holes=0;
 M.pieces.forEach(p=>{M.area+=polyArea(p.poly)*p.qty;M.bboxArea+=p.w*p.h*p.qty;M.stitchLen+=polyLen(p.stitch)*p.qty;M.edge+=polyLen(p.poly)*p.qty;M.holes+=p.holes.length*p.qty});
@@ -1689,8 +1726,10 @@ const derive=()=>allocate(deriveRaw());
 const tilesOf=(w,h)=>({nx:Math.max(1,Math.ceil((w-SHEET.ov)/(SHEET.pw-SHEET.ov))),ny:Math.max(1,Math.ceil((h-SHEET.ov)/(SHEET.ph-SHEET.ov)))});
 const needsTile=p=>{const t=tilesOf(p.w,p.h);return t.nx*t.ny>1};
 function printPieces(M){
-const arr=(M.pieces||[]).slice();
-if(S.print.lining&&M.liningPieces&&M.liningPieces.length)Array.prototype.push.apply(arr,M.liningPieces);
+const skip=S.skipPieces||[];
+const pick=arr=>(arr||[]).filter(p=>p&&skip.indexOf(p.uid||p.id)<0);
+const arr=pick(M.pieces);
+if(S.print.lining&&M.liningPieces&&M.liningPieces.length)Array.prototype.push.apply(arr,pick(M.liningPieces));
 return arr;
 }
 function buildPrintPlan(M){
@@ -1718,7 +1757,7 @@ if(f){binPlace(bin,f,6);sheets.push({bin:bin,items:[{p:p,x:f.x,y:f.y,rot:f.rot}]
 const nbig=big.reduce((a,p)=>{const t=tilesOf(p.w,p.h);return a+t.nx*t.ny},0);
 return{econ:true,all:pieces,small:small,big:big,sheets:sheets,count:sheets.length+nbig+cal+leg};
 }
-const sheetsOf=M=>buildPrintPlan(M).count;
+const sheetsOf=M=>buildPrintPlan(M).count+((isBook()&&S.bookDesign==="ring_cover"&&S.print.hardware)?1:0);
 function econSheetSVG(sh,idx,total){
 let g=sheetFrame("Детали на листе: "+sh.items.length+" шт","лист "+idx+"/"+total,idx,total);
 g+='<defs><clipPath id="eclip'+idx+'"><rect x="10" y="10" width="190" height="277"/></clipPath></defs><g clip-path="url(#eclip'+idx+')">';
@@ -1906,6 +1945,34 @@ g+='<line x1="16" y1="'+(y+15)+'" x2="194" y2="'+(y+15)+'" stroke="#e5e5e5" stro
 });
 return '<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">'+g+'</svg>';
 }
+function ringJigSVG(M,idx,total){
+const bw=M.cardW||S.bookW,bh=M.cardH||S.bookH,pos=M.ringPositions||ringPositions(S.ringCnt,S.ringSp,S.ringGap);
+const sc=Math.min(1,(297-92)/bh,(210-58)/bw),x0=(210-bw*sc)/2,y0=46,hd=5.5*sc;
+let g=sheetFrame("Кондуктор пробивки листов под кольцевой механизм","Ø5,5 мм · "+pos.length+" колец"+(sc<1?" · масштаб "+fx(sc*100,0)+"%":" · 1:1"),idx,total);
+g+='<rect x="'+fx(x0)+'" y="'+fx(y0)+'" width="'+fx(bw*sc)+'" height="'+fx(bh*sc)+'" fill="#faf7f0" stroke="#111" stroke-width="0.5"/>';
+g+='<text x="'+fx(x0+bw*sc/2)+'" y="'+fx(y0+bh*sc/2-4)+'" text-anchor="middle" font-size="4" font-family="Arial" font-weight="bold">Блок '+fmt(bw)+'×'+fmt(bh)+' мм</text>';
+g+='<text x="'+fx(x0+bw*sc/2)+'" y="'+fx(y0+bh*sc/2+2.5)+'" text-anchor="middle" font-size="3.2" font-family="Arial" fill="#555">'+(sc<1?"блок больше листа A4 — размеры для разметки, печать в масштабе "+fx(sc*100,0)+"%":"приложите лист к блоку, левый край = линия сгиба")+'</text>';
+const hx=x0+12*sc;
+g+='<line x1="'+fx(hx)+'" y1="'+fx(y0-5)+'" x2="'+fx(hx)+'" y2="'+fx(y0+bh*sc+5)+'" stroke="#3a6ea5" stroke-width="0.3" stroke-dasharray="2 1.2"/>';
+g+='<text x="'+fx(hx)+'" y="'+fx(y0-7)+'" text-anchor="middle" font-size="2.8" font-family="Arial" fill="#3a6ea5">12 мм от края</text>';
+pos.forEach((p,i)=>{
+const cy=y0+(bh/2+p)*sc;
+g+='<circle cx="'+fx(hx)+'" cy="'+fx(cy)+'" r="'+fx(hd/2)+'" fill="#fff" stroke="#b03030" stroke-width="0.55"/>';
+g+='<line x1="'+fx(hx-hd/2-2.5)+'" y1="'+fx(cy)+'" x2="'+fx(hx+hd/2+2.5)+'" y2="'+fx(cy)+'" stroke="#b03030" stroke-width="0.25"/>';
+g+='<line x1="'+fx(hx)+'" y1="'+fx(cy-hd/2-2.5)+'" x2="'+fx(hx)+'" y2="'+fx(cy+hd/2+2.5)+'" stroke="#b03030" stroke-width="0.25"/>';
+g+='<text x="'+fx(hx+hd/2+3.5)+'" y="'+fx(cy+1)+'" font-size="3" font-family="Arial" fill="#b03030">'+(i+1)+' · '+fmt(p)+'</text>';
+});
+g+='<line x1="'+fx(x0+bw*sc/2)+'" y1="'+fx(y0+bh*sc)+'" x2="'+fx(x0+bw*sc/2)+'" y2="'+fx(y0+bh*sc+8)+'" stroke="#111" stroke-width="0.3"/>';
+const ty=Math.min(270,y0+bh*sc+16);
+const span=pos.length>1?pos[pos.length-1]-pos[0]:0;
+["1. Блок — "+fmt(bw)+"×"+fmt(bh)+" мм (формат "+(RING_FORMATS[S.ringPreset]?RING_FORMATS[S.ringPreset][0]:(fmt(bw)+"×"+fmt(bh)))+"). Размах колец "+fmt(span)+" мм.",
+"2. Наложите лист на лицевую сторону блока, совместив левый край листа с линией сгиба (12 мм до центра отверстий).",
+"3. Пробейте отверстия Ø5,5 мм пробойником или кондуктором; при пачке листов — по 2–3 листа, сверяя отверстия со схемой.",
+"4. Схема колец: " + pos.length + " шт × шаг " + fmt(S.ringSp) + " мм" + (S.ringGap > 0 ? ", между группами " + fmt(S.ringGap) + " мм" : "") + " · механизм " + (S.ringPreset !== "custom" ? S.ringPreset : "свой") + " · Ø кольца " + fmt(S.ringD) + " мм.",
+"5. Совпадение отверстий с механизмом проверьте до пробивки всей пачки; крайние отверстия — по размаху " + fmt(span) + " мм."
+].forEach((t,i)=>{g+='<text x="14" y="'+fx(ty+i*5)+'" font-size="3" font-family="Arial" fill="#222">'+t+'</text>'});
+return '<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">'+g+'</svg>';
+}
 function renderLegendPreview(){
 const svg=el("legendPreview");if(!svg)return;
 const rows=legendRows();let g="";
@@ -1924,6 +1991,7 @@ const total=calOnly?1:sheetsOf(M);
 if(S.print.cal||calOnly)out.push({cap:"Калибровка",svg:calSVG(idx++,total)});
 if(calOnly)return out;
 if(S.print.legend)out.push({cap:"Легенда",svg:legendSVG(idx++,total)});
+if(isBook()&&S.bookDesign==="ring_cover"&&S.print.hardware)out.push({cap:"Кондуктор пробивки листов",svg:ringJigSVG(M,idx++,total)});
 const plan=buildPrintPlan(M);
 if(plan.econ){
 plan.sheets.forEach(sh=>{out.push({cap:"Детали · лист "+(out.length+1),svg:econSheetSVG(sh,idx++,total)})});
@@ -2391,7 +2459,9 @@ const M=derive();const old=TPL.piece;TPL.piece="__ring_punch__";const p=tplCurre
 const plan=tplPlan(p,{name:"t",w:220,h:220},{hole:1.6,stitch:false,hw:true,pitch:3.5});
 const span=p&&p.holes.length>=2?p.holes[p.holes.length-1].y-p.holes[0].y:0;
 const ok=!!p&&p.holes.length===6&&Math.abs(span-127)<1e-6&&plan.tiles.length>=1&&plan.tiles[0].holes.length===6;
-res.push(["Кондуктор пробивки листов под кольца",ok,"отверстий "+p.holes.length+" · размах "+fmt(span)+" мм · плиток "+plan.tiles.length]);
+const pages=buildPages(M),jigPage=pages.find(x=>/Кондуктор/.test(x.cap));
+const jigOk=!!jigPage&&jigPage.svg.indexOf("<circle")>=0&&(jigPage.svg.match(/<circle/g)||[]).length>=6;
+res.push(["Кондуктор пробивки листов под кольца",ok&&jigOk,"отверстий "+p.holes.length+" · размах "+fmt(span)+" мм · плиток "+plan.tiles.length+" · страница PDF "+(jigPage?"есть":"нет")]);
 }catch(e){res.push(["Кондуктор пробивки листов под кольца",false,e.message])}
 })();
 // заготовка считается по цельным деталям, а не по частям деления
@@ -2423,6 +2493,40 @@ const sum=parts.reduce((a,p)=>a+p.w,0);
 const ok=parts.length===2&&!!raw&&Math.abs(sum-S.join-raw.w)<.02;
 res.push(["Нахлёст стыка = "+(S.join)+" мм (полный)",ok,parts.length+" частей · сумма "+fmt(sum)+" − нахлёст = "+fmt(sum-S.join)+" vs "+fmt(raw?raw.w:0)]);
 }catch(e){res.push(["Нахлёст стыка",false,e.message])}
+})();
+// выбор деталей для печати
+(function(){
+try{
+S=sanitize(Object.assign({},backup,{family:"card",cardDesign:"ch_bifold",cardCount:4,thick:1.4,lining:"suede",inv:[I("A4",210,297,4)],passport:false,skipPieces:[]}));
+const M=derive();const all=printPieces(M).length,pagesAll=buildPages(M).length;
+S=sanitize(Object.assign({},S,{skipPieces:[M.pieces[0].uid]}));
+const M2=derive();const sel=printPieces(M2).length,pagesSel=buildPages(M2).length;
+S=sanitize(Object.assign({},S,{skipPieces:[M.pieces[0].uid]}));
+const ok=all-sel===1&&pagesSel<=pagesAll&&sel>=1;
+res.push(["Печать: выбор деталей",ok,"деталей "+all+" → "+sel+" · листов "+pagesAll+" → "+pagesSel]);
+}catch(e){res.push(["Печать: выбор деталей",false,e.message])}
+})();
+// ссылка на проект: кодирование/декодирование состояния
+(function(){
+try{
+const st=Object.assign({},backup,{family:"book",bookDesign:"ring_cover",bookW:148,bookH:210,bookConfirmed:true,thick:2.4,color:"#5a3a22",inv:[{id:"x1",name:"A4",w:210,h:297,qty:2,defects:[{x:20,y:30,w:40,h:40,type:"stamp"}]}],hwSnapHole:4.5});
+const enc=encodeShare(st),dec=sanitize(decodeShare(enc));
+const ok=dec.family==="book"&&dec.bookDesign==="ring_cover"&&Math.abs(dec.bookW-148)<1e-6&&dec.inv.length===1&&dec.inv[0].defects.length===1&&Math.abs(dec.hwSnapHole-4.5)<1e-6;
+res.push(["Ссылка на проект (#s=…)",ok,"состояние "+JSON.stringify(st).length+" → ссылка "+enc.length+" симв. · дефект сохранён"]);
+}catch(e){res.push(["Ссылка на проект (#s=…)",false,e.message])}
+})();
+// дефекты кожи: размещение обходит дыры/царапины/клейма
+(function(){
+try{
+const sq=[[0,0],[100,0],[100,90],[0,90]];
+const mkM=()=>({pieces:[{id:"t",name:"Тест",w:100,h:90,qty:1,poly:sq,holes:[],folds:[],marks:[],notches:[],joins:[]}],t:2,pitch:3.5});
+S=sanitize(Object.assign({},backup,{split:false,stockM:8,inv:[{id:"d1",name:"Кусок 200×200",w:200,h:200,qty:1,defects:[]}]}));
+const M0=allocate(mkM());
+S=sanitize(Object.assign({},backup,{split:false,stockM:8,inv:[{id:"d1",name:"Кусок 200×200",w:200,h:200,qty:1,defects:[{x:8,y:8,w:184,h:110,type:"hole"}]}]}));
+const M1=allocate(mkM());
+const ok=(M0.unplaced.length===0)&&(M1.unplaced.length===1)&&M1.bins[0].defects.length===1;
+res.push(["Дефекты кожи: размещение обходит дефект",ok,"без дефекта: не влезает "+M0.unplaced.length+" · с дефектом: "+M1.unplaced.length+" · дефектов на карте "+M1.bins[0].defects.length]);
+}catch(e){res.push(["Дефекты кожи: размещение обходит дефект",false,e.message])}
 })();
 // лекала подкладки в печати
 (function(){
@@ -2464,7 +2568,7 @@ htm("ruleExplain","Блокнот <b>"+fmt(S.bookW)+"×"+fmt(S.bookH)+" мм</b>
 txt("rulePractice","Практика: A5/Personal — 6 колец 19/51 мм, A6 — 13/38 мм, A4 — 4 кольца 80 мм или 3 кольца 108 мм. Кольца Ø15–25 мм; кожа 1,4–2,0 мм + картон 1,5–2 мм для жёсткости обложки. Отверстия в блоке листов — Ø5–6 мм по шагу колец.");
 txt("ruleSkin",fmt(S.thick)+" мм · "+finishName()+" · "+liningName());
 txt("ruleCol1","Параметр колец");
-htm("ruleBody",[["Колец, шт",S.ringCnt],["Диаметр кольца, мм",S.ringD],["Шаг колец, мм",S.ringSp],["Между группами, мм",S.ringGap||0],["Размах колец, мм",span]].map(s=>'<tr><td>'+s[0]+'</td><td class="mono">'+fmt(s[1])+'</td><td class="yes">'+fmt(S.ringD+8)+' мм корешок</td></tr>').join(""));
+htm("ruleBody",[["Колец, шт",S.ringCnt],["Диаметр кольца, мм",S.ringD],["Шаг колец, мм",S.ringSp],["Между группами, мм",S.ringGap||0],["Размах колец, мм",span]].map(s=>'<tr><td>'+s[0]+'</td><td class="mono">'+fmt(s[1])+'</td><td class="yes">'+fmt(S.ringD+2*(S.thick+S.ringBoard)+4)+' мм корешок</td></tr>').join(""));
 return;
 }
 if(isBook()){
@@ -3625,11 +3729,15 @@ const src=ready3?el("gl"):el("fallback");
 if(!src.width||!src.height)return toast("Сцена не готова");
 const o=document.createElement("canvas");o.width=src.width;o.height=src.height;
 const x=o.getContext("2d");x.fillStyle="#171009";x.fillRect(0,0,o.width,o.height);x.drawImage(src,0,0);
-const fs=Math.max(18,o.width/50);
-x.fillStyle="rgba(20,13,7,.78)";x.fillRect(0,o.height-fs*2.4,o.width,fs*2.4);
-x.fillStyle="#d9a441";x.fillRect(0,o.height-fs*2.4,o.width,2);
+const fs=Math.max(18,o.width/50),M=derive();
+const fName=(FINISHES.find(f=>f[0]===S.finish)||["",""])[1]||S.finish,tName=(THREADS.find(t=>t[0]===S.thread)||["",""])[1]||S.thread;
+x.fillStyle="rgba(20,13,7,.82)";x.fillRect(0,o.height-fs*2.9,o.width,fs*2.9);
+x.fillStyle="#d9a441";x.fillRect(0,o.height-fs*2.9,o.width,2);
 x.fillStyle="#f3ead8";x.font="600 "+fs+"px Manrope,sans-serif";x.textBaseline="middle";
-x.fillText(designName()+" · "+edgeLabel(derive().gusset)+" · кожа "+fmt(S.thick)+" мм",fs*.8,o.height-fs*1.2);
+x.fillText(designName()+" · "+edgeLabel(M.gusset)+" · кожа "+fmt(S.thick)+" мм",fs*.8,o.height-fs*1.95);
+x.fillStyle="#c9b697";x.font="500 "+Math.round(fs*.62)+"px Manrope,sans-serif";
+x.fillText("Изделие "+fmt(M.outer.w)+"×"+fmt(M.outer.h)+"×"+fmt(M.outer.d)+" мм · "+fName+" · патина "+fmt(S.patina)+"% · нить "+tName,fs*.8,o.height-fs*.95);
+x.textAlign="right";x.fillStyle="#d9a441";x.fillText("craftcases · GitHub Pages",o.width-fs*.8,o.height-fs*.95);x.textAlign="left";
 const a=document.createElement("a");a.href=o.toDataURL("image/png");a.download="preview_"+(designId()||"item")+".png";a.click();
 }
 const ASTAGES=[
@@ -4023,12 +4131,13 @@ if(!stampReady||!stampVisible)return;
 stampControls.update();
 stampRenderer.render(stampScene,stampCamera);
 }
-let loopStarted=false,elapsed=0;
+let loopStarted=false,elapsed=0,fpsAcc=0,fpsN=0,fpsLast=0,fpsDone=false;
 function startLoop(){
 if(loopStarted)return;loopStarted=true;
 const loop=()=>{
 requestAnimationFrame(loop);
 elapsed+=.016;
+const nowTs=performance.now();
 if(ready3&&studioVisible&&renderer&&scene&&camera&&controls){
 controls.autoRotate=S.autoRot&&!REDUCED;
 controls.update();
@@ -4038,6 +4147,13 @@ keyL.position.set(Math.sin(a)*d*1.1,d*1.2,Math.cos(a)*d*1.1);
 }
 if(!REDUCED&&dust){dust.rotation.y+=.0003;dust.position.y=Math.sin(elapsed*.18)*.012}
 if(composer)composer.render();else renderer.render(scene,camera);
+if(!REDUCED&&!fpsDone&&S.quality==="high"&&document.visibilityState==="visible"){
+const dt=nowTs-fpsLast;fpsLast=nowTs;
+if(dt>0&&dt<500){fpsAcc+=dt;fpsN++;
+if(fpsAcc>2600){const fps=fpsN*1000/fpsAcc;fpsAcc=0;fpsN=0;
+if(fps<20){fpsDone=true;S=sanitize(Object.assign({},S,{quality:"med"}));save();resize3D();applyShadowQuality();setupPost();if(ready3)build3D();val("quality",S.quality);toast("Графика не успевает ("+Math.round(fps)+" fps) — качество снижено до «Среднее»")}
+}}
+}else{fpsLast=nowTs;fpsAcc=0;fpsN=0}
 }
 asmLoop();
 stampLoop();
@@ -4306,7 +4422,13 @@ if(el("tplStitch"))el("tplStitch").checked=TPL.stitch;if(el("tplHw"))el("tplHw")
 function renderInv(){
 const box=el("invList");if(!box)return;
 if(!S.inv||!S.inv.length){box.innerHTML='<div class="hint">Запасы не заданы — добавьте кусок кожи.</div>';return}
-box.innerHTML=S.inv.map((it,i)=>'<div class="invitem"><b>'+it.name+'</b><span class="grow">'+fmt(it.w)+'×'+fmt(it.h)+' мм</span><span>×</span><input type="number" min="1" max="60" step="1" value="'+it.qty+'" data-qty="'+i+'" aria-label="Количество"><button data-del="'+i+'" title="Удалить">✕</button></div>').join("");
+const DTYPES={hole:"Дыра",scratch:"Царапина",stamp:"Клеймо"};
+box.innerHTML=S.inv.map((it,i)=>{
+const defs=it.defects||[];
+let d="";
+if(defs.length)d='<div class="invdefs">'+defs.map((dd,j)=>'<div class="invdef"><span>⚠</span><select data-def-type="'+i+':'+j+'" aria-label="Тип дефекта">'+Object.keys(DTYPES).map(k=>'<option value="'+k+'"'+(dd.type===k?' selected':'')+'>'+DTYPES[k]+'</option>').join("")+'</select><label>X<input type="number" min="0" max="'+Math.floor(it.w)+'" step="1" value="'+Math.round(dd.x)+'" data-def-x="'+i+':'+j+'"></label><label>Y<input type="number" min="0" max="'+Math.floor(it.h)+'" step="1" value="'+Math.round(dd.y)+'" data-def-y="'+i+':'+j+'"></label><label>Ш<input type="number" min="5" step="1" value="'+Math.round(dd.w)+'" data-def-w="'+i+':'+j+'"></label><label>В<input type="number" min="5" step="1" value="'+Math.round(dd.h)+'" data-def-h="'+i+':'+j+'"></label><button data-def-del="'+i+':'+j+'" title="Убрать дефект">✕</button></div>').join("")+'</div>';
+return '<div class="invitem"><b>'+it.name+'</b><span class="grow">'+fmt(it.w)+'×'+fmt(it.h)+' мм'+(defs.length?' · дефектов '+defs.length:'')+'</span><span>×</span><input type="number" min="1" max="60" step="1" value="'+it.qty+'" data-qty="'+i+'" aria-label="Количество"><button data-def-add="'+i+'" title="Отметить дефект (дыра, царапина, клеймо)">⚠</button><button data-del="'+i+'" title="Удалить">✕</button>'+d+'</div>';
+}).join("");
 }
 function addInvPreset(id){
 const st=STOCKS.find(x=>x.id===id);
@@ -4351,7 +4473,8 @@ hid("casePanel",S.family!=="case");
 hid("cardPanel",S.family!=="card");
 hid("bookPanel",S.family!=="book");
 const isRing=isBook()&&S.bookDesign==="ring_cover";
-hid("ringPanel",!isRing);hid("bookDDim",isRing);hid("penDiaRow",!S.penLoop);
+hid("ringPanel",!isRing);hid("bookDDim",isRing);hid("penDiaRow",!S.penLoop);hid("bookFmtRow",isRing);
+if(isBook()&&!isRing){let bfk="";Object.keys(BOOK_FORMATS).forEach(k=>{const f=BOOK_FORMATS[k];if(f&&Math.abs(f[1]-S.bookW)<.5&&Math.abs(f[2]-S.bookH)<.5)bfk=k});val("bookFormat",bfk)}
 hid("commonDims",isBook());
 hid("pocketPanel",S.family!=="case");
 hid("lock",r);hid("asmLock",r);
@@ -4389,7 +4512,7 @@ if(pill){
 if(isBook()){pill.textContent="Не применяется";pill.className="edge-pill flat"}
 else{pill.textContent=edgeLabel(g);pill.className="edge-pill "+(g?"gus":"flat")}
 }
-txt("edgeNums",isBook()?(isRing?("корешок "+fmt(S.ringD+8)+" мм"):("корешок "+fmt(S.bookD+2*S.thick+4)+" мм")):("C "+fmt(S.C)+" / предел "+fmt(lim)+" мм"));
+txt("edgeNums",isBook()?(isRing?("корешок "+fmt(S.ringD+2*(S.thick+S.ringBoard)+4)+" мм"):("корешок "+fmt(S.bookD+2*S.thick+4)+" мм")):("C "+fmt(S.C)+" / предел "+fmt(lim)+" мм"));
 const scaleMax=Math.max(lim*1.8,(isBook()?S.bookD:S.C)*1.15,isCard()?12:20);
 const ef=el("edgeFill");if(ef)ef.style.width=clamp((isBook()?S.bookD:S.C)/scaleMax*100,2,100)+"%";
 const em=el("edgeMark");if(em)em.style.left=clamp((isBook()?100:lim)/scaleMax*100,0,100)+"%";
@@ -4430,7 +4553,7 @@ const bi=el("bookInfo");
 if(bi){
 if(isRing){
 const rp=ringPositions(S.ringCnt,S.ringSp,S.ringGap),span=rp.length>1?rp[rp.length-1]-rp[0]:0;
-bi.textContent="Блокнот "+fmt(S.bookW)+"×"+fmt(S.bookH)+" мм · корешок "+fmt(S.ringD+8)+" мм · клапан "+fmt(clamp(S.bookW*.3,32,64))+" мм · кольца "+S.ringCnt+" × Ø"+fmt(S.ringD)+" мм (размах "+fmt(span)+" мм)"+(S.bookConfirmed?"":" · подтвердите размер");
+bi.textContent="Блокнот "+fmt(S.bookW)+"×"+fmt(S.bookH)+" мм · корешок "+fmt(S.ringD+2*(S.thick+S.ringBoard)+4)+" мм · клапан "+fmt(clamp(S.bookW*.3,32,64))+" мм · кольца "+S.ringCnt+" × Ø"+fmt(S.ringD)+" мм (размах "+fmt(span)+" мм)"+(S.bookConfirmed?"":" · подтвердите размер");
 }else{
 const spine=S.bookD+2*S.thick+4,flap=clamp(S.bookW*.45,42,78);
 bi.textContent="Корешок "+fmt(spine)+" мм · клапан "+fmt(flap)+" мм · подгибка 18 мм · посадка +4 по ширине, +6 по высоте · закладка "+(S.bookmark?"включена":"выключена")+(S.bookConfirmed?"":" · подтвердите размер");
@@ -4496,6 +4619,29 @@ if(veil)veil.classList.toggle("off",!r||ready3||fallbackMode);
 const disIds=["topPdf","pdfBtn","pdfBtn2","svgBtn","svgBtn2","dxfBtn","techBtn","previewBtn","previewBtn2","bDlPdf","bDlSvg","bDlPng","pngBtn","pngBtn2","camBtn","camBtn2","rotBtn","openBtn","openBtn2","viewBtn","bCompare","bNestSvg","bTechTxt","bTechPrint","tplBuild","fabPdf","fabPages"];
 disIds.forEach(id=>dis(id,!r));
 dis("tplAll",!r||!TPL.tiles.length);
+updateGrpSums();
+}
+function updateGrpSums(){
+const fin=(FINISHES.find(f=>f[0]===S.finish)||["",""])[1]||S.finish,lin=(LININGS.find(l=>l[0]===S.lining)||["",""])[1]||S.lining;
+const r=ready(),ql={high:"высокое",med:"среднее",low:"эконом"}[S.quality]||S.quality,lp={studio:"студия",day:"день",warm:"мастерская",night:"контраст"}[S.lightPreset]||S.lightPreset;
+qa("#controls .grp").forEach(g=>{
+const sp=g.querySelector(":scope > .gt > .gsum");if(!sp)return;
+const em=g.querySelector(":scope > .gt > em"),k=em?em.textContent.trim():"";let s="";
+if(g.id==="casePanel")s=r?(designName()+" · "+fmt(S.A)+"×"+fmt(S.B)+"×"+fmt(S.C)):"не выбрано";
+else if(g.id==="cardPanel")s=(S.cardDesign?designName():"не выбрано")+" · "+S.cardCount+" карт"+(S.moneySlot?" + деньги":"");
+else if(g.id==="bookPanel")s=r?designName()+" · "+fmt(S.bookW)+"×"+fmt(S.bookH):"не выбран";
+else if(g.id==="commonDims")s=fmt(S.thick)+" мм · "+fin+" · "+lin;
+else if(g.id==="pocketPanel")s=S.pocketCount?S.pocketCount+" × "+((POCKET_TYPES[S.pocketType]||["",""])[1]||""):"без карманов";
+else if(k==="00")s=r?"✓ готово":"выберите изделие";
+else if(k==="03")s=r?edgeLabel(useGus()):"";
+else if(k==="04")s=r?designName():"";
+else if(k==="05")s=fmt(S.thick)+" мм · "+fin+" · "+lin;
+else if(k==="05б")s="кнопка Ø"+fmt(S.hwSnapHole)+" · замок "+fmt(S.hwLockW)+"×"+fmt(S.hwLockH);
+else if(k==="06")s="качество "+ql+" · "+lp;
+else if(k==="07")s=invTitle();
+else if(k==="08"){const sk=(S.skipPieces||[]).length;s=sk?"снято "+sk+" дет.":"все детали · "+sheetsOf(derive())+" л. A4"}
+sp.textContent=s;
+});
 }
 function renderCal(){
 const k=96/25.4*cal/100,svg=el("calRuler");
@@ -4511,8 +4657,14 @@ svg.innerHTML=t+'<text x="52" y="15.6" font-size="2.6" text-anchor="middle" fill
 val("rCal",cal);txt("calOut","100 мм ≈ "+Math.round(100*k)+" px");
 }
 function renderPrint(M){
-const plan=buildPrintPlan(M),sheets=plan.count,tiled=plan.big.length;
-htm("printSummary",[["Формат","A4"],["Поле","10 мм"],["Листов",sheets],["Деталей",M.pieces.length],["Плитками",tiled],["Раскладка",plan.econ?"экономная":"1 деталь = лист"]].map(x=>'<div class="stat"><div class="v">'+x[1]+'</div><div class="l">'+x[0]+'</div></div>').join(""));
+const plan=buildPrintPlan(M),sheets=sheetsOf(M),tiled=plan.big.length;
+const selBox=el("printPieces");
+if(selBox){
+const skip=S.skipPieces||[];
+const all=(M.pieces||[]).concat((S.print.lining&&M.liningPieces)?M.liningPieces:[]);
+selBox.innerHTML=all.map(p=>{const id=p.uid||p.id;const on=skip.indexOf(id)<0;return '<label class="check" style="font-size:11.5px"><input type="checkbox" data-print-piece="'+id+'"'+(on?' checked':'')+'>'+p.name+(p.w&&p.h?' · '+fmt(p.w)+'×'+fmt(p.h):'')+'</label>'}).join("")||'<span class="hint">Нет деталей</span>';
+}
+htm("printSummary",[["Формат","A4"],["Поле","10 мм"],["Листов",sheets],["Деталей",printPieces(M).length+(S.skipPieces&&S.skipPieces.length?" / "+((M.pieces||[]).length+((S.print.lining&&M.liningPieces)?M.liningPieces.length:0)):"")],["Плитками",tiled],["Раскладка",plan.econ?"экономная":"1 деталь = лист"]].map(x=>'<div class="stat"><div class="v">'+x[1]+'</div><div class="l">'+x[0]+'</div></div>').join(""));
 if(plan.econ&&plan.small.length)htm("printWarn",'<div class="okbar">✓ Экономная раскладка: '+plan.small.length+' дет. упакованы на '+plan.sheets.length+' лист(ов) A4'+(tiled?' · '+tiled+' крупн. дет. разложены плитками с перекрытием 8 мм':'')+'.</div>');
 else if(tiled>0)htm("printWarn",'<div class="warnbar">'+tiled+' дет. больше печатного поля A4 — разложены на несколько листов с перекрытием 8 мм, крестами и точками V/H.</div>');
 else htm("printWarn",'<div class="okbar">✓ Все детали помещаются на один лист A4 каждая.</div>');
@@ -4522,6 +4674,9 @@ function stockMapSVG(bin,rects,m){
 const pad=7;
 let g='<rect x="'+pad+'" y="'+pad+'" width="'+bin.w+'" height="'+bin.h+'" fill="#fff" stroke="#3a2712" stroke-width="1.2"/>';
 g+='<rect x="'+(pad+m)+'" y="'+(pad+m)+'" width="'+bin.uw+'" height="'+bin.uh+'" fill="none" stroke="#c9a876" stroke-width="0.6" stroke-dasharray="3 2"/>';
+(bin.defects||[]).forEach(d=>{
+g+='<rect x="'+(pad+m+d.x)+'" y="'+(pad+m+d.y)+'" width="'+d.w+'" height="'+d.h+'" fill="#c0453a33" stroke="#c0453a" stroke-width="1" stroke-dasharray="2.5 1.5" rx="1"/><text x="'+(pad+m+d.x+2)+'" y="'+(pad+m+d.y+d.h-2)+'" font-size="4.2" fill="#8c2a22" font-family="Arial">дефект</text>';
+});
 rects.forEach((r,i)=>{
 const col=HUES[i%HUES.length];
 g+='<rect x="'+(pad+m+r.x)+'" y="'+(pad+m+r.y)+'" width="'+r.w+'" height="'+r.h+'" fill="'+col+'33" stroke="'+col+'" stroke-width="1.1" rx="1"/><text x="'+(pad+m+r.x+2)+'" y="'+(pad+m+r.y+5)+'" font-size="4.4" fill="#2b1c0c" font-family="Arial">'+r.name.slice(0,24)+'</text>';
@@ -4691,6 +4846,7 @@ on("bookmarkToggle","click",()=>set({bookmark:!S.bookmark}));
 on("penLoopToggle","click",()=>set({penLoop:!S.penLoop}));
 on("penDia","input",e=>set({penDia:+e.target.value},true));
 on("ringFormat","change",e=>{const f=RING_FORMATS[e.target.value];if(!f)return;set({bookW:f[1],bookH:f[2],bookConfirmed:true})});
+on("bookFormat","change",e=>{const f=BOOK_FORMATS[e.target.value];if(!f)return;set({bookW:f[1],bookH:f[2],bookConfirmed:false});toast("Формат "+f[0]+" · "+f[1]+"×"+f[2]+" мм — подтвердите размер")});
 on("ringPreset","change",e=>{const k=e.target.value,p=RING_PRESETS[k];if(!p)return;if(k==="custom"){set({ringPreset:k});return}set({ringPreset:k,ringCnt:p.cnt,ringSp:p.sp,ringGap:p.gap})});
 on("ringD","input",e=>set({ringD:+e.target.value},true));
 on("ringBoard","change",e=>set({ringBoard:+e.target.value}));
@@ -4769,15 +4925,33 @@ save();syncUI();render();toast("Остатки добавлены в запас�
 });
 const il=el("invList");
 if(il){
+const setInv=(inv)=>{S=sanitize(Object.assign({},S,{inv:inv}));save();syncUI();render()};
 il.addEventListener("click",e=>{
+const da=e.target.closest("[data-def-add]");
+if(da){const i=+da.dataset.defAdd,it=S.inv[i];if(!it)return;
+const defs=(it.defects||[]).slice();const dw=Math.min(30,Math.max(5,Math.round(it.w*0.2))),dh=Math.min(30,Math.max(5,Math.round(it.h*0.2)));
+defs.push({x:Math.max(0,Math.round((it.w-dw)/2)),y:Math.max(0,Math.round((it.h-dh)/2)),w:dw,h:dh,type:"hole"});
+setInv(S.inv.map((x,k)=>k===i?Object.assign({},x,{defects:defs}):x));toast("Дефект добавлен — укажите его положение и размер");return;
+}
+const dd=e.target.closest("[data-def-del]");
+if(dd){const p=dd.dataset.defDel.split(":"),i=+p[0],j=+p[1];const it=S.inv[i];if(!it)return;
+const defs=(it.defects||[]).filter((_,k)=>k!==j);setInv(S.inv.map((x,k)=>k===i?Object.assign({},x,{defects:defs}):x));return;
+}
 const b=e.target.closest("[data-del]");if(!b)return;
 const i=+b.dataset.del;
 if(!confirm("Удалить кусок «"+(S.inv[i]?S.inv[i].name:"")+"» из запасов?"))return;
-S.inv=S.inv.filter((_,k)=>k!==i);save();syncUI();render();
+setInv(S.inv.filter((_,k)=>k!==i));
 });
 il.addEventListener("change",e=>{
-const inp=e.target.closest("[data-qty]");if(!inp)return;
-const i=+inp.dataset.qty;S=sanitize(Object.assign({},S,{inv:S.inv.map((it,k)=>k===i?Object.assign({},it,{qty:+inp.value}):it)}));save();syncUI();render();
+const q=e.target.closest("[data-qty]");
+if(q){const i=+q.dataset.qty;setInv(S.inv.map((it,k)=>k===i?Object.assign({},it,{qty:+q.value}):it));return}
+const attrs=[["defType","type"],["defX","x"],["defY","y"],["defW","w"],["defH","h"]];
+for(let a=0;a<attrs.length;a++){
+const inp=e.target.closest("[data-"+attrs[a][0]+"]");if(!inp)continue;
+const p=inp.getAttribute("data-"+attrs[a][0]).split(":"),i=+p[0],j=+p[1];const it=S.inv[i];if(!it||!it.defects||!it.defects[j])return;
+const defs=it.defects.map((d,k)=>{if(k!==j)return d;const nd=Object.assign({},d);const key=attrs[a][1];nd[key]=key==="type"?inp.value:+inp.value;return nd});
+setInv(S.inv.map((x,k)=>k===i?Object.assign({},x,{defects:defs}):x));return;
+}
 });
 }
 on("splitToggle","click",()=>set({split:!S.split}));
@@ -4790,6 +4964,17 @@ on("lightPreset","change",e=>{S=sanitize(Object.assign({},S,{lightPreset:e.targe
 const camSeg=el("camSeg");if(camSeg)camSeg.addEventListener("click",e=>{const b=e.target.closest("[data-cam]");if(!b)return;setCamView(b.dataset.cam);qa("#camSeg button").forEach(x=>x.classList.toggle("on",x===b))});
 const pm={pCal:"cal",pLegend:"legend",pHardware:"hardware",pGlue:"glue",pStitch:"stitch",pJoins:"joins",pLabels:"labels",pMini:"mini",pEconomy:"economy",pLining:"lining"};
 Object.keys(pm).forEach(id=>on(id,"change",e=>setPrint(pm[id],e.target.checked)));
+const ppBox=el("printPieces");
+if(ppBox){
+ppBox.addEventListener("change",e=>{
+const cb=e.target.closest("[data-print-piece]");if(!cb)return;
+const id=cb.getAttribute("data-print-piece");const set0=new Set(S.skipPieces||[]);
+if(cb.checked)set0.delete(id);else set0.add(id);
+S=sanitize(Object.assign({},S,{skipPieces:Array.from(set0)}));save();render();
+});
+on("printSelAll","click",()=>{S=sanitize(Object.assign({},S,{skipPieces:[]}));save();render();toast("Печатаются все детали")});
+on("printSelNone","click",()=>{const M=derive();const ids=(M.pieces||[]).map(p=>p.uid||p.id);S=sanitize(Object.assign({},S,{skipPieces:ids}));save();render();toast("Детали сняты с печати — отметьте нужные")});
+}
 on("showStitch","change",e=>setPrint("stitch",e.target.checked));
 on("showLabels","change",e=>setPrint("labels",e.target.checked));
 on("rCal","input",e=>{cal=nv(e.target.value,100);save();renderCal();if(ready())renderBoard(derive())});
@@ -4828,6 +5013,45 @@ const data={app:"craftcases",version:2,savedAt:new Date().toISOString(),state:S}
 downloadBlob(new Blob([JSON.stringify(data,null,1)],{type:"application/json"}),"craftcases_project_"+(designId()||"project")+".json");
 toast("Проект сохранён в JSON");
 });
+function applyProjectState(st,msg){
+S=sanitize(st);TPL.tiles=[];TPL.sig="";htm("tplTiles","");
+fillSelects();fillModels();fillDesigns();buildRefs();save();render();
+if(msg)toast(msg);
+}
+function fillSlots(){
+const s=el("slotSel");if(!s)return;const a=loadSlots(),cur=s.value;
+s.innerHTML='<option value="">— Слоты проекта ('+a.length+'/5) —</option>'+a.map((x,i)=>'<option value="'+i+'">'+String(x.name||("Слот "+(i+1))).replace(/[<>&]/g,"")+' · '+String(x.savedAt||"").slice(0,10)+'</option>').join("");
+if(cur&&+cur<a.length)s.value=cur;
+}
+const slotSel=el("slotSel");
+if(slotSel){
+fillSlots();
+on("slotSave","click",()=>{
+const a=loadSlots();
+if(a.length>=5){toast("Все 5 слотов заняты — удалите один");return}
+const nm=prompt("Название слота:",designName()+" · "+new Date().toLocaleDateString("ru-RU"));
+if(nm===null)return;
+a.push({name:(nm||designName()).slice(0,40),savedAt:new Date().toISOString(),state:JSON.parse(JSON.stringify(S))});
+saveSlots(a);fillSlots();el("slotSel").value=String(a.length-1);toast("Сохранено в слот");
+});
+on("slotLoad","click",()=>{
+const a=loadSlots(),i=+(el("slotSel").value);if(el("slotSel").value===""||!a[i]){toast("Выберите слот");return}
+applyProjectState(a[i].state,"Загружен слот: "+a[i].name);
+});
+on("slotDel","click",()=>{
+const a=loadSlots(),v=el("slotSel").value;if(v===""||!a[+v]){toast("Выберите слот");return}
+if(!confirm("Удалить слот «"+a[+v].name+"»?"))return;
+a.splice(+v,1);saveSlots(a);fillSlots();toast("Слот удалён");
+});
+}
+on("shareLink","click",()=>{
+try{
+const url=location.href.split("#")[0]+"#s="+encodeShare(S);
+const done=()=>toast("Ссылка на проект скопирована ("+url.length+" симв.)");
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done,()=>prompt("Скопируйте ссылку:",url));
+else prompt("Скопируйте ссылку:",url);
+}catch(e){toast("Не удалось создать ссылку: "+e.message)}
+});
 on("loadProj","click",()=>{const f=el("projFile");if(f)f.click()});
 on("projFile","change",e=>{
 const f=e.target.files&&e.target.files[0];if(!f)return;
@@ -4837,10 +5061,7 @@ try{
 const obj=JSON.parse(String(rd.result));
 const st=(obj&&obj.state)?obj.state:obj;
 if(!st||typeof st!=="object")throw new Error("нет состояния");
-S=sanitize(st);
-TPL.tiles=[];TPL.sig="";htm("tplTiles","");
-fillSelects();fillModels();fillDesigns();buildRefs();save();render();
-toast("Проект загружен");
+applyProjectState(st,"Проект загружен");
 }catch(err){toast("Не удалось открыть проект: "+err.message)}
 e.target.value="";
 };
@@ -4939,6 +5160,7 @@ let st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){st={}}
 qa("#controls .grp").forEach((g,i)=>{
 if(st[i])g.classList.add("collapsed");
 const h=g.querySelector(":scope > .gt");if(!h)return;
+const sum=document.createElement("span");sum.className="gsum";h.appendChild(sum);
 h.setAttribute("role","button");h.tabIndex=0;h.title="Свернуть / развернуть блок";h.setAttribute("aria-expanded",String(!g.classList.contains("collapsed")));
 const tog=()=>{g.classList.toggle("collapsed");h.setAttribute("aria-expanded",String(!g.classList.contains("collapsed")));st[i]=g.classList.contains("collapsed");try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 h.addEventListener("click",tog);
@@ -4984,6 +5206,7 @@ renderLegendPreview();
 renderDesignDetail();
 render(true);
 stampInit();
+if(window.__shareLoaded)setTimeout(()=>toast("Проект загружен из ссылки"),300);
 setTimeout(()=>{try{runTests()}catch(e){console.warn(e)}},1600);
 window.__booted=true;
 }catch(e){
