@@ -1,5 +1,5 @@
 /* Service worker для GitHub Pages / PWA: офлайн-оболочка + кэш CDN */
-const CACHE = "craftcases-v1";
+const CACHE = "craftcases-v2";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", event => {

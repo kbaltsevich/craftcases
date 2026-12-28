@@ -464,6 +464,15 @@ body.light .fab{background:rgba(255,250,240,.95)}
 <div class="sl"><label>Патина</label><input id="patina" type="range" min="0" max="100" step="1"><output id="patinaOut"></output></div>
 <div class="row"><label>Нить</label><select id="thread" class="grow"></select></div>
 <div class="row"><label>Подкладка</label><select id="lining" class="grow"></select></div></div>
+<div class="grp"><div class="gt"><em>05б</em> Фурнитура · размеры отверстий</div>
+<div class="dims" style="grid-template-columns:repeat(auto-fit,minmax(96px,1fr))">
+<div class="dim"><label>Кнопка, Ø отв.</label><input id="hwSnapHole" type="number" min="1" max="20" step="0.5"></div>
+<div class="dim"><label>Замок, Ш овала</label><input id="hwLockW" type="number" min="4" max="60" step="1"></div>
+<div class="dim"><label>Замок, В овала</label><input id="hwLockH" type="number" min="3" max="40" step="1"></div>
+<div class="dim"><label>Заклёпка, Ø</label><input id="hwRivetD" type="number" min="1" max="20" step="0.5"></div>
+<div class="dim"><label>Винт-пост, Ø</label><input id="hwPostD" type="number" min="1" max="20" step="0.5"></div>
+</div>
+<p class="hint">Размеры отверстий под вашу фурнитуру (кнопка/замок turn-lock/заклёпки/ось веера). Используются в выкройке, 3D-шаблонах и списке закупки.</p></div>
 <div class="grp"><div class="gt"><em>06</em> Студия 3D</div>
 <div class="row"><div class="seg grow" id="segView"><button data-view="product" class="on">Изделие</button><button data-view="flat">Заготовка</button><button data-view="layers">Слои</button></div></div>
 <div class="row"><label>Свет</label><select id="lightPreset" class="grow"><option value="studio">Студия</option><option value="day">Дневной</option><option value="warm">Тёплая мастерская</option><option value="night">Контраст</option></select></div>
@@ -495,6 +504,7 @@ body.light .fab{background:rgba(255,250,240,.95)}
 <label class="check"><input type="checkbox" id="pLabels">Подписи</label>
 <label class="check"><input type="checkbox" id="pMini">Мини-легенда</label>
 <label class="check"><input type="checkbox" id="pEconomy">Экономная раскладка</label>
+<label class="check"><input type="checkbox" id="pLining">Подкладка (лекала)</label>
 </div></div>
 </aside>
 <div class="stagecol">
@@ -933,8 +943,8 @@ cardCount:4,passport:false,passportCount:1,cardOrient:"h",moneySlot:false,bookW:
 design:"",cardDesign:"",pocketCount:0,pocketType:"card",ease:6,seam:6,thick:2.2,color:"#8a5a2b",finish:"crazy",patina:45,thread:"cream",lining:"suede",
 edgeMode:"auto",stock:"a4",stockW:250,stockH:350,stockM:8,split:true,join:8,maxPart:220,waste:15,format:"a4",
 inv:[{id:"i1",name:"A4",w:210,h:297,qty:1}],
-view3d:"product",marks3d:true,open:0,explode:0,light:1.5,angle:35,autoRot:true,fill:true,quality:"high",economy:true,lightPreset:"studio",priceSkin:25,priceHour:500,costHw:150,margin:60,
-print:{cal:true,legend:true,hardware:true,glue:true,stitch:true,joins:true,labels:true,mini:true,economy:true},
+view3d:"product",marks3d:true,open:0,explode:0,light:1.5,angle:35,autoRot:true,fill:true,quality:"high",economy:true,lightPreset:"studio",priceSkin:25,priceHour:500,costHw:150,margin:60,version:2,hwSnapHole:3.5,hwLockW:16,hwLockH:9,hwRivetD:3,hwPostD:4,
+print:{cal:true,legend:true,hardware:true,glue:true,stitch:true,joins:true,labels:true,mini:true,economy:true,lining:true},
 picked:{device:false,design:false},dimT:{A:false,B:false,C:false},casePrefs:null,cardPrefs:null,bookPrefs:null,theme:"dark",
 ringPreset:"a5_6",ringD:20,ringCnt:6,ringSp:19,ringGap:51,ringBoard:2,penLoop:false,penDia:14};
 function sanitize(x){
@@ -960,6 +970,9 @@ if(["auto","flat","gusset"].indexOf(d.edgeMode)<0)d.edgeMode="auto";
 if(["product","flat","layers"].indexOf(d.view3d)<0)d.view3d="product";
 if(["low","med","high"].indexOf(d.quality)<0)d.quality="high";
 if(["studio","day","warm","night"].indexOf(d.lightPreset)<0)d.lightPreset="studio";
+d.version=2;
+d.hwSnapHole=clamp(nv(d.hwSnapHole,3.5),1,20);d.hwLockW=clamp(nv(d.hwLockW,16),4,60);d.hwLockH=clamp(nv(d.hwLockH,9),3,40);
+d.hwRivetD=clamp(nv(d.hwRivetD,3),1,20);d.hwPostD=clamp(nv(d.hwPostD,4),1,20);
 if(["h","v"].indexOf(d.cardOrient)<0)d.cardOrient="h";
 if(["dark","light"].indexOf(d.theme)<0)d.theme="dark";
 if(!RING_PRESETS[d.ringPreset])d.ringPreset="a5_6";
@@ -1179,6 +1192,7 @@ return [Q.p[0]+Q.d[0]*t,Q.p[1]+Q.d[1]*t];
 const polyPath=p=>"M"+p.map(pt=>fx(pt[0],2)+","+fx(pt[1],2)).join("L")+"Z";
 function polyLen(p){let l=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];l+=Math.hypot(b[0]-a[0],b[1]-a[1])}return l}
 function polyArea(p){let a=0;for(let i=0;i<p.length;i++){const q=p[i],r=p[(i+1)%p.length];a+=q[0]*r[1]-r[0]*q[1]}return Math.abs(a)/2}
+function bboxPoly(p){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;p.forEach(q=>{if(q[0]<x0)x0=q[0];if(q[1]<y0)y0=q[1];if(q[0]>x1)x1=q[0];if(q[1]>y1)y1=q[1]});return{x:x0,y:y0,w:x1-x0,h:y1-y0}}
 function dotsAlong(poly,step){
 const out=[];let acc=0;
 for(let i=0;i<poly.length;i++){
@@ -1223,7 +1237,7 @@ folds=[mark(0,flapLen+edgeWrap,pw,flapLen*.78+edgeWrap,"сгиб переда"),
 }else if(/lock/.test(kind)){
 poly=[[pw/2,2],[pw-2,flapLen],[pw-2,bh-2],[2,bh-2],[2,flapLen]];
 folds=[mark(0,flapLen+edgeWrap,pw,flapLen+edgeWrap,"сгиб переда"),mark(0,flapLen+edgeWrap*2,pw,flapLen+edgeWrap*2,"сгиб торца")];
-holes=[hole("oval",pw/2,flapLen*.55,16,9,"замок 16×9")];
+holes=[hole("oval",pw/2,flapLen*.55,S.hwLockW,S.hwLockH,"замок "+fmt(S.hwLockW)+"×"+fmt(S.hwLockH))];
 }else{
 poly=roundedRect(0,0,pw,bh,12+s);
 folds=[mark(0,flapLen,pw,flapLen,"сгиб переда"),mark(0,flapLen+edgeWrap,pw,flapLen+edgeWrap,"сгиб торца")];
@@ -1238,7 +1252,7 @@ const ns=[{x:L/2,label:"центр низа"},{x:L*.25,label:"угол"},{x:L*.7
 P.push(piece("gusset","Кромка · дно и бока",L,gw,roundedRect(0,0,L,gw,4),{notches:ns,notes:"нейтральная линия r+t/2"}));
 }
 if(/band/.test(kind))P.push(piece("band","Лента-ремешок",W+2*s,32,roundedRect(0,0,W+2*s,32,5),{notes:"клапан заправляется под ленту"}));
-if(/lock/.test(kind))P.push(piece("hwpad","Площадка замка",46,40,roundedRect(0,0,46,40,8),{holes:[hole("oval",23,18,16,9,"замок 16×9"),hole("slot",12,32,3,1.5,"лапки"),hole("slot",34,32,3,1.5,"")],notes:"усилитель под turn-lock"}));
+if(/lock/.test(kind))P.push(piece("hwpad","Площадка замка",46,40,roundedRect(0,0,46,40,8),{holes:[hole("oval",23,18,S.hwLockW,S.hwLockH,"замок "+fmt(S.hwLockW)+"×"+fmt(S.hwLockH)),hole("slot",12,32,3,1.5,"лапки"),hole("slot",34,32,3,1.5,"")],notes:"усилитель под turn-lock"}));
 pocketPieces(W).forEach(p=>P.push(p));
 return finalize({family:"case",gusset:g,depth,finW:W,finH:H,cardW:S.A,cardH:S.B,flapD:flapLen,edgeWrap,spine:0,turnIn:0,flapW:0,outer:{w:W+2*t,h:H+2*t,c:depth+2*t},pieces:P});
 }
@@ -1269,8 +1283,8 @@ for(let i=0;i<4;i++){const sw2=lw-4+2*s,sh=cardH*.62+s+8;P.push(piece("slot"+i,"
 if(/magnet/.test(kind))P.push(piece("magtab","Магнитный хлястик",70,26,roundedRect(0,0,70,26,10),{folds:[mark(14,0,14,26,"пришить")],holes:[hole("slot",46,9,4,1.5,"магнит"),hole("slot",46,17,4,1.5,"")]}));
 }else if(/fan/.test(kind)){
 const n=clamp(S.cardCount,3,6),qw=cardW+10+2*s,qh=cardH+6+2*s;
-P.push(piece("plate","Пластина веера",qw,qh,roundedRect(0,0,qw,qh,5),{qty:n,holes:[hole("circle",12,qh-12,4,4,"ось Ø4")],notes:"банковская карта ID-1"}));
-P.push(piece("cover","Крышка веера",qw+2,qh+2,roundedRect(0,0,qw+2,qh+2,5),{qty:2,holes:[hole("circle",13,qh-11,4,4,"ось Ø4")]}));
+P.push(piece("plate","Пластина веера",qw,qh,roundedRect(0,0,qw,qh,5),{qty:n,holes:[hole("circle",12,qh-12,S.hwPostD,S.hwPostD,"ось Ø"+fmt(S.hwPostD))],notes:"банковская карта ID-1"}));
+P.push(piece("cover","Крышка веера",qw+2,qh+2,roundedRect(0,0,qw+2,qh+2,5),{qty:2,holes:[hole("circle",13,qh-11,S.hwPostD,S.hwPostD,"ось Ø"+fmt(S.hwPostD))]}));
 }else if(/acc/.test(kind)){
 P.push(piece("outer","Внешняя панель",pw,ph,roundedRect(0,0,pw,ph,7),{qty:2}));
 const gw=depth+2*t+2*s,gh=H-10+2*s,pl=clamp(S.cardCount,3,8),folds=[];
@@ -1298,10 +1312,10 @@ flapPoly=[[0,0],[pw,0],[pw,flapH*.35],[pw/2,flapH],[0,flapH*.35]];
 }else{
 flapPoly=roundedRect(0,0,pw,flapH,8);
 }
-P.push(piece("flap","Клапан",pw,flapH,flapPoly,{holes:[hole("circle",pw/2-4.5,18,3.5,3.5,"кнопка Ø"),hole("circle",pw/2+4.5,18,3.5,3.5,"")]}));
-P.push(piece("studpad","Площадка кнопки",30,30,roundedRect(0,0,30,30,6),{holes:[hole("circle",10.5,15,3.5,3.5,"Ø"),hole("circle",19.5,15,3.5,3.5,"")],notes:"усилитель"}));
+P.push(piece("flap","Клапан",pw,flapH,flapPoly,{holes:[hole("circle",pw/2-4.5,18,S.hwSnapHole,S.hwSnapHole,"кнопка Ø"+fmt(S.hwSnapHole)),hole("circle",pw/2+4.5,18,S.hwSnapHole,S.hwSnapHole,"")]}));
+P.push(piece("studpad","Площадка кнопки",30,30,roundedRect(0,0,30,30,6),{holes:[hole("circle",10.5,15,S.hwSnapHole,S.hwSnapHole,"Ø"+fmt(S.hwSnapHole)),hole("circle",19.5,15,S.hwSnapHole,S.hwSnapHole,"")],notes:"усилитель"}));
 }
-if(/clip/.test(kind))P.push(piece("cliptab","Площадка зажима",70,26,roundedRect(0,0,70,26,5),{holes:[hole("circle",25,13,3,3,"заклёпка Ø"),hole("circle",45,13,3,3,"")],notes:"зажим 60×25 мм"}));
+if(/clip/.test(kind))P.push(piece("cliptab","Площадка зажима",70,26,roundedRect(0,0,70,26,5),{holes:[hole("circle",25,13,S.hwRivetD,S.hwRivetD,"заклёпка Ø"+fmt(S.hwRivetD)),hole("circle",45,13,S.hwRivetD,S.hwRivetD,"")],notes:"зажим 60×25 мм"}));
 if(g){
 const rr=Math.min(6,W/5,H/5),L=2*(H-2*rr)+(W-2*rr)+2*Math.PI*(rr+t/2),gw=depth+2*t+2*s;
 P.push(piece("gusset","Кромка · дно и бока",L,gw,roundedRect(0,0,L,gw,3),{notches:[{x:L/2,label:"центр низа"},{x:L*.25,label:"угол"},{x:L*.75,label:"угол"}],notes:"нейтральная линия r+t/2"}));
@@ -1413,6 +1427,17 @@ if(isBook())M.leatherType="растительное или комби, форм�
 else if(isCard())M.leatherType="растительное дубление, плотная";
 else if(M.t<1.6)M.leatherType="хромовое дубление, мягкая";
 else M.leatherType="растительное дубление, формоустойчивая";
+M.liningPieces=[];
+if(liningT()>0){
+M.pieces.forEach(p=>{
+if(p.id==="gusset"||p.id==="side")return;
+const poly=inset(p.poly,1.5);
+if(poly.length<3)return;
+const bb=bboxPoly(poly);
+if(bb.w<5||bb.h<5)return;
+M.liningPieces.push({id:"L_"+p.id,uid:"L_"+p.id,name:"Подкладка · "+p.name,w:bb.w,h:bb.h,poly:poly.map(pt=>[pt[0]-bb.x,pt[1]-bb.y]),stitch:[],folds:[],marks:[],notches:[],holes:[],joins:[],qty:p.qty});
+});
+}
 return M;
 }
 function clipPoly(poly,rect){
@@ -1462,9 +1487,9 @@ return{idx,name:it.name,w:it.w,h:it.h,qty:it.qty,uw:uw,uh:uh};
 }
 function rectOverlap(a,b){return a.x<b.x+b.w-.001&&a.x+a.w>b.x+.001&&a.y<b.y+b.h-.001&&a.y+a.h>b.y+.001}
 function mkBin(u,parent,copy){return{u,parent,copy,index:0,free:[{x:0,y:0,w:u.uw,h:u.uh}],rects:[],usedArea:0}}
-function binFit(bin,w,h,gap){
+function binFit(bin,w,h,gap,noRot){
 gap=gap===undefined?4:gap;let best=null;
-for(let rot=0;rot<2;rot++){
+for(let rot=0;rot<(noRot?1:2);rot++){
 const W=rot?h:w,H=rot?w:h;
 if(W>bin.u.uw+.01||H>bin.u.uh+.01)continue;
 for(let k=0;k<bin.free.length;k++){
@@ -1585,16 +1610,19 @@ const copies=[];
 us.forEach(u=>{for(let k=0;k<u.qty;k++)copies.push({u:u,parent:u.idx,copy:k+1})});
 const bins=[];let opened=0;
 const openBin=()=>{if(opened>=copies.length)return null;const c=copies[opened++];const b=mkBin(c.u,c.parent,c.copy);b.index=bins.length;bins.push(b);return b};
-const tryPlace=(w,h,gap)=>{
+const tryPlace=(w,h,gap,noRot)=>{
 let best=null;
-for(let k=0;k<bins.length;k++){const f=binFit(bins[k],w,h,gap);if(f){const sc=f.sm*1000+f.lg;if(!best||sc<best.sc)best={bin:bins[k],fit:f,sc:sc}}}
+for(let k=0;k<bins.length;k++){const f=binFit(bins[k],w,h,gap,noRot);if(f){const sc=f.sm*1000+f.lg;if(!best||sc<best.sc)best={bin:bins[k],fit:f,sc:sc}}}
 if(best)return best;
-while(true){const nb=openBin();if(!nb)break;const f=binFit(nb,w,h,gap);if(f)return{bin:nb,fit:f,sc:0}}
+while(true){const nb=openBin();if(!nb)break;const f=binFit(nb,w,h,gap,noRot);if(f)return{bin:nb,fit:f,sc:0}}
 return null;
 };
+const noRotId=id=>false; // поворот разрешён: направление долевой на куске будет учитываться при добавлении разметки долевой
 const out=[],unplaced=[];
 const emit=(p,qq,it,multi,idx,total)=>{
-const pl=invFitsAny(it.w,it.h,us)?tryPlace(it.w,it.h,4):null;
+const nr=noRotId(p.id);
+const fits=nr?us.some(b=>it.w<=b.uw+.01&&it.h<=b.uh+.01):invFitsAny(it.w,it.h,us);
+const pl=fits?tryPlace(it.w,it.h,4,nr):null;
 if(!pl){unplaced.push({id:p.id,name:p.name+(multi?" · часть "+(idx+1)+"/"+total:"")+(p.qty>1?" · экз. "+(qq+1):""),w:Math.round(it.w*10)/10,h:Math.round(it.h*10)/10});return false}
 binPlace(pl.bin,pl.fit,4);
 const nm=p.name+(multi?" · часть "+(idx+1)+"/"+total:"")+(p.qty>1?" · экз. "+(qq+1):"");
@@ -1607,8 +1635,10 @@ raw.forEach(p=>{for(let qq=0;qq<p.qty;qq++)ex.push({p:p,qq:qq})});
 ex.sort((a,b)=>b.p.w*b.p.h-a.p.w*a.p.h);
 ex.forEach(e=>{
 const p=e.p;
-if(invFitsAny(p.w,p.h,us)){
-const pl=tryPlace(p.w,p.h,4);
+const nr=noRotId(p.id);
+const fitsWhole=nr?us.some(b=>p.w<=b.uw+.01&&p.h<=b.uh+.01):invFitsAny(p.w,p.h,us);
+if(fitsWhole){
+const pl=tryPlace(p.w,p.h,4,nr);
 if(pl){
 binPlace(pl.bin,pl.fit,4);
 const nm=p.name+(p.qty>1?" · экз. "+(e.qq+1):"");
@@ -1658,14 +1688,19 @@ return M;
 const derive=()=>allocate(deriveRaw());
 const tilesOf=(w,h)=>({nx:Math.max(1,Math.ceil((w-SHEET.ov)/(SHEET.pw-SHEET.ov))),ny:Math.max(1,Math.ceil((h-SHEET.ov)/(SHEET.ph-SHEET.ov)))});
 const needsTile=p=>{const t=tilesOf(p.w,p.h);return t.nx*t.ny>1};
+function printPieces(M){
+const arr=(M.pieces||[]).slice();
+if(S.print.lining&&M.liningPieces&&M.liningPieces.length)Array.prototype.push.apply(arr,M.liningPieces);
+return arr;
+}
 function buildPrintPlan(M){
 const cal=S.print.cal?1:0,leg=S.print.legend?1:0;
-const pieces=M.pieces||[];
+const pieces=printPieces(M);
 if(!S.print.economy){
 const big=[],small=[];
 pieces.forEach(p=>{(needsTile(p)?big:small).push(p)});
 let tiles=0;pieces.forEach(p=>{const t=tilesOf(p.w,p.h);tiles+=t.nx*t.ny});
-return{econ:false,small:small,big:big,tiles:tiles,count:tiles+cal+leg};
+return{econ:false,all:pieces,small:small,big:big,tiles:tiles,count:tiles+cal+leg};
 }
 const small=pieces.filter(p=>!needsTile(p)),big=pieces.filter(p=>needsTile(p));
 const sheets=[];
@@ -1681,7 +1716,7 @@ if(f){binPlace(bin,f,6);sheets.push({bin:bin,items:[{p:p,x:f.x,y:f.y,rot:f.rot}]
 }
 });
 const nbig=big.reduce((a,p)=>{const t=tilesOf(p.w,p.h);return a+t.nx*t.ny},0);
-return{econ:true,small:small,big:big,sheets:sheets,count:sheets.length+nbig+cal+leg};
+return{econ:true,all:pieces,small:small,big:big,sheets:sheets,count:sheets.length+nbig+cal+leg};
 }
 const sheetsOf=M=>buildPrintPlan(M).count;
 function econSheetSVG(sh,idx,total){
@@ -1897,9 +1932,9 @@ const t=tilesOf(p.w,p.h);
 for(let r=0;r<t.ny;r++)for(let c=0;c<t.nx;c++)out.push({cap:p.name+" · "+String.fromCharCode(65+c)+(r+1),svg:tileSVG(p,r,c,t.nx,t.ny,idx++,total,pi+1,plan.big.length)});
 });
 }else{
-M.pieces.forEach((p,pi)=>{
+plan.all.forEach((p,pi)=>{
 const t=tilesOf(p.w,p.h);
-for(let r=0;r<t.ny;r++)for(let c=0;c<t.nx;c++)out.push({cap:p.name+(t.nx*t.ny>1?" · "+String.fromCharCode(65+c)+(r+1):""),svg:tileSVG(p,r,c,t.nx,t.ny,idx++,total,pi+1,M.pieces.length)});
+for(let r=0;r<t.ny;r++)for(let c=0;c<t.nx;c++)out.push({cap:p.name+(t.nx*t.ny>1?" · "+String.fromCharCode(65+c)+(r+1):""),svg:tileSVG(p,r,c,t.nx,t.ny,idx++,total,pi+1,plan.all.length)});
 });
 }
 return out;
@@ -2138,7 +2173,7 @@ h.push("Объём "+fmt(M.vol)+" см³ · вес ≈ "+Math.round(M.weight)+" 
 h.push("Нить вощёная "+(M.t>=2.6?"1,0":(isCard()?"0,6":"0,8"))+" мм · "+fmt(M.threadM)+" м · иглы "+M.needle);
 h.push("Стежков ≈ "+M.stitches+" · шаг "+fmt(M.pitch)+" мм");
 h.push("Урез полировать ≈ "+fmt(M.edge)+" м");
-if(liningT()>0){const lp=(M.rawPieces||M.pieces).filter(p=>p.id!=="gusset"&&p.id!=="side");const larea=lp.reduce((a,p)=>a+polyArea(inset(p.poly,1.5)),0)/10000;h.push("Подкладка: "+liningName()+" · "+lp.length+" дет. по контуру с отступом 1,5 мм"+(lp.length?" ("+lp.slice(0,6).map(p=>p.name).join(", ")+(lp.length>6?"…":"")+")":"")+" · ≈ "+fmt(larea)+" дм²")}
+if(liningT()>0){const lp=M.liningPieces||[];const larea=lp.reduce((a,p)=>a+polyArea(p.poly)*p.qty,0)/10000;h.push("Подкладка: "+liningName()+" · "+lp.length+" лекал(а) в печати (отступ 1,5 мм)"+(lp.length?" ("+lp.slice(0,6).map(p=>p.name.replace("Подкладка · ","")).join(", ")+(lp.length>6?"…":"")+")":"")+" · ≈ "+fmt(larea)+" дм²")}
 if(isBook()){
 if(S.bookDesign==="ring_cover"){
 const rp=ringPositions(S.ringCnt,S.ringSp,S.ringGap),span=rp.length>1?rp[rp.length-1]-rp[0]:0;
@@ -2161,13 +2196,13 @@ if(S.passport&&!largeCard())h.push("Паспорт РБ недоступен д�
 if(S.pocketCount>0)h.push("Карманы: "+S.pocketCount+" × "+(POCKET_TYPES[S.pocketType]||POCKET_TYPES.card).name);
 if(!M.gusset)h.push("Прибавка на обхват торца: +"+fmt(wrapAllow())+" мм к ширине панелей");
 }
-if(/lock/.test(d))h.push("Замок turn-lock ~35×20 мм · овал 16×9, 2 прорези 3×1,5");
+if(/lock/.test(d))h.push("Замок turn-lock ~35×20 мм · овал "+fmt(S.hwLockW)+"×"+fmt(S.hwLockH)+", 2 прорези 3×1,5");
 if(/band/.test(d))h.push("Лента-ремешок: кожа "+fmt(M.finW+2*M.seam)+"×32 мм, фурнитура не нужна");
-if(/stud/.test(d))h.push("Кнопка 12,5 мм · 4 отв. Ø3,5 (клапан + площадка)");
+if(/stud/.test(d))h.push("Кнопка 12,5 мм · 4 отв. Ø"+fmt(S.hwSnapHole)+" (клапан + площадка)");
 if(/magnet/.test(d))h.push("Неодим 10×2 мм, 4 шт · прорези 4×1,5 · проверить полярность");
 if(/zip/.test(d))h.push(isCard()?"Молния №3 · "+fmt(M.finW*2+M.finH)+" мм · пуллер Ø5, 2 концевика":"Молния №5 · "+fmt(M.finW+160)+" мм · пуллер Ø5, 2 концевика");
-if(/clip/.test(d))h.push("Зажим для денег 60×25 мм · заклёпки Ø3 — 2 шт");
-if(/fan/.test(d))h.push("Винт-пост Ø4 мм + шайба · ось веера, "+(clamp(S.cardCount,3,6)+2)+" слоёв");
+if(/clip/.test(d))h.push("Зажим для денег 60×25 мм · заклёпки Ø"+fmt(S.hwRivetD)+" — 2 шт");
+if(/fan/.test(d))h.push("Винт-пост Ø"+fmt(S.hwPostD)+" мм + шайба · ось веера, "+(clamp(S.cardCount,3,6)+2)+" слоёв");
 if(/acc/.test(d))h.push("Гофре: "+clamp(S.cardCount,3,8)+" секций · разделителей "+(clamp(S.cardCount,3,8)-1));
 if(/pull/.test(d))h.push("Лента-язычок 130×12 мм");
 h.push("Оценка времени: ≈ "+fmt(M.hours)+" ч");
@@ -2388,6 +2423,31 @@ const sum=parts.reduce((a,p)=>a+p.w,0);
 const ok=parts.length===2&&!!raw&&Math.abs(sum-S.join-raw.w)<.02;
 res.push(["Нахлёст стыка = "+(S.join)+" мм (полный)",ok,parts.length+" частей · сумма "+fmt(sum)+" − нахлёст = "+fmt(sum-S.join)+" vs "+fmt(raw?raw.w:0)]);
 }catch(e){res.push(["Нахлёст стыка",false,e.message])}
+})();
+// лекала подкладки в печати
+(function(){
+try{
+S=sanitize(Object.assign({},backup,{family:"card",cardDesign:"ch_bifold",cardCount:4,thick:1.4,lining:"suede",inv:[I("A4",210,297,4)],passport:false}));
+const M=derive();
+const oldL=S.print.lining;
+S.print.lining=true;const pgL=buildPages(M).length;
+S.print.lining=false;const pgNo=buildPages(M).length;
+S.print.lining=oldL;
+const n=(M.liningPieces||[]).length;
+res.push(["Подкладка: отдельные лекала в печати",n>0&&pgL>pgNo, n+" лекал · "+pgL+" л. с подкладкой / "+pgNo+" без"]);
+}catch(e){res.push(["Подкладка: отдельные лекала в печати",false,e.message])}
+})();
+// параметрическая фурнитура
+(function(){
+try{
+S=sanitize(Object.assign({},backup,{family:"card",cardDesign:"ch_snap",cardCount:4,thick:1.4,inv:[I("A4",210,297,4)],passport:false,hwSnapHole:5}));
+const M=derive();const flap=M.rawPieces.find(p=>p.id==="flap");
+const ok1=!!flap&&flap.holes.length>=2&&Math.abs(flap.holes[0].w-5)<1e-6;
+S=sanitize(Object.assign({},backup,{family:"case",design:"lock",A:310,B:220,C:15,thick:2.2,inv:[I("A4",210,297,10)],pocketCount:0,hwLockW:20,hwLockH:11}));
+const M2=derive();const bk=M2.rawPieces.find(p=>p.id==="back");
+const ok2=!!bk&&bk.holes.some(h=>h.type==="oval"&&Math.abs(h.w-20)<1e-6&&Math.abs(h.h-11)<1e-6);
+res.push(["Фурнитура: параметрические отверстия",ok1&&ok2,"кнопка Ø5 / замок 20×11"]);
+}catch(e){res.push(["Фурнитура: параметрические отверстия",false,e.message])}
 })();
 S=sanitize(backup);
 const pass=res.filter(r=>r[1]).length;
@@ -2906,9 +2966,11 @@ return{n,fbm,rnd};
 }
 function leatherMaps(color,finish,patina,size){
 size=nv(size,512);
-const key=color+"|"+finish+"|"+patina+"|"+size;
+const qN=S.quality==="high"?384:(S.quality==="low"?160:256);
+const N=Math.min(qN,Math.max(128,Math.min(size,384)));
+const key=color+"|"+finish+"|"+patina+"|"+size+"|"+N;
 if(mapCache.has(key))return mapCache.get(key);
-const N=256,z=noiseGen(finish==="crazy"?11:finish==="smooth"?23:37);
+const z=noiseGen(finish==="crazy"?11:finish==="smooth"?23:37);
 const h=new Float32Array(N*N);
 for(let y=0;y<N;y++)for(let x=0;x<N;x++){
 let v;
@@ -3030,7 +3092,7 @@ t.anisotropy=renderer?Math.min(8,renderer.capabilities.getMaxAnisotropy()):4;
 return track(t);
 }
 function leatherMat(rx,ry){
-const m=leatherMaps(S.color,S.finish,S.patina);
+const m=leatherMaps(S.color,S.finish,S.patina,S.quality==="high"?1024:(S.quality==="med"?768:512));
 const cc={crazy:.16,smooth:.34,saffiano:.22}[S.finish]||.2;
 return track(new T3.MeshPhysicalMaterial({map:tex(m.albedo,true,rx,ry),normalMap:tex(m.normal,false,rx,ry),roughnessMap:tex(m.rough,false,rx,ry),normalScale:new T3.Vector2(1.25,1.25),roughness:1,clearcoat:cc,clearcoatRoughness:.42,envMapIntensity:.9,sheen:.25,sheenRoughness:.8}));
 }
@@ -3624,7 +3686,7 @@ const atrack=o=>{adisp.push(o);return o};
 function asmMats(){
 if(!aReady)return;
 adisp.forEach(o=>{if(o&&o.dispose)o.dispose()});adisp=[];
-const cv=leatherMaps(S.color,S.finish,S.patina);
+const cv=leatherMaps(S.color,S.finish,S.patina,S.quality==="high"?1024:(S.quality==="med"?768:512));
 const at=(c,s,rx,ry)=>{const t=new T3.CanvasTexture(c);if(s)t.colorSpace=T3.SRGBColorSpace;t.wrapS=t.wrapT=T3.RepeatWrapping;t.repeat.set(rx,ry);return atrack(t)};
 amats.leather=atrack(new T3.MeshPhysicalMaterial({map:at(cv.albedo,true,1.2,1),normalMap:at(cv.normal,false,1.2,1),roughness:1,clearcoat:.18,envMapIntensity:.9,side:T3.DoubleSide}));
 amats.lining=atrack(new T3.MeshPhysicalMaterial({color:0xb065c9,roughness:.9,side:T3.DoubleSide}));
@@ -4185,9 +4247,18 @@ function tplStatus(msg,color){const e=el("tplStatus");if(!e)return;e.textContent
 function downloadBlob(blob,name){
 const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
+function tplPreviewSVG(t){
+const W=t.w,H=t.h;let s='<svg viewBox="0 0 '+fx(W,1)+' '+fx(H,1)+'" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:130px;background:#171009;border-radius:8px;margin:6px 0;display:block">';
+s+='<polygon points="'+t.poly.map(p=>fx(p[0],1)+','+fx(p[1],1)).join(" ")+'" fill="rgba(217,164,65,.16)" stroke="#d9a441" stroke-width="1.2" vector-effect="non-scaling-stroke"/>';
+(t.holes||[]).forEach(h=>{
+if(h.type==="slot")s+='<rect x="'+fx(h.x-h.w/2,1)+'" y="'+fx(h.y-h.h/2,1)+'" width="'+fx(h.w,2)+'" height="'+fx(h.h,2)+'" fill="#c0453a" opacity=".9"/>';
+else{const rx=h.type==="oval"?h.w/2:(h.r||2),ry=h.type==="oval"?h.h/2:(h.r||2);s+='<ellipse cx="'+fx(h.x,1)+'" cy="'+fx(h.y,1)+'" rx="'+fx(rx,2)+'" ry="'+fx(ry,2)+'" fill="'+(h.kind==="pin"?"#4f9fd9":(h.kind==="stitch"?"#c0453a":"#e0a437"))+'"/>'}
+});
+return s+'</svg>';
+}
 function renderTplTiles(piece,pr,plan){
 const box=el("tplTiles");if(!box)return;
-box.innerHTML=TPL.tiles.map((t,i)=>'<div class="tpl-tile"><b>'+t.label+'</b><div>'+fmt(t.w)+' × '+fmt(t.h)+' мм · '+t.tri+' треуг. · '+(t.kind==="connector"?"соединитель":"плита")+'</div><div class="row" style="margin-top:8px;margin-bottom:0"><button class="btn brass sm grow" data-tpl-dl="'+i+'">STL</button><button class="btn sm" data-tpl-3mf="'+i+'">3MF</button></div></div>').join("");
+box.innerHTML=TPL.tiles.map((t,i)=>'<div class="tpl-tile"><b>'+t.label+'</b><div>'+fmt(t.w)+' × '+fmt(t.h)+' мм · '+t.tri+' треуг. · '+(t.kind==="connector"?"соединитель":"плита")+'</div>'+tplPreviewSVG(t)+'<div class="row" style="margin-top:8px;margin-bottom:0"><button class="btn brass sm grow" data-tpl-dl="'+i+'">STL</button><button class="btn sm" data-tpl-3mf="'+i+'">3MF</button></div></div>').join("");
 tplStatus("Готово: "+TPL.tiles.length+" файл(ов) STL · стол "+pr.name+" · толщина "+fmt(TPL.thick)+" мм · отверстия Ø"+fx(TPL.hole,1)+" мм","var(--olive)");
 }
 async function tplGenerate(){
@@ -4379,13 +4450,14 @@ val("waste",S.waste);txt("wasteOut",S.waste+"%");
 val("color",S.color);val("finish",S.finish);val("thread",S.thread);val("lining",S.lining);
 val("format",S.format);val("quality",S.quality);val("lightPreset",S.lightPreset);
 val("priceSkin",S.priceSkin);val("priceHour",S.priceHour);val("costHw",S.costHw);val("margin",S.margin);
+val("hwSnapHole",S.hwSnapHole);val("hwLockW",S.hwLockW);val("hwLockH",S.hwLockH);val("hwRivetD",S.hwRivetD);val("hwPostD",S.hwPostD);
 val("stockM",S.stockM);
 atr("splitToggle","aria-checked",String(S.split));
 atr("rotToggle","aria-checked",String(S.autoRot));
 atr("marksToggle","aria-checked",String(S.marks3d));
 cls("rotBtn","on",S.autoRot);
 qa("#segView button").forEach(b=>b.classList.toggle("on",b.dataset.view===S.view3d));
-const pm={cal:"pCal",legend:"pLegend",hardware:"pHardware",glue:"pGlue",stitch:"pStitch",joins:"pJoins",labels:"pLabels",mini:"pMini",economy:"pEconomy"};
+const pm={cal:"pCal",legend:"pLegend",hardware:"pHardware",glue:"pGlue",stitch:"pStitch",joins:"pJoins",labels:"pLabels",mini:"pMini",economy:"pEconomy",lining:"pLining"};
 Object.keys(pm).forEach(k=>{const e=el(pm[k]);if(e)e.checked=S.print[k]});
 const sh=el("showStitch");if(sh)sh.checked=S.print.stitch;
 const sl=el("showLabels");if(sl)sl.checked=S.print.labels;
@@ -4714,8 +4786,9 @@ on("marksToggle","click",()=>set({marks3d:!S.marks3d}));
 on("quality","change",e=>{S=sanitize(Object.assign({},S,{quality:e.target.value}));save();resize3D();applyShadowQuality();setupPost();if(ready3)build3D()});
 on("lightPreset","change",e=>{S=sanitize(Object.assign({},S,{lightPreset:e.target.value}));save();applyLightPreset();if(renderer)renderer.shadowMap.needsUpdate=true});
 ["priceSkin","priceHour","costHw","margin"].forEach(k=>on(k,"change",e=>{const p={};p[k]=+e.target.value;S=sanitize(Object.assign({},S,p));save();if(ready())renderCost(derive())}));
+["hwSnapHole","hwLockW","hwLockH","hwRivetD","hwPostD"].forEach(k=>on(k,"change",e=>{const p={};p[k]=+e.target.value;set(p,true)}));
 const camSeg=el("camSeg");if(camSeg)camSeg.addEventListener("click",e=>{const b=e.target.closest("[data-cam]");if(!b)return;setCamView(b.dataset.cam);qa("#camSeg button").forEach(x=>x.classList.toggle("on",x===b))});
-const pm={pCal:"cal",pLegend:"legend",pHardware:"hardware",pGlue:"glue",pStitch:"stitch",pJoins:"joins",pLabels:"labels",pMini:"mini",pEconomy:"economy"};
+const pm={pCal:"cal",pLegend:"legend",pHardware:"hardware",pGlue:"glue",pStitch:"stitch",pJoins:"joins",pLabels:"labels",pMini:"mini",pEconomy:"economy",pLining:"lining"};
 Object.keys(pm).forEach(id=>on(id,"change",e=>setPrint(pm[id],e.target.checked)));
 on("showStitch","change",e=>setPrint("stitch",e.target.checked));
 on("showLabels","change",e=>setPrint("labels",e.target.checked));
