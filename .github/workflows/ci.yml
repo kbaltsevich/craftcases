@@ -1,0 +1,29 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Headless Chrome smoke test
+        run: |
+          set -e
+          CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          echo "Chrome: $CHROME"
+          timeout 90 "$CHROME" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage \
+            --virtual-time-budget=25000 --dump-dom "file://$PWD/index.html" > dom.html 2> chrome.log || true
+          ls -la dom.html
+          node tests/smoke.mjs dom.html
+      - name: Check static files for GitHub Pages
+        run: |
+          set -e
+          test -f index.html
+          test -f manifest.webmanifest
+          test -f sw.js
+          test -f icon.svg
+          echo "Static files OK"

@@ -1,0 +1,15 @@
+{
+  "name": "Ателье кожаных изделий — конфигуратор выкроек",
+  "short_name": "Ателье кожи",
+  "description": "Параметрический конфигуратор кожаных изделий: чехлы, картхолдеры, обложки книг. Раскрой 1:1, PDF A4, 3D, техкарта, STL-шаблоны.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#160f08",
+  "theme_color": "#160f08",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
