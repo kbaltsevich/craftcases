@@ -364,7 +364,7 @@ body.light .fab{background:rgba(255,250,240,.95)}
 <h3 id="obTitle">Как устроен конфигуратор</h3>
 <div class="obsub">5 шагов от идеи до готового изделия · подсказку можно открыть кнопкой «?» в шапке</div>
 <ol>
-<li><b>Изделие.</b> Выберите линию (чехлы, картхолдеры, книги и блокноты), модель устройства или формат — либо готовый пресет в блоке 00.</li>
+<li><b>Изделие.</b> Выберите линию (чехлы, картхолдеры, книги и блокноты: обложка книги, блокнот на кольцах, журнал на резинках), модель устройства или формат — либо готовый пресет в блоке 00.</li>
 <li><b>Кожа и запасы.</b> Настройте толщину, отделку, нить и подкладку. В блоке 07 добавьте куски кожи, которые есть в наличии; кнопка «⚠» отмечает дефекты (дыры, царапины, клейма).</li>
 <li><b>Раскрой и печать.</b> Посмотрите карту раскроя по кускам, стыки J и схему стыка. Скачайте PDF 1:1 и печатайте при 100% — первый лист (калибровка 100 мм и карта ID-1) проверьте линейкой.</li>
 <li><b>3D и сборка.</b> Вращайте изделие, переключайте свет, ракурсы и качество, скачайте PNG-презентацию. В разделе «Сборка» — 11 этапов, техкарта и инструменты.</li>
@@ -395,11 +395,11 @@ body.light .fab{background:rgba(255,250,240,.95)}
 <main>
 <section class="mast reveal in">
 <h1>Ателье кожаных <span>изделий</span></h1>
-<p>Чехлы, картхолдеры, обложки для книг и блокнотов на кольцах. Актуальные конструкции, адаптивная кромка, раскрой в миллиметрах под ваши куски кожи, печать PDF/SVG/DXF 1:1 на A4, 3D со слоями и сборкой, техкарта с инструментами, штамп и 3D-шаблоны для печати.</p>
+<p>Чехлы, картхолдеры, обложки для книг, блокноты на кольцах и журналы на резинках. Актуальные конструкции, адаптивная кромка, раскрой в миллиметрах под ваши куски кожи, печать PDF/SVG/DXF 1:1 на A4, 3D со слоями и сборкой, техкарта с инструментами, штамп и 3D-шаблоны для печати.</p>
 <div class="fam" id="familyTabs">
 <button data-family="case" class="on"><svg viewBox="0 0 32 32"><rect x="4" y="7" width="24" height="18" rx="3"/><path d="M4 12h24"/></svg><span><b>Чехлы</b><span>слипкейс · ремешок · замок · косой клапан</span></span></button>
 <button data-family="card"><svg viewBox="0 0 32 32"><rect x="3" y="9" width="26" height="16" rx="3"/><rect x="7" y="13" width="18" height="4" rx="1"/></svg><span><b>Картхолдеры</b><span>банковские карты · опц. паспорт РБ</span></span></button>
-<button data-family="book"><svg viewBox="0 0 32 32"><path d="M6 6h9a4 4 0 014 4v16a4 4 0 00-4-4H6z"/><path d="M26 6h-9a4 4 0 00-4 4v16a4 4 0 014-4h9z"/></svg><span><b>Книги и блокноты</b><span>книга · блокнот на кольцах · ляссе · петля для ручки</span></span></button>
+<button data-family="book"><svg viewBox="0 0 32 32"><path d="M6 6h9a4 4 0 014 4v16a4 4 0 00-4-4H6z"/><path d="M26 6h-9a4 4 0 00-4 4v16a4 4 0 014-4h9z"/></svg><span><b>Книги и блокноты</b><span>книга · блокнот на кольцах · журнал на резинках</span></span></button>
 </div>
 <div class="chips">
 <span class="chip"><span class="dot"></span><b id="chFamily">—</b></span>
@@ -428,7 +428,7 @@ body.light .fab{background:rgba(255,250,240,.95)}
 <div class="grp"><div class="gt"><em>00</em> Осталось выбрать</div><div class="ready" id="readyList"></div>
 <div class="row" style="margin-top:11px"><button class="btn ghost sm grow" id="bCustom">Свой размер</button><button class="btn ghost sm" id="resetPick">Сбросить выбор</button></div>
 <div class="row"><button class="btn brass sm grow" id="demoBtn">Демо-образ</button></div>
-<div class="row"><select id="presetSel" class="grow" aria-label="Быстрый пресет изделия"><option value="">— Быстрый пресет изделия —</option><option value="macbook_air">MacBook Air 13 · слипкейс с карманом</option><option value="ipad_slip">iPad Pro 11 · слипкейс</option><option value="bifold6">Бифолд на 6 карт + отсек для денег</option><option value="slots_money">Слотовый на 6 карт + деньги</option><option value="ring_a5">Блокнот A5 на 6 кольцах + петля для ручки</option><option value="book_150">Обложка книги 150×220</option></select></div>
+<div class="row"><select id="presetSel" class="grow" aria-label="Быстрый пресет изделия"><option value="">— Быстрый пресет изделия —</option><option value="macbook_air">MacBook Air 13 · слипкейс с карманом</option><option value="ipad_slip">iPad Pro 11 · слипкейс</option><option value="bifold6">Бифолд на 6 карт + отсек для денег</option><option value="slots_money">Слотовый на 6 карт + деньги</option><option value="ring_a5">Блокнот A5 на 6 кольцах + петля для ручки</option><option value="book_150">Обложка книги 150×220</option><option value="journal_a5">Журнал на резинках A5 · 2 вставки · карман · петля</option></select></div>
 <div class="row"><button class="btn ghost sm grow" id="saveProj">💾 Сохранить проект</button><button class="btn ghost sm grow" id="loadProj">📂 Открыть проект</button><input type="file" id="projFile" accept=".json,application/json" hidden></div>
 <div class="row"><select id="slotSel" class="grow" aria-label="Слоты проекта"><option value="">— Слоты проекта (0/5) —</option></select><button class="btn ghost sm" id="slotSave" title="Сохранить текущий проект в слот" aria-label="Сохранить в слот">💾+</button><button class="btn ghost sm" id="slotLoad" title="Загрузить выбранный слот" aria-label="Загрузить слот">📂</button><button class="btn ghost sm" id="slotDel" title="Удалить выбранный слот" aria-label="Удалить слот">🗑</button></div>
 <div class="row"><button class="btn ghost sm grow" id="shareLink">🔗 Скопировать ссылку на проект</button></div>
@@ -447,15 +447,25 @@ body.light .fab{background:rgba(255,250,240,.95)}
 <div class="sl"><label>Паспортов</label><input id="passportCount" type="range" min="1" max="3" step="1"><output id="passportCountOut"></output></div>
 <p class="hint" id="cardInfo"></p></div>
 <div class="grp" id="bookPanel" hidden><div class="gt"><em>01</em> Книга</div>
-<div class="row" id="bookFmtRow"><label style="width:96px">Формат книги</label><select id="bookFormat" class="grow"><option value="">— свой размер —</option><option value="a5">A5 · 148×210</option><option value="a4">A4 · 210×297</option><option value="b5">B5 · 176×250</option><option value="a6">A6 · 105×148</option><option value="b60">60×90/16 · 145×215</option><option value="b84_32">84×108/32 · 130×200</option><option value="b84_16">84×108/16 · 205×260</option><option value="b70_16">70×100/16 · 170×240</option></select></div>
+<div class="row" id="bookFmtRow"><label id="bookFmtLbl" style="width:96px">Формат книги</label><select id="bookFormat" class="grow"><option value="">— свой размер —</option><option value="a5">A5 · 148×210</option><option value="a4">A4 · 210×297</option><option value="b5">B5 · 176×250</option><option value="a6">A6 · 105×148</option><option value="tn">TN Regular · 110×210</option><option value="tn_passport">TN Passport · 89×124</option><option value="b60">60×90/16 · 145×215</option><option value="b84_32">84×108/32 · 130×200</option><option value="b84_16">84×108/16 · 205×260</option><option value="b70_16">70×100/16 · 170×240</option></select></div>
 <div class="dims">
 <div class="dim"><label>Ширина</label><div class="step"><button data-book="bookW:-1">−</button><input id="bookW" type="number" min="70" max="320" step="1"><button data-book="bookW:1">+</button></div></div>
 <div class="dim"><label>Высота</label><div class="step"><button data-book="bookH:-1">−</button><input id="bookH" type="number" min="100" max="420" step="1"><button data-book="bookH:1">+</button></div></div>
 <div class="dim" id="bookDDim"><label>Глубина</label><div class="step"><button data-book="bookD:-1">−</button><input id="bookD" type="number" min="3" max="90" step="1"><button data-book="bookD:1">+</button></div></div>
 </div>
-<div class="row" style="margin-top:11px"><label class="grow">Закладка-ляссе</label><button class="switch" id="bookmarkToggle" role="switch"></button></div>
+<div class="row" style="margin-top:11px" id="bookmarkRow"><label class="grow">Закладка-ляссе</label><button class="switch" id="bookmarkToggle" role="switch"></button></div>
 <div class="row"><label class="grow">Петля для ручки</label><button class="switch" id="penLoopToggle" role="switch"></button></div>
 <div class="sl" id="penDiaRow"><label>Ø ручки</label><input id="penDia" type="range" min="8" max="22" step="0.5"><output id="penDiaOut"></output></div>
+<div id="journalPanel" hidden>
+<div class="dims">
+<div class="dim"><label>Резинок (бандов)</label><input id="journalBands" type="number" min="1" max="4" step="1"></div>
+<div class="dim"><label>Вставок</label><input id="journalInserts" type="number" min="1" max="4" step="1"></div>
+<div class="dim"><label>Ширина резинки, мм</label><input id="elasticW" type="number" min="2" max="10" step="0.5"></div>
+</div>
+<div class="row" style="margin-top:8px"><label class="grow">Замыкающая резинка</label><button class="switch" id="journalClosureToggle" role="switch"></button></div>
+<div class="row"><label class="grow">Внутренний карман</label><button class="switch" id="journalPocketToggle" role="switch"></button></div>
+<p class="hint">Обложка — одна деталь с мягким корешком-сгибом (углы R9, без шва по периметру). Блокноты-вставки (1–4 шт., книжки со скрепкой/нитью) держатся на резинках, продетых в отверстия у корешка. Замыкающая резинка оборачивается вокруг журнала. Карман — опциональная накладная деталь на внутреннюю сторону обложки.</p>
+</div>
 <div id="ringPanel" hidden>
 <div class="row" style="margin-top:8px"><label style="width:96px">Формат</label><select id="ringFormat" class="grow"><option value="a4">A4 · 210×297</option><option value="a5">A5 · 148×210</option><option value="a6">A6 · 105×148</option><option value="b5">B5 · 176×250</option><option value="b6">B6 · 128×188</option><option value="personal">Personal · 95×171</option><option value="pocket">Pocket · 81×120</option><option value="custom">Свой размер (поля выше)</option></select></div>
 <div class="row"><label style="width:96px">Схема колец</label><select id="ringPreset" class="grow"></select></div>
@@ -763,7 +773,7 @@ body.light .fab{background:rgba(255,250,240,.95)}
 </div></div>
 </section>
 </main>
-<footer>Ателье кожаных изделий · чехлы · картхолдеры · обложки книг и блокнотов на кольцах · запасы кожи и раскрой 1:1 · 3D · техкарта · штамп и STL-шаблоны · PWA</footer>
+<footer>Ателье кожаных изделий · чехлы · картхолдеры · обложки книг · блокноты на кольцах · журналы на резинках · запасы кожи и раскрой 1:1 · 3D · техкарта · штамп и STL-шаблоны · PWA</footer>
 <div id="printRoot"></div><div id="toasts"></div>
 <div class="fab" id="fabBar" aria-label="Быстрые действия">
 <button class="btn brass sm" id="fabPdf" disabled>PDF · A4</button>
@@ -916,7 +926,7 @@ const BANK_CARD={w:85.6,h:53.98,t:.8};
 const PASSPORT_BY={w:88,h:125,t:4};
 const CASE_DESIGNS={slip:["Слипкейс","slip"],strap:["С ремешком","flap band"],lock:["С замком","flap lock"],diag:["Косой клапан","flap diag"]};
 const CARD_DESIGNS={ch_slip:["Минимал-слип","slip"],ch_slots:["Слотовый","slots"],ch_pull:["С язычком","pull"],ch_bifold:["Бифолд","wrap"],ch_snap:["Конверт-кнопка","flap stud"],ch_mag:["Магнитный флип","wrap magnet"],ch_clip:["С зажимом","clip"],ch_zip:["На молнии","zip"],ch_acc:["Аккордеон","acc"],ch_long:["Лонг-кошелёк","wrap long"],ch_fan:["Веер","fan"]};
-const BOOK_DESIGNS={book_cover:["Обложка для книги","book"],ring_cover:["Обложка блокнота на кольцах","ring"]};
+const BOOK_DESIGNS={book_cover:["Обложка для книги","book"],ring_cover:["Обложка блокнота на кольцах","ring"],band_journal:["Журнал на резинках","journal"]};
 const LARGE_CARD=["ch_bifold","ch_long","ch_zip","ch_acc","ch_mag"];
 const DESIGN_META={
 slip:{badge:"2 панели",desc:"Две панели, вход сверху. Шов по трём сторонам. Карманы добавляются опционально.",tags:["плоский крой","карманы опц."]},
@@ -935,7 +945,8 @@ ch_acc:{badge:"гофре",desc:"Аккордеон на 3–8 секций с �
 ch_long:{badge:"лонг",desc:"Длинный кошелёк: купюры без сгиба, слоты под карты. Возможен вкладыш паспорт РБ.",tags:["лонг","паспорт РБ опц."]},
 ch_fan:{badge:"ось",desc:"Пластины вращаются вокруг винта-поста — карты раскрываются веером.",tags:["винт-пост Ø4"]},
 book_cover:{badge:"книга",desc:"Обложка надевается на книгу и защищает её при чтении и переноске. Размер, ширина, глубина и высота задаются пользователем; припуски, клапаны и корешок считаются автоматически. Закладка-ляссе опциональна.",tags:["корешок","клапаны","закладка опц."]},
-ring_cover:{badge:"кольца",desc:"Обложка для блокнота на кольцевом механизме: 6 колец (A5/A6/Personal), 4 кольца (A4) или 3 кольца (Letter). Корешок считается от диаметра колец, под механизм добавляется усилитель и отверстия под винты, опционально — петля для ручки и ляссе.",tags:["кольца 6/4/3","усилитель под кольца","петля для ручки"]}
+ring_cover:{badge:"кольца",desc:"Обложка для блокнота на кольцевом механизме: 6 колец (A5/A6/Personal), 4 кольца (A4) или 3 кольца (Letter). Корешок считается от диаметра колец, под механизм добавляется усилитель и отверстия под винты, опционально — петля для ручки и ляссе.",tags:["кольца 6/4/3","усилитель под кольца","петля для ручки"]},
+band_journal:{badge:"резинки",desc:"Журнал в стиле Traveler's Notebook: цельная кожаная обложка со скруглёнными углами и мягким корешком-сгибом. Блокноты-вставки (1–4 шт.) держатся на эластичных резинках, продетых в отверстия у корешка; замыкающая резинка оборачивается вокруг журнала. Опционально — внутренний карман и петля для ручки.",tags:["1–4 резинки","вставки-блокноты","замыкающая резинка","петля опц."]}
 };
 const RING_PRESETS={
 a5_6:{name:"A5 / Personal · 6 колец (19 / 51 мм)",cnt:6,sp:19,gap:51},
@@ -946,7 +957,23 @@ letter_3:{name:"Letter / A4 · 3 кольца (108 мм)",cnt:3,sp:108,gap:0},
 custom:{name:"Свой шаг колец",cnt:6,sp:19,gap:51}
 };
 const RING_FORMATS={a4:["A4",210,297],a5:["A5",148,210],a6:["A6",105,148],b5:["B5",176,250],b6:["B6",128,188],personal:["Personal",95,171],pocket:["Pocket",81,120]};
-const BOOK_FORMATS={a5:["A5",148,210],a4:["A4",210,297],b5:["B5",176,250],a6:["A6",105,148],b60:["60×90/16",145,215],b84_32:["84×108/32",130,200],b84_16:["84×108/16",205,260],b70_16:["70×100/16",170,240]};
+const BOOK_FORMATS={a5:["A5",148,210],a4:["A4",210,297],b5:["B5",176,250],a6:["A6",105,148],tn:["TN Regular",110,210],tn_passport:["TN Passport",89,124],b60:["60×90/16",145,215],b84_32:["84×108/32",130,200],b84_16:["84×108/16",205,260],b70_16:["70×100/16",170,240]};
+const J_INS_T=3.2,J_HOLE_TOP=22,J_HOLE_STEP=9,J_PAD=8;
+function journalInfo(){
+const t=S.thick,nB=clamp(Math.round(S.journalBands),1,4),nI=clamp(Math.round(S.journalInserts),1,4),ew=clamp(S.elasticW,2,10);
+const panelW=S.bookW+J_PAD,coverH=S.bookH+J_PAD;
+const stack=Math.round(nI*J_INS_T*10)/10;
+const spine=Math.round((2*t+stack+2)*10)/10;
+const WW=Math.round((2*panelW+spine)*10)/10,HH=coverH;
+const dEl=Math.round((ew+2.5)*10)/10;
+const xHole=Math.round((panelW+spine/2)*10)/10;
+const holes=[];for(let i=0;i<nB;i++){holes.push({x:xHole,y:J_HOLE_TOP+i*J_HOLE_STEP});holes.push({x:xHole,y:HH-J_HOLE_TOP-i*J_HOLE_STEP})}
+const pocketW=Math.max(20,panelW-14),pocketH=Math.min(95,Math.round(coverH*.45));
+const bandLen=Math.ceil((2*HH+2*spine+50)/10)*10;
+const closLen=Math.ceil((2*(HH+spine)+80)/10)*10;
+const holeFits=2*(J_HOLE_TOP+(nB-1)*J_HOLE_STEP)+30<=HH;
+return{nB:nB,nI:nI,ew:ew,dEl:dEl,panelW:panelW,coverH:coverH,stack:stack,spine:spine,WW:WW,HH:HH,xHole:xHole,holes:holes,pocketW:pocketW,pocketH:pocketH,bandLen:bandLen,closLen:closLen,holeFits:holeFits};
+}
 const ANALOGS={
 slip:"Bellroy Classic/Laptop Sleeve · Harber London Slim · Woolnut · Mujjo",
 strap:"Hardgraft Flat Pack · Woolnut/Harber с ремешком-петлёй",
@@ -964,7 +991,8 @@ ch_acc:"Comme des Garçons Accordion · Maison Margiela accordion · Bellroy Acc
 ch_long:"Bellroy Long · Saddleback Large · Popov Long · Tanner Goods Long",
 ch_fan:"Веерные картхолдеры с винт-постом (Ekster-подобные, Secrid-формат)",
 book_cover:"Popov Book Cover · Saddleback Bible Cover · Oberon Design · Paper Republic",
-ring_cover:"Filofax A5/Personal · Moterm · Gillio · Kikki.K · Louis Vuitton Agenda (кольцевые обложки)"
+ring_cover:"Filofax A5/Personal · Moterm · Gillio · Kikki.K · Louis Vuitton Agenda (кольцевые обложки)",
+band_journal:"Midori Traveler's Notebook · Paper Republic Grand Voyageur · Galen Leather Writer's Journal · Stamford Notebook · Leuchtturm1917 Jottbook (журналы на резинках)"
 };
 const PRESETS={
 macbook_air:{family:"case",design:"slip",type:"laptop",brand:"all",model:"MacBook Air 13 M2/M3/M4",A:304.1,B:215,C:11.3,thick:2.2,finish:"crazy",lining:"suede",ease:6,seam:6,pocketCount:1,pocketType:"card",color:"#8a5a2b",picked:{device:true,design:true}},
@@ -972,7 +1000,8 @@ ipad_slip:{family:"case",design:"slip",type:"tablet",brand:"all",model:"iPad Pro
 bifold6:{family:"card",cardDesign:"ch_bifold",cardCount:6,moneySlot:true,cardOrient:"h",passport:false,thick:1.4,lining:"suede",finish:"crazy",color:"#6e2f2a",picked:{device:true,design:true}},
 slots_money:{family:"card",cardDesign:"ch_slots",cardCount:6,moneySlot:true,cardOrient:"h",passport:false,thick:1.4,lining:"none",finish:"smooth",color:"#8a5a2b",picked:{device:true,design:true}},
 ring_a5:{family:"book",bookDesign:"ring_cover",bookW:148,bookH:210,ringPreset:"a5_6",ringD:20,ringCnt:6,ringSp:19,ringGap:51,ringBoard:2,penLoop:true,penDia:14,bookmark:true,thick:1.8,lining:"suede",finish:"smooth",color:"#6e2f2a",bookConfirmed:true,picked:{device:true,design:true}},
-book_150:{family:"book",bookDesign:"book_cover",bookW:150,bookH:220,bookD:25,bookmark:true,thick:1.8,lining:"suede",finish:"smooth",color:"#6e2f2a",bookConfirmed:true,picked:{device:true,design:true}}
+book_150:{family:"book",bookDesign:"book_cover",bookW:150,bookH:220,bookD:25,bookmark:true,thick:1.8,lining:"suede",finish:"smooth",color:"#6e2f2a",bookConfirmed:true,picked:{device:true,design:true}},
+journal_a5:{family:"book",bookDesign:"band_journal",bookW:148,bookH:210,journalBands:2,journalInserts:2,elasticW:4,journalClosure:true,journalPocket:true,penLoop:true,penDia:14,thick:1.8,lining:"suede",finish:"crazy",color:"#8a5a2b",bookConfirmed:true,open:150,picked:{device:true,design:true}}
 };
 const COLORS=["#4a2e1c","#8a5a2b","#a4713a","#6e2f2a","#26201c","#5c5233","#c9a876","#2e3a4d"];
 const FINISHES=[["crazy","Crazy Horse",1],["smooth","Гладкая",.92],["saffiano","Сафьян",.82]];
@@ -994,7 +1023,7 @@ inv:[{id:"i1",name:"A4",w:210,h:297,qty:1}],
 view3d:"product",marks3d:true,open:0,explode:0,light:1.5,angle:35,autoRot:true,fill:true,quality:"high",economy:true,lightPreset:"studio",priceSkin:25,priceHour:500,costHw:150,margin:60,version:2,hwSnapHole:3.5,hwLockW:16,hwLockH:9,hwRivetD:3,hwPostD:4,
 print:{cal:true,legend:true,hardware:true,glue:true,stitch:true,joins:true,labels:true,mini:true,economy:true,lining:true},skipPieces:[],
 picked:{device:false,design:false},dimT:{A:false,B:false,C:false},casePrefs:null,cardPrefs:null,bookPrefs:null,theme:"dark",
-ringPreset:"a5_6",ringD:20,ringCnt:6,ringSp:19,ringGap:51,ringBoard:2,penLoop:false,penDia:14};
+ringPreset:"a5_6",ringD:20,ringCnt:6,ringSp:19,ringGap:51,ringBoard:2,journalBands:2,journalInserts:2,elasticW:4,journalClosure:true,journalPocket:false,penLoop:false,penDia:14};
 function sanitize(x){
 const src=(x&&typeof x==="object")?x:{};
 const d=Object.assign({},DEF,src);
@@ -1027,6 +1056,8 @@ if(!RING_PRESETS[d.ringPreset])d.ringPreset="a5_6";
 d.ringD=clamp(nv(d.ringD,20),10,45);d.ringCnt=clamp(Math.round(nv(d.ringCnt,6)),2,6);
 d.ringSp=clamp(nv(d.ringSp,19),5,120);d.ringGap=clamp(nv(d.ringGap,51),0,200);
 d.ringBoard=clamp(nv(d.ringBoard,2),1,3.5);
+d.journalBands=clamp(Math.round(nv(d.journalBands,2)),1,4);d.journalInserts=clamp(Math.round(nv(d.journalInserts,2)),1,4);
+d.elasticW=clamp(nv(d.elasticW,4),2,10);d.journalClosure=d.journalClosure!==false;d.journalPocket=!!d.journalPocket;
 d.penDia=clamp(nv(d.penDia,14),8,22);d.penLoop=!!d.penLoop;
 d.moneySlot=!!d.moneySlot;
 if(Array.isArray(src.inv)&&src.inv.length){
@@ -1154,6 +1185,7 @@ return "#"+[((n>>16)&255),((n>>8)&255),(n&255)].map(v=>Math.floor(v*.78).toStrin
 function fmtName(){
 if(isBook()){
 if(S.bookDesign==="ring_cover")return "Блокнот "+fmt(S.bookW)+"×"+fmt(S.bookH)+" мм · кольца Ø"+fmt(S.ringD)+" мм × "+S.ringCnt;
+if(S.bookDesign==="band_journal")return "Журнал на резинках · вставка "+fmt(S.bookW)+"×"+fmt(S.bookH)+" мм · "+plural(S.journalBands,"резинка","резинки","резинок")+" · "+plural(S.journalInserts,"вставка","вставки","вставок");
 return "Книга "+fmt(S.bookW)+"×"+fmt(S.bookH)+"×"+fmt(S.bookD)+" мм";
 }
 if(isCard()){
@@ -1271,7 +1303,7 @@ const hole=(type,x,y,w,h,label)=>({type,x,y,w,h,label:label||""});
 const mark=(x1,y1,x2,y2,label)=>({x1,y1,x2,y2,label:label||""});
 function piece(id,name,w,h,poly,o){
 o=o||{};
-return{id,name,w,h,poly,qty:o.qty||1,notes:o.notes||"",holes:o.holes||[],folds:o.folds||[],marks:o.marks||[],notches:o.notches||[],stitch:inset(poly,S.seam),joins:[]};
+return{id,name,w,h,poly,qty:o.qty||1,notes:o.notes||"",holes:o.holes||[],folds:o.folds||[],marks:o.marks||[],notches:o.notches||[],stitch:o.stitch!==undefined?o.stitch:inset(poly,S.seam),joins:[]};
 }
 function pocketPieces(finW){
 const n=S.pocketCount;
@@ -1461,8 +1493,21 @@ P.push(piece("penloop","Петля для ручки",pl,20,roundedRect(0,0,pl,2
 }
 return finalize({family:"book",gusset:false,ring:true,ringD:ringD,ringBoard:boardT,ringSpine:spine,ringPositions:pos,ringCnt:cnt,ringSp:sp,ringGap:gap,screwX:screwX,screwTop:screwTop,screwBot:screwBot,depth:ringD+2*t,finW:WW-2*s,finH:HH-2*s,cardW:S.bookW,cardH:S.bookH,flapD:flapW,edgeWrap:0,spine,turnIn,flapW,outer:{w:WW+2*t,h:HH+2*t,c:spine+2*t},pieces:P});
 }
+function deriveJournal(){
+const t=S.thick,J=journalInfo(),P=[];
+const folds=[mark(J.panelW,0,J.panelW,J.HH,"сгиб корешка"),mark(J.panelW+J.spine,0,J.panelW+J.spine,J.HH,"сгиб корешка")];
+const holes=J.holes.map((h,i)=>hole("circle",h.x,h.y,J.dEl,J.dEl,(i%2===0?("резинка "+(i/2+1)):"")));
+if(S.journalClosure)holes.push(hole("circle",J.WW-16,J.HH/2,J.dEl,J.dEl,"замыкающая резинка"));
+P.push(piece("wrap","Обложка журнала",J.WW,J.HH,roundedRect(0,0,J.WW,J.HH,9),{folds,holes,notes:"журнал "+fmt(S.bookW)+"×"+fmt(S.bookH)+" · "+plural(J.nB,"резинка","резинки","резинок")+" · "+plural(J.nI,"вставка","вставки","вставок")+" · корешок "+fmt(J.spine)+" · углы R9 · без шва по периметру",stitch:[]}));
+if(S.journalPocket)P.push(piece("pocket","Внутренний карман",J.pocketW,J.pocketH,roundedRect(0,0,J.pocketW,J.pocketH,5),{notes:"нашить на внутреннюю сторону обложки · вход сверху"}));
+if(S.penLoop){
+const pd=clamp(S.penDia,8,22),pl=Math.round(Math.PI*(pd+2*t))+14;
+P.push(piece("penloop","Петля для ручки",pl,20,roundedRect(0,0,pl,20,3),{folds:[mark(6,0,6,20,"подгибка"),mark(pl-6,0,pl-6,20,"подгибка")],notes:"ручка Ø"+fmt(pd)+" мм · под обложку"}));
+}
+return finalize({family:"book",gusset:false,journal:true,spine:J.spine,stack:J.stack,insT:J_INS_T,panelW:J.panelW,coverH:J.coverH,padW:J_PAD,elasticW:J.ew,holeEl:J.dEl,bands:J.nB,inserts:J.nI,bandLen:J.bandLen,closLen:J.closLen,pocketW:J.pocketW,pocketH:J.pocketH,depth:J.stack+2,finW:J.WW,finH:J.HH,cardW:S.bookW,cardH:S.bookH,flapD:0,edgeWrap:0,turnIn:0,flapW:0,outer:{w:J.WW+2*t,h:J.HH+2*t,c:J.spine},pieces:P});
+}
 function deriveRaw(){
-if(isBook())return S.bookDesign==="ring_cover"?deriveRing():deriveBook();
+if(isBook())return S.bookDesign==="ring_cover"?deriveRing():(S.bookDesign==="band_journal"?deriveJournal():deriveBook());
 if(isCard())return deriveCard();
 return deriveCase();
 }
@@ -1627,7 +1672,7 @@ cuts.push(pick);
 return{cuts:cuts,ok:ok};
 }
 function splitForInventory(p,us,jm,seq){
-let items=[{poly:p.poly,w:p.w,h:p.h,holes:p.holes,folds:p.folds,marks:p.marks,notches:p.notches,joins:[]}];
+let items=[{poly:p.poly,w:p.w,h:p.h,holes:p.holes,folds:p.folds,marks:p.marks,notches:p.notches,joins:[],noStitch:p.stitch&&p.stitch.length===0}];
 for(let pass=0;pass<6;pass++){
 const next=[];let changed=false;
 items.forEach(it=>{
@@ -1661,7 +1706,7 @@ if(pos>=-.01&&pos<=(axis==="x"?rect.w:rect.h)+.01)nj.push({axis:j.axis,pos,id:j.
 });
 if(i>0)nj.push({axis,pos:a-aa,id:ids[i-1],side:"A"});
 if(i<n-1)nj.push({axis,pos:b-aa,id:ids[i],side:"B"});
-next.push({poly,w:rect.w,h:rect.h,holes:transformMarks(it.holes,rect.x,rect.y,rect),folds:transformMarks(it.folds,rect.x,rect.y,rect),marks:transformMarks(it.marks,rect.x,rect.y,rect),notches:transformMarks(it.notches,rect.x,rect.y,rect),joins:nj});
+next.push({poly,w:rect.w,h:rect.h,holes:transformMarks(it.holes,rect.x,rect.y,rect),folds:transformMarks(it.folds,rect.x,rect.y,rect),marks:transformMarks(it.marks,rect.x,rect.y,rect),notches:transformMarks(it.notches,rect.x,rect.y,rect),joins:nj,noStitch:it.noStitch});
 }
 changed=true;
 });
@@ -1709,7 +1754,7 @@ const nm=p.name+(multi?" · часть "+(idx+1)+"/"+total:"")+(p.qty>1?" · э�
 if(!pl){unplaced.push({id:p.id,name:nm,w:Math.round(it.w*10)/10,h:Math.round(it.h*10)/10});return false}
 binPlace(pl.bin,pl.fit,4);
 if(pl.rotFallback)grainRot.push(nm);
-const piece={id:p.id,uid:p.id+"_"+qq+"_"+(multi?idx:0),name:nm,w:it.w,h:it.h,poly:it.poly,stitch:inset(it.poly,S.seam),qty:1,notes:multi?("Стык "+S.join+" мм · совмещать J"):p.notes,holes:it.holes,folds:it.folds,marks:it.marks,notches:it.notches,joins:it.joins,partOf:multi?p.id:null,alloc:{bin:pl.bin.index,x:pl.fit.x,y:pl.fit.y,rot:pl.fit.rot}};
+const piece={id:p.id,uid:p.id+"_"+qq+"_"+(multi?idx:0),name:nm,w:it.w,h:it.h,poly:it.poly,stitch:(it.noStitch||!p.stitch||p.stitch.length===0)?[]:inset(it.poly,S.seam),qty:1,notes:multi?("Стык "+S.join+" мм · совмещать J"):p.notes,holes:it.holes,folds:it.folds,marks:it.marks,notches:it.notches,joins:it.joins,partOf:multi?p.id:null,alloc:{bin:pl.bin.index,x:pl.fit.x,y:pl.fit.y,rot:pl.fit.rot}};
 it.joins.forEach(j=>{const r=jm.get(j.id);if(r&&r.parts.indexOf(nm)<0)r.parts.push(nm)});
 out.push(piece);return true;
 };
@@ -1726,7 +1771,7 @@ if(pl){
 binPlace(pl.bin,pl.fit,4);
 const nm=p.name+(p.qty>1?" · экз. "+(e.qq+1):"");
 if(pl.rotFallback)grainRot.push(nm);
-const piece={id:p.id,uid:p.id+"_"+e.qq+"_0",name:nm,w:p.w,h:p.h,poly:p.poly,stitch:inset(p.poly,S.seam),qty:1,notes:(pl.rotFallback?"повёрнута 90° (долевая) · ":"")+(p.notes||""),holes:p.holes,folds:p.folds,marks:p.marks,notches:p.notches,joins:[],partOf:null,alloc:{bin:pl.bin.index,x:pl.fit.x,y:pl.fit.y,rot:pl.fit.rot}};
+const piece={id:p.id,uid:p.id+"_"+e.qq+"_0",name:nm,w:p.w,h:p.h,poly:p.poly,stitch:p.stitch!==undefined?p.stitch:inset(p.poly,S.seam),qty:1,notes:(pl.rotFallback?"повёрнута 90° (долевая) · ":"")+(p.notes||""),holes:p.holes,folds:p.folds,marks:p.marks,notches:p.notches,joins:[],partOf:null,alloc:{bin:pl.bin.index,x:pl.fit.x,y:pl.fit.y,rot:pl.fit.rot}};
 out.push(piece);return;
 }
 }
@@ -2258,7 +2303,8 @@ htm("nestLegend",rawM.pieces.map((p,i)=>'<span><i style="background:'+HUES[i%HUE
 }
 function renderCompare(){
 if(isBook()){
-htm("compareBox",'<div class="card" style="margin-bottom:16px"><h4 style="color:var(--brass2);margin-bottom:10px">Обложка для книги</h4><p style="font-size:12.5px;color:var(--dim)">Сравнение «с кромкой / без кромки» не применяется: корешок и клапаны входят в единую развёртку. Меняйте толщину кожи, закладку и запас, чтобы увидеть расход.</p></div>');
+const jr=S.bookDesign==="band_journal",rg=S.bookDesign==="ring_cover";
+htm("compareBox",'<div class="card" style="margin-bottom:16px"><h4 style="color:var(--brass2);margin-bottom:10px">'+(jr?"Журнал на резинках":(rg?"Обложка блокнота на кольцах":"Обложка для книги"))+'</h4><p style="font-size:12.5px;color:var(--dim)">'+(jr?"Сравнение «с кромкой / без кромки» не применяется: обложка цельная, корешок — мягкий сгиб. Меняйте число вставок, резинок и запас, чтобы увидеть расход.":"Сравнение «с кромкой / без кромки» не применяется: корешок и клапаны входят в единую развёртку. Меняйте толщину кожи, закладку и запас, чтобы увидеть расход.")+'</p></div>');
 return;
 }
 const flat=deriveWith(false),gus=deriveWith(true),forced=forceGus();
@@ -2307,10 +2353,17 @@ h.push("Блокнот: "+fmt(S.bookW)+"×"+fmt(S.bookH)+" мм · корешо�
 h.push("Механизм колец: <b>"+S.ringCnt+" шт · Ø"+fmt(S.ringD)+" мм</b> · шаг "+fmt(S.ringSp)+" мм"+(S.ringGap?" · между группами "+fmt(S.ringGap)+" мм":"")+" · размах "+fmt(span)+" мм");
 h.push("Отверстия в блоке листов: Ø5–6 мм по шагу колец · винты механизма Ø3,5 — 2 шт (обложка + усилитель под кольца)");
 h.push("Усилители: корешок 1 шт · обложка 2 шт (картон 1,5–2 мм) · под кольца 1 шт");
+}else if(S.bookDesign==="band_journal"){
+const J=journalInfo();
+h.push("Журнал на резинках: вставка <b>"+fmt(S.bookW)+"×"+fmt(S.bookH)+" мм × "+J.nI+" шт</b> (блокноты 48–80 стр. на скрепке/нити) · обложка "+fmt(J.WW)+"×"+fmt(J.HH)+" мм · корешок "+fmt(J.spine)+" мм");
+h.push("Резинка шляпная/бельевая: <b>"+fmt(J.ew)+" мм</b> · "+J.nB+" банд(ов) — отрезки ~"+fmt(J.bandLen)+" мм · отверстия Ø"+fmt(J.dEl)+" в "+fmt(J.xHole)+" мм от края (у корешка)");
+if(S.journalClosure)h.push("Замыкающая резинка: отрезок ~"+fmt(J.closLen)+" мм · отверстие Ø"+fmt(J.dEl)+" у внешнего края обложки");
+if(S.journalPocket)h.push("Внутренний карман: деталь "+fmt(J.pocketW)+"×"+fmt(J.pocketH)+" мм · нашить на внутреннюю сторону обложки");
+h.push("Обложка: цельная кожа "+fmt(S.thick)+" мм, углы R9, урез без шва по периметру"+(liningT()>0?" · подкладка "+liningName():""));
 }else{
 h.push("Книга: "+fmt(S.bookW)+"×"+fmt(S.bookH)+"×"+fmt(S.bookD)+" мм · корешок "+fmt(M.spine)+" мм · подгибка "+fmt(M.turnIn)+" мм · клапан "+fmt(M.flapW)+" мм");
 }
-if(S.bookmark)h.push("Закладка-ляссе 18×"+fmt(S.bookH+90)+" мм");
+if(S.bookmark&&S.bookDesign!=="band_journal")h.push("Закладка-ляссе 18×"+fmt(S.bookH+90)+" мм");
 if(S.penLoop){const pd=clamp(S.penDia,8,22),pl=Math.round(Math.PI*(pd+2*M.t))+14;h.push("Петля для ручки: ручка Ø"+fmt(pd)+" мм · полоса 20×"+fmt(pl)+" мм")}
 }else if(isCard()){
 h.push("Только банковские карты ID-1 · "+S.cardCount+" шт ("+fmt(S.cardCount*BANK_CARD.t)+" мм) · "+(S.cardOrient==="v"?"вертикально":"горизонтально"));
@@ -2357,7 +2410,7 @@ const add=(ok,t,d,wn)=>L.push({ok,t,d,wn:!!wn});
 const forcedFlat=S.edgeMode==="flat"&&autoGus()&&!forceGus();
 const forcedGus=S.edgeMode==="gusset"&&!autoGus()&&!isBook();
 let noteEdge;
-if(isBook())noteEdge="корешок и клапаны в единой развёртке";
+if(isBook())noteEdge=isJournal?"обложка цельная, корешок — мягкий сгиб, шва по периметру нет":"корешок и клапаны в единой развёртке";
 else if(forcedFlat)noteEdge="отключена при C "+fmt(S.C)+" > предела "+fmt(M.flatLimit)+" мм";
 else if(forceGus())noteEdge="обязательна по конструкции";
 else if(M.gusset)noteEdge="C выше предела гибкости";
@@ -2383,7 +2436,10 @@ add(M.finW>=M.cardW-.01,"Банковские карты входят",fmt(M.fin
 if(S.passport&&!largeCard())add(false,"Паспорт РБ","недоступен для малых конструкций",true);
 else if(passportActive())add(true,"Вкладыш паспорт РБ",S.passportCount+" шт · 88×125 мм");
 }
-if(isBook())add(true,"Книга входит","клапан "+fmt(M.flapW)+" мм · подгибка "+fmt(M.turnIn)+" мм · корешок "+fmt(M.spine)+" мм");
+if(isBook()){
+if(isJournal){const J=journalInfo();add(J.holeFits,"Вставки в обложке",J.nI+" × "+fmt(S.bookW)+"×"+fmt(S.bookH)+" мм · корешок "+fmt(M.spine)+" мм · резинки "+J.nB+" шт",!J.holeFits)}
+else add(true,"Книга входит","клапан "+fmt(M.flapW)+" мм · подгибка "+fmt(M.turnIn)+" мм · корешок "+fmt(M.spine)+" мм");
+}
 add(!forcedGus,"Экономия кроя",forcedGus?"кромка включена вручную":"состав деталей соответствует толщине",forcedGus);
 const ok=L.filter(x=>x.ok).length;
 htm("checkList",L.map(x=>'<li>'+(x.ok?"✓":"✕")+' <b>'+x.t+'</b> <code>'+x.d+'</code></li>').join("")+'<li style="border:0;padding-top:10px;color:var(--brass2)">Контроль: '+ok+'/'+L.length+'</li>');
@@ -2400,7 +2456,7 @@ return b;
 function runTests(){
 const res=[];
 const allIds=Object.keys(CASE_DESIGNS).concat(Object.keys(CARD_DESIGNS)).concat(Object.keys(BOOK_DESIGNS));
-res.push(["Конструкции: 4 + 11 + 2 = 17",allIds.length===17,allIds.length+" шт"]);
+res.push(["Конструкции: 4 + 11 + 3 = 18",allIds.length===18,allIds.length+" шт"]);
 const uniq=new Set(allIds.map(id=>designIcon(id)));
 res.push(["Иконки уникальны",uniq.size===allIds.length,uniq.size+"/"+allIds.length]);
 res.push(["Иконки без NaN/undefined",allIds.every(id=>{const s=designIcon(id);return s.indexOf("<svg")===0&&s.indexOf("NaN")<0&&s.indexOf("undefined")<0}),""]);
@@ -2435,6 +2491,9 @@ const cfgs=[
 ["Обложка книги",{family:"book",bookW:150,bookH:220,bookD:25,bookmark:true,thick:1.8,inv:[I("A3",297,420,3)],bookConfirmed:true,bookDesign:"book_cover"}],
 ["Обложка без закладки",{family:"book",bookW:180,bookH:260,bookD:45,bookmark:false,thick:2.2,inv:[I("A2",420,594,2)],bookConfirmed:true,bookDesign:"book_cover"}],
 ["Обложка блокнота на кольцах A5 + петля",{family:"book",bookDesign:"ring_cover",bookW:148,bookH:210,ringPreset:"custom",ringD:20,ringCnt:6,ringSp:19,ringGap:51,penLoop:true,penDia:14,bookmark:true,thick:1.8,inv:[I("A3",297,420,5)],bookConfirmed:true}],
+["Журнал на резинках A5 · 2 вставки, карман, петля",{family:"book",bookDesign:"band_journal",bookW:148,bookH:210,journalBands:2,journalInserts:2,elasticW:4,journalClosure:true,journalPocket:true,penLoop:true,penDia:14,thick:1.8,lining:"suede",inv:[I("A2",420,594,2)],bookConfirmed:true,open:150}],
+["Журнал на резинках A6 · 1 банд, из A4",{family:"book",bookDesign:"band_journal",bookW:105,bookH:148,journalBands:1,journalInserts:1,elasticW:3.5,journalClosure:true,journalPocket:false,penLoop:false,thick:1.6,lining:"none",inv:[I("A4",210,297,3)],bookConfirmed:true,open:150}],
+["Журнал на резинках TN Regular · 3 вставки",{family:"book",bookDesign:"band_journal",bookW:110,bookH:210,journalBands:3,journalInserts:3,elasticW:3.5,journalClosure:true,journalPocket:false,penLoop:false,thick:1.6,lining:"none",inv:[I("A2",420,594,2)],bookConfirmed:true,open:150}],
 ["Чехол · отсек для ручки",{family:"case",design:"slip",A:304,B:215,C:12,thick:2.2,inv:[I("A4",210,297,10)],pocketCount:1,pocketType:"pen"}],
 ["Чехол · планшет, три листа A4",{family:"case",design:"slip",A:240,B:100,C:12,thick:2.2,inv:[I("A4",210,297,3)],pocketCount:0}],
 ["Кусок 100×100",{family:"case",design:"slip",A:304,B:215,C:12,thick:2.2,inv:[I("Кусок 100×100",100,100,32)],stockM:5,join:5,pocketCount:0}]
@@ -2453,7 +2512,7 @@ let a4=true,nums=true,blankOk=true,seamOk=true,edgeOk=true;
 try{
 const pg=buildPages(M);
 a4=pg.length>0&&pg.length===sheetsOf(M)&&pg.every(x=>x.svg.indexOf("NaN")<0&&x.svg.indexOf('width="210mm"')>=0);
-nums=Number.isFinite(M.area)&&Number.isFinite(M.stitchLen)&&Number.isFinite(M.hours)&&M.stitches>0&&Number.isFinite(M.edge);
+nums=Number.isFinite(M.area)&&Number.isFinite(M.stitchLen)&&Number.isFinite(M.hours)&&(M.stitches>0||(isBook()&&S.bookDesign==="band_journal"))&&Number.isFinite(M.edge);
 const bl=blankAnalysis(M);
 blankOk=bl.rows.length===BLANKS.length&&(!!bl.single||(bl.a4&&bl.a4.sheets>0));
 const base=M.pieces[0];
@@ -2508,6 +2567,19 @@ const padOk=M.pieces.filter(p=>p.id==="ringpad").some(p=>p.holes.length===2&&Mat
 const ok=Math.abs(M.spine-expSpine)<.05&&Math.abs(span-127)<1e-6&&rp.length===6&&ids.indexOf("ringpad")>=0&&ids.indexOf("penloop")>=0&&wrapOk&&padOk&&M.pieces.filter(p=>p.id==="board").length>=2;
 res.push(["Кольца: корешок, размах, усилитель, петля",ok,"корешок "+fmt(M.spine)+" мм (ожид. "+fmt(expSpine)+") · размах "+fmt(span)+" мм · деталей "+M.pieces.length]);
 }catch(e){res.push(["Кольца: корешок, размах, усилитель, петля",false,e.message])}
+})();
+// журнал на резинках: обложка, отверстия под резинки, вставки, карман, петля
+(function(){
+try{
+S=sanitize(Object.assign({},backup,{family:"book",bookDesign:"band_journal",bookW:148,bookH:210,journalBands:2,journalInserts:2,elasticW:4,journalClosure:true,journalPocket:true,penLoop:true,penDia:14,thick:1.8,lining:"suede",inv:[I("A2",420,594,2)],bookConfirmed:true}));
+const M=derive(),J=journalInfo();
+const wrap=M.pieces.find(p=>p.id==="wrap");
+const expSpine=Math.round((2*1.8+2*3.2+2)*10)/10,expWW=2*(148+8)+expSpine;
+const ok=!!wrap&&Math.abs(M.spine-expSpine)<.05&&Math.abs(wrap.w-Math.round(expWW*10)/10)<.05&&Math.abs(wrap.h-218)<.05&&wrap.holes.length===5&&wrap.stitch.length===0&&wrap.folds.length===2&&M.pieces.some(p=>p.id==="pocket")&&M.pieces.some(p=>p.id==="penloop")&&J.dEl===6.5&&J.holeFits;
+const hw=hardwareList(M).join(" "),txt=techText(M);
+const ok2=/Резинка шляпная/.test(hw)&&/Установка резинок/.test(txt)&&/вставка 148×210/.test(txt)&&/Замыкающая резинка/.test(txt);
+res.push(["Журнал на резинках: обложка, отверстия, вставки",ok&&ok2,"корешок "+fmt(M.spine)+" мм · обложка "+fmt(wrap?wrap.w:0)+"×"+fmt(wrap?wrap.h:0)+" · отверстий "+(wrap?wrap.holes.length:0)+" · Ø"+fmt(J.dEl)+" · вставок "+J.nI+" · резинок "+J.nB]);
+}catch(e){res.push(["Журнал на резинках: обложка, отверстия, вставки",false,e.message])}
 })();
 // кондуктор пробивки листов под кольцевой механизм
 (function(){
@@ -2664,6 +2736,17 @@ txt("ruleCol1","Параметр колец");
 htm("ruleBody",[["Колец, шт",S.ringCnt],["Диаметр кольца, мм",S.ringD],["Шаг колец, мм",S.ringSp],["Между группами, мм",S.ringGap||0],["Размах колец, мм",span]].map(s=>'<tr><td>'+s[0]+'</td><td class="mono">'+fmt(s[1])+'</td><td class="yes">'+fmt(S.ringD+2*(S.thick+S.ringBoard)+4)+' мм корешок</td></tr>').join(""));
 return;
 }
+if(isBook()&&S.bookDesign==="band_journal"){
+const J=journalInfo();
+txt("ruleIntro","Журнал на резинках: цельная кожаная обложка с мягким корешком-сгибом. Блокноты-вставки удерживаются эластичными резинками, продетыми в отверстия у корешка; замыкающая резинка оборачивается вокруг журнала. Боковина и клапаны не используются.");
+htm("ruleFormula","корешок = 2×толщина кожи + вставки×3,2 + 2 мм = <b>"+fmt(J.spine)+" мм</b><br>панель = ширина вставки + 8 = <b>"+fmt(J.panelW)+" мм</b> · высота обложки = высота вставки + 8 = <b>"+fmt(J.HH)+" мм</b><br>развёртка = 2×панель + корешок = <b>"+fmt(J.WW)+" мм</b><br>отверстие = ширина резинки + 2,5 = <b>Ø"+fmt(J.dEl)+" мм</b> · шаг бандов 9 мм · отступ 22 мм от края");
+htm("ruleExplain","Вставка <b>"+fmt(S.bookW)+"×"+fmt(S.bookH)+" мм × "+J.nI+" шт</b>, резинок <b>"+J.nB+" шт шириной "+fmt(J.ew)+" мм</b>. Замыкающая резинка "+(S.journalClosure?"включена":"отключена")+(S.penLoop?", петля для ручки Ø"+fmt(S.penDia)+" мм":"")+".");
+txt("rulePractice","Практика: кожа 1,4–2,2 мм (Crazy Horse, гладкая) — мягкая и держит форму; углы R9 скруглить шаблоном, урез отполировать. Вставки — стандартные блокноты A5/A6/TN Regular (110×210) или TN Passport (89×124) на скрепке/нити. Резинка шляпная/бельевая 3–5 мм; отверстия укрепить каплей клея или люверсами. Корешок не клеить.");
+txt("ruleSkin",fmt(S.thick)+" мм · "+finishName()+" · "+liningName());
+txt("ruleCol1","Параметры журнала");
+htm("ruleBody",[["Вставок, шт",J.nI],["Резинок (бандов)",J.nB],["Ширина резинки, мм",J.ew],["Корешок, мм",J.spine],["Развёртка, мм",J.WW+"×"+J.HH]].map(s=>'<tr><td>'+s[0]+'</td><td class="mono">'+fmt(s[1])+'</td><td class="yes">'+fmt(J.dEl)+' мм отверстие</td></tr>').join(""));
+return;
+}
 if(isBook()){
 txt("ruleIntro","Для обложки книги боковина-ластовица не используется. Корешок, клапаны и подгибка входят в единую развёртку и считаются от размеров книги автоматически.");
 htm("ruleFormula","корешок = глубина + 2t + 4<br>клапан = clamp(ширина × 0,45; 42; 78)<br>подгибка = 18 мм<br>посадка: +4 мм по ширине, +6 мм по высоте<br>развёртка = 2×(ширина+4) + корешок + 2×клапан + 2×припуск");
@@ -2699,6 +2782,20 @@ const st=[],t=S.thick,kind=def()[1];
 st.push({t:"Проверка и раскрой",d:"Печать 100%, проверить отрезок 100 мм и карту ID-1. Крой: <b>"+edgeLabel(M.gusset)+"</b>. Перенести детали по долевой, подписать с изнанки."});
 const tiled=M.pieces.filter(p=>{const tl=tilesOf(p.w,p.h);return tl.nx*tl.ny>1});
 if(tiled.length)st.push({t:"Склейка листов A4",d:tiled.length+" дет. больше листа A4: совместить кресты и точки V/H, перекрытие 8 мм, склеить встык малярным скотчем с изнанки."});
+if(isBook()&&S.bookDesign==="band_journal"){
+const J=journalInfo();
+st.push({t:"Разметка и скругление углов",d:"Обложка "+fmt(J.WW)+"×"+fmt(J.HH)+" мм: разметить линии сгиба корешка ("+fmt(J.panelW)+" и "+fmt(J.panelW+J.spine)+" мм), скруглить 4 угла радиусом 9 мм по шаблону."});
+st.push({t:"Пробивка отверстий",d:"Круглым пробойником Ø"+fmt(J.dEl)+" мм пробить "+J.holes.length+" отверстий под резинки на линии корешка: x="+fmt(J.xHole)+" мм, пары по "+fmt(J.holes[0].y)+" / "+fmt(J.holes[1].y)+" мм от верха с шагом "+J_HOLE_STEP+" мм"+(S.journalClosure?"; плюс отверстие Ø"+fmt(J.dEl)+" у внешнего края ("+fmt(J.WW-16)+" мм, "+fmt(J.HH/2)+" мм) под замыкающую резинку":"")+". Отверстия укрепить каплей клея/опала или люверсом."});
+if(S.journalPocket)st.push({t:"Внутренний карман",d:"Деталь "+fmt(J.pocketW)+"×"+fmt(J.pocketH)+" мм приклеить и прошить по трём сторонам (верх открыт) на внутреннюю сторону обложки, отступив 7 мм от краёв."});
+if(S.penLoop){const pd=clamp(S.penDia,8,22),pl=Math.round(Math.PI*(pd+2*t))+14;st.push({t:"Петля для ручки",d:"Полосу 20×"+fmt(pl)+" мм сложить петлёй (подгибка 6 мм с концов), приклеить и прошить к обложке у корешка. Проверить ручку Ø"+fmt(pd)+" мм."});}
+if(liningT()>0)st.push({t:"Подкладка",d:"Приклеить "+liningName().toLowerCase()+" на внутреннюю сторону обложки, обрезав на 1–2 мм от края; отверстия под резинки проколоть по готовым отверстиям."});
+st.push({t:"Урез и углы",d:"Торцбил №2–3, шлифовка 400 → 800 → 1200, Tokonole/воск, сликер. Углы R9 обработать по дуге, не срезая кожу. Урез ≈ "+fmt(M.edge)+" м."});
+st.push({t:"Установка резинок",d:"Резинка "+fmt(J.ew)+" мм: нарезать "+J.nB+" отрезков по ~"+fmt(J.bandLen)+" мм. Каждый продеть в верхнее отверстие банда снаружи внутрь, провести по наружной стороне корешка к нижнему отверстию, продеть внутрь и связать концы у внутренней стороны (узел плоский, кончики оплавить). Проверить натяжение на вставке."});
+if(S.journalClosure)st.push({t:"Замыкающая резинка",d:"Отрезок ~"+fmt(J.closLen)+" мм продеть в отверстие у внешнего края, сложить петлёй вокруг обложки, отрегулировать натяжение (журнал закрывается с усилием), завязать узел и оплавить кончик."});
+st.push({t:"Вставка блокнотов",d:"Вложить "+J.nI+" вставок "+fmt(S.bookW)+"×"+fmt(S.bookH)+" мм под резинки: каждая вставка — под свой банд, раскрыть по центру. Проверить, что блокноты не выпадают и обложка закрывается ровно."});
+st.push({t:"Формовка и контроль",d:"Закрыть журнал, застегнуть резинку, дать коже 1–2 дня принять форму. Проверить: корешок мягко раскрывается, резинки не перекручены, вставки меняются без развязывания узлов."});
+return st;
+}
 if(isBook()&&S.bookDesign==="ring_cover"){
 const rp=ringPositions(S.ringCnt,S.ringSp,S.ringGap),span=rp.length>1?rp[rp.length-1]-rp[0]:0;
 st.push({t:"Спускание (skiving)",d:"Припуски до "+fmt(t*.6)+" мм, клапаны и корешок до "+fmt(t*.5)+" мм. Усилители из картона вырезать по деталям «Усилитель обложки» (2 шт) и «Усилитель корешка»."});
@@ -2762,6 +2859,16 @@ return st;
 function techWarn(M){
 const w=[],kind=def()[1];
 if(isBook()){
+if(S.bookDesign==="band_journal"){
+const J=journalInfo();
+if(!J.holeFits)w.push("Резинки не помещаются по высоте вставки "+fmt(S.bookH)+" мм: при "+J.nB+" банд(ах) нужно ≥ "+fmt(2*(J_HOLE_TOP+(J.nB-1)*J_HOLE_STEP)+30)+" мм. Уменьшите число резинок или возьмите формат выше.");
+if(S.thick<1.2)w.push("Тонкая кожа для журнала: обложка будет мягкой, резинки могут проминать край — рекомендуется 1,4–2,2 мм или подкладка.");
+if(S.thick>3)w.push("Кожа "+fmt(S.thick)+" мм жёсткая: корешок-сгиб будет плохо раскрываться. Для журнала на резинках оптимально 1,4–2,2 мм.");
+if(S.journalInserts>=3)w.push(J.nI+" вставок дают корешок "+fmt(J.spine)+" мм — проверьте, что журнал удобно держать; распределяйте вставки по бандам.");
+if(M.oversize>0)w.push(M.oversize+" дет. не помещаются в запасы кожи ("+invTitle()+") — включите деление деталей или добавьте кусок большего размера (обложка "+fmt(J.WW)+"×"+fmt(J.HH)+" мм).");
+if(S.journalPocket&&liningT()>0)w.push("Карман и подкладка: сначала приклеить подкладку, затем карман — иначе карман окажется под подкладкой.");
+return w;
+}
 if(S.bookDesign==="ring_cover"){
 const rp=ringPositions(S.ringCnt,S.ringSp,S.ringGap),span=rp.length>1?rp[rp.length-1]-rp[0]:0;
 if(span+30>S.bookH)w.push("Кольца: размах "+fmt(span)+" мм + отступы 30 мм не помещаются в высоту блокнота "+fmt(S.bookH)+" мм — уменьшите шаг колец или возьмите формат выше.");
@@ -2807,6 +2914,17 @@ S.penLoop?"Петля для ручки: примерьте ручку Ø"+fmt(S
 edgeTip,
 "Уход: кондиционер раз в 3–6 месяцев, не мочить, не сушить на батарее."];
 }
+if(M.journal){
+const J=journalInfo();
+return [tip1,"Расходники с запасом "+S.waste+"%: кожа "+fmt(M.wasteArea)+" дм², нить "+fmt(M.threadM)+" м.",
+"Резинка: шляпная/бельевая "+fmt(J.ew)+" мм — "+J.nB+" отрезков по ~"+fmt(J.bandLen)+" мм для бандов"+(S.journalClosure?" + замыкающая ~"+fmt(J.closLen)+" мм":"")+". Берите с запасом 10–15% на узлы и натяжение.",
+"Отверстия Ø"+fmt(J.dEl)+" мм у корешка укрепите каплей клея/опала или люверсом — резинка не должна прорезать кожу при натяжении.",
+"Натяжение бандов: вставка сидит плотно, но блок не стягивается. При "+J.nI+" вставках распределите их по бандам, начиная с нижнего.",
+"Корешок не клеить и не прошивать — он должен свободно огибать вставки; линии сгиба продавите бифовкой без увлажнения.",
+"Вставки — стандартные блокноты "+fmt(S.bookW)+"×"+fmt(S.bookH)+" мм (48–80 стр., скрепка/нить по центру): их легко заменить, не разбирая обложку.",
+edgeTip,
+"Уход: кондиционер раз в 3–6 месяцев, не мочить, не сушить на батарее."];
+}
 return [tip1,"Расходники с запасом "+S.waste+"%: кожа "+fmt(M.wasteArea)+" дм², нить "+fmt(M.threadM)+" м.",
 "Корешок формуется по книге: увлажните и дайте высохнуть надетым на книгу.",
 "Клапаны должны держать книгу, но не мешать открыванию — проверьте на самой книге до финальной склейки.",
@@ -2828,6 +2946,10 @@ if(!isBook())kv.push(["Предел кромки",fmt(M.flatLimit)+" мм при
 if(isBook()){
 if(S.bookDesign==="ring_cover"){
 kv.push(["Блокнот",fmt(S.bookW)+"×"+fmt(S.bookH)+" мм"],["Кольца",S.ringCnt+" × Ø"+fmt(S.ringD)+" мм · шаг "+fmt(S.ringSp)+" мм"+(S.ringGap?" / "+fmt(S.ringGap):"")],["Корешок",fmt(M.spine)+" мм"],["Клапан",fmt(M.flapW)+" мм"],["Подгибка",fmt(M.turnIn)+" мм"],["Закладка",S.bookmark?"да":"нет"]);
+}else if(S.bookDesign==="band_journal"){
+const J=journalInfo();
+kv.push(["Вставка",fmt(S.bookW)+"×"+fmt(S.bookH)+" мм × "+J.nI+" шт"],["Резинки",J.nB+" × "+fmt(J.ew)+" мм · отверстия Ø"+fmt(J.dEl)+" мм · отрезки ~"+fmt(J.bandLen)+" мм"],["Корешок",fmt(J.spine)+" мм (2×кожа + "+J.nI+"×3,2 + 2)"]);
+kv.push(["Замыкающая резинка",S.journalClosure?("да · ~"+fmt(J.closLen)+" мм"):"нет"],["Внутренний карман",S.journalPocket?(fmt(J.pocketW)+"×"+fmt(J.pocketH)+" мм"):"нет"],["Обложка",fmt(J.WW)+"×"+fmt(J.HH)+" мм · углы R9"]);
 }else{
 kv.push(["Книга",fmt(S.bookW)+"×"+fmt(S.bookH)+"×"+fmt(S.bookD)+" мм"],["Корешок",fmt(M.spine)+" мм"],["Клапан",fmt(M.flapW)+" мм"],["Подгибка",fmt(M.turnIn)+" мм"],["Закладка",S.bookmark?"да":"нет"]);
 }
@@ -2856,7 +2978,7 @@ kv.push(["Урез",fmt(M.edge)+" м"],["Вес",Math.round(M.weight)+" г"],["�
 const cc=costCalc(M);
 if(cc.skin+cc.labor+cc.hw>0)kv.push(["Себестоимость",Math.round(cc.cost)+" ₽"],["Цена с наценкой "+fmt(cc.margin)+"%",Math.round(cc.price)+" ₽"]);
 const w=techWarn(M),tips=techTips(M),steps=techSteps(M);
-const tools=["Пробойник ромбовидный, шаг <b>"+fmt(M.pitch)+" мм</b>","Иглы седельные <b>"+M.needle+"</b>, 2 шт","Шило ромбовидное, киянка, мат для пробивки","Нож круглый / косяк, металлическая линейка, лекала","Спускатель (skiving knife) или машинка для спуска","Циркуль-разметчик на <b>"+fmt(S.seam)+" мм</b>","Торцбил №"+(isCard()?"1–2":"2–3")+" для снятия фаски уреза","Шлифовка наждачная 400 / 800 / 1200","Tokonole или CMC — грунт для уреза","Сликер деревянный или костяной","Воск для уреза (veg-tan) или краска Edge Kote / Fenice (сафьян, хром)","Зажимы с прокладкой, ролик прикаточный, кость","Пресс или установщик кнопок, пробойники Ø по выкройке",isBook()?"Сама книга для формовки корешка":"Болванка по внутреннему размеру для формовки"];
+const tools=["Пробойник ромбовидный, шаг <b>"+fmt(M.pitch)+" мм</b>","Иглы седельные <b>"+M.needle+"</b>, 2 шт","Шило ромбовидное, киянка, мат для пробивки","Нож круглый / косяк, металлическая линейка, лекала","Спускатель (skiving knife) или машинка для спуска","Циркуль-разметчик на <b>"+fmt(S.seam)+" мм</b>","Торцбил №"+(isCard()?"1–2":"2–3")+" для снятия фаски уреза","Шлифовка наждачная 400 / 800 / 1200","Tokonole или CMC — грунт для уреза","Сликер деревянный или костяной","Воск для уреза (veg-tan) или краска Edge Kote / Fenice (сафьян, хром)","Зажимы с прокладкой, ролик прикаточный, кость","Пресс или установщик кнопок, пробойники Ø по выкройке",isBook()?(M.journal?"Блокноты-вставки для примерки · круглый пробойник Ø"+fmt(M.holeEl)+" мм · шаблон угла R9":"Сама книга для формовки корешка"):"Болванка по внутреннему размеру для формовки"];
 htm("techBody",'<div class="grid3" style="margin-top:16px">'
 +'<div class="tcard"><h4><i>1</i>Карта изделия</h4>'+kv.map(k=>'<div class="kv"><span>'+k[0]+'</span><b>'+k[1]+'</b></div>').join("")+'</div>'
 +'<div class="tcard"><h4><i>2</i>Материалы и фурнитура</h4><ul>'+hardwareList(M).map(x=>'<li>'+x+'</li>').join("")+'</ul></div>'
@@ -2878,10 +3000,16 @@ if(S.bookDesign==="ring_cover"){
 L.push("Блокнот: "+fmt(S.bookW)+"×"+fmt(S.bookH)+" мм · корешок "+fmt(M.spine)+" · клапан "+fmt(M.flapW)+" · подгибка "+fmt(M.turnIn)+" мм");
 L.push("Кольца: "+S.ringCnt+" шт Ø"+fmt(S.ringD)+" мм · шаг "+fmt(S.ringSp)+" мм"+(S.ringGap?" · между группами "+fmt(S.ringGap)+" мм":""));
 L.push("Механизм колец крепить винтами Ø3,5 через усилитель под кольца; отверстия в листах Ø5–6 мм");
+L.push("Закладка: "+(S.bookmark?"да":"нет")+(S.penLoop?" · петля для ручки Ø"+fmt(S.penDia)+" мм":""));
+}else if(S.bookDesign==="band_journal"){
+const J=journalInfo();
+L.push("Журнал на резинках: обложка "+fmt(J.WW)+"×"+fmt(J.HH)+" мм (цельная, углы R9, корешок-сгиб "+fmt(J.spine)+" мм) · вставка "+fmt(S.bookW)+"×"+fmt(S.bookH)+" мм × "+J.nI+" шт");
+L.push("Резинка "+fmt(J.ew)+" мм: "+J.nB+" банд(ов) — отрезки ~"+fmt(J.bandLen)+" мм, отверстия Ø"+fmt(J.dEl)+" мм в "+fmt(J.xHole)+" мм от края (x), отступ 22 мм от верха/низа, шаг "+J_HOLE_STEP+" мм"+(S.journalClosure?" · замыкающая резинка ~"+fmt(J.closLen)+" мм (отверстие у внешнего края)":""));
+L.push("Внутренний карман: "+(S.journalPocket?fmt(J.pocketW)+"×"+fmt(J.pocketH)+" мм":"нет")+(S.penLoop?" · петля для ручки Ø"+fmt(S.penDia)+" мм":""));
 }else{
 L.push("Книга: "+fmt(S.bookW)+"×"+fmt(S.bookH)+"×"+fmt(S.bookD)+" мм · корешок "+fmt(M.spine)+" · клапан "+fmt(M.flapW)+" · подгибка "+fmt(M.turnIn)+" мм");
-}
 L.push("Закладка: "+(S.bookmark?"да":"нет")+(S.penLoop?" · петля для ручки Ø"+fmt(S.penDia)+" мм":""));
+}
 }else{
 L.push("Габарит: "+fmt(S.A)+"×"+fmt(S.B)+"×"+fmt(S.C)+" мм · предел кромки "+fmt(M.flatLimit)+" мм");
 if(isCard()){
@@ -2926,7 +3054,10 @@ let h='<div class="tech-page"><h1>'+famName()+' · '+designName()+'</h1>';
 h+='<p><b>Крой:</b> '+edgeLabel(M.gusset)+'<br><b>Формат:</b> '+fmtName()+'<br>';
 if(isBook()){
 if(S.bookDesign==="ring_cover")h+='<b>Блокнот:</b> '+fmt(S.bookW)+'×'+fmt(S.bookH)+' мм · корешок '+fmt(M.spine)+' · клапан '+fmt(M.flapW)+' · подгибка '+fmt(M.turnIn)+' мм · <b>кольца:</b> '+S.ringCnt+' × Ø'+fmt(S.ringD)+' мм, шаг '+fmt(S.ringSp)+' мм'+(S.ringGap?' / '+fmt(S.ringGap)+' мм':'')+' · закладка '+(S.bookmark?'да':'нет')+(S.penLoop?' · петля для ручки Ø'+fmt(S.penDia)+' мм':'')+'<br>';
-else h+='<b>Книга:</b> '+fmt(S.bookW)+'×'+fmt(S.bookH)+'×'+fmt(S.bookD)+' мм · корешок '+fmt(M.spine)+' · клапан '+fmt(M.flapW)+' · подгибка '+fmt(M.turnIn)+' мм · закладка '+(S.bookmark?'да':'нет')+(S.penLoop?' · петля для ручки Ø'+fmt(S.penDia)+' мм':'')+'<br>';
+else if(S.bookDesign==="band_journal"){
+const J=journalInfo();
+h+='<b>Журнал на резинках:</b> обложка '+fmt(J.WW)+'×'+fmt(J.HH)+' мм · корешок '+fmt(J.spine)+' мм · <b>вставки:</b> '+fmt(S.bookW)+'×'+fmt(S.bookH)+' мм × '+J.nI+' шт · <b>резинка:</b> '+J.nB+' × '+fmt(J.ew)+' мм (отверстия Ø'+fmt(J.dEl)+' мм)'+(S.journalClosure?' · замыкающая ~'+fmt(J.closLen)+' мм':'')+(S.journalPocket?' · карман '+fmt(J.pocketW)+'×'+fmt(J.pocketH)+' мм':'')+(S.penLoop?' · петля для ручки Ø'+fmt(S.penDia)+' мм':'')+'<br>';
+}else h+='<b>Книга:</b> '+fmt(S.bookW)+'×'+fmt(S.bookH)+'×'+fmt(S.bookD)+' мм · корешок '+fmt(M.spine)+' · клапан '+fmt(M.flapW)+' · подгибка '+fmt(M.turnIn)+' мм · закладка '+(S.bookmark?'да':'нет')+(S.penLoop?' · петля для ручки Ø'+fmt(S.penDia)+' мм':'')+'<br>';
 }else h+='<b>Габарит:</b> '+fmt(S.A)+'×'+fmt(S.B)+'×'+fmt(S.C)+' мм · предел кромки '+fmt(M.flatLimit)+' мм<br>';
 h+='<b>Заготовка:</b> '+blankTitle(M)+'<br>';
 h+='<b>Внутри:</b> '+fmt(M.finW)+'×'+fmt(M.finH)+'×'+fmt(M.depth)+' мм · <b>снаружи:</b> '+fmt(M.outer.w)+'×'+fmt(M.outer.h)+'×'+fmt(M.outer.c)+' мм<br>';
@@ -3028,6 +3159,14 @@ g='<rect x="6" y="8" width="22" height="34" rx="3" '+body+'/><rect x="36" y="8" 
 for(const yy of [15,22,29,36])g+='<ellipse cx="32" cy="'+yy+'" rx="4" ry="2.6" fill="none" stroke="'+P.br+'" stroke-width="1.5"/>';
 g+='<rect x="2.5" y="27" width="2.2" height="13" rx="1" fill="#21324a"/><path d="M6 26 h5 v7 h-5" fill="none" stroke="'+P.d+'" stroke-width="1.2"/>';
 break;}
+case "band_journal":{
+g='<rect x="18" y="8" width="38" height="32" rx="3" '+card+'/>';
+for(let i=0;i<3;i++)g+='<path d="M'+(23+i*5)+' 9 V39" stroke="'+P.cds+'" stroke-width=".8" opacity=".7"/>';
+g+='<rect x="9" y="5" width="27" height="38" rx="4" '+body+'/><rect x="36" y="5" width="27" height="38" rx="4" '+body+'/><rect x="32" y="5" width="8" height="38" fill="'+P.d+'"/>';
+g+='<path d="M34 9 V39 M38 9 V39" stroke="#1d1a17" stroke-width="1.5" stroke-linecap="round"/>';
+g+='<circle cx="34" cy="9" r="1.1" fill="'+P.cd+'"/><circle cx="34" cy="39" r="1.1" fill="'+P.cd+'"/><circle cx="38" cy="9" r="1.1" fill="'+P.cd+'"/><circle cx="38" cy="39" r="1.1" fill="'+P.cd+'"/>';
+g+='<path d="M62.5 7.5 V41" stroke="#1d1a17" stroke-width="2.2" stroke-linecap="round"/><circle cx="62.5" cy="24" r="1.9" fill="#1d1a17"/>';
+break;}
 default:
 g='<rect x="12" y="12" width="48" height="26" rx="4" '+body+'/>';
 }
@@ -3080,7 +3219,9 @@ book:[
 {n:3,title:"Карманный формат",desc:"Малая книга, без закладки, минимальный расход.",p:{bookW:110,bookH:170,bookD:18,bookmark:false,color:"#a4713a",finish:"smooth",patina:35,thick:1.4,open:120,bookConfirmed:true,bookDesign:"book_cover"}},
 {n:4,title:"Альбом",desc:"Широкий формат, глубокий корешок, ляссе.",p:{bookW:220,bookH:280,bookD:35,bookmark:true,color:"#2e3a4d",finish:"saffiano",patina:20,thick:2,open:120,bookConfirmed:true,bookDesign:"book_cover"}},
 {n:5,title:"Подарочная",desc:"Светлая кожа, контрастная нить, закладка.",p:{bookW:160,bookH:230,bookD:30,bookmark:true,color:"#c9a876",finish:"smooth",patina:40,thick:1.6,open:120,bookConfirmed:true,bookDesign:"book_cover"}},
-{n:6,title:"Блокнот на кольцах A5",desc:"Кольцевой механизм 6×Ø20 мм, петля для ручки, закладка.",p:{bookDesign:"ring_cover",bookW:148,bookH:210,ringPreset:"custom",ringD:20,ringCnt:6,ringSp:19,ringGap:51,penLoop:true,penDia:14,bookmark:true,color:"#6e2f2a",finish:"smooth",patina:30,thick:1.8,open:120,bookConfirmed:true}}]
+{n:6,title:"Блокнот на кольцах A5",desc:"Кольцевой механизм 6×Ø20 мм, петля для ручки, закладка.",p:{bookDesign:"ring_cover",bookW:148,bookH:210,ringPreset:"custom",ringD:20,ringCnt:6,ringSp:19,ringGap:51,penLoop:true,penDia:14,bookmark:true,color:"#6e2f2a",finish:"smooth",patina:30,thick:1.8,open:120,bookConfirmed:true}},
+{n:7,title:"Журнал на резинках A5",desc:"Цельная обложка, 2 резинки, 2 вставки-блокнота, замыкающая резинка, карман и петля для ручки.",p:{bookDesign:"band_journal",bookW:148,bookH:210,journalBands:2,journalInserts:2,elasticW:4,journalClosure:true,journalPocket:true,penLoop:true,penDia:14,color:"#8a5a2b",finish:"crazy",patina:55,thick:1.8,open:150,bookConfirmed:true}},
+{n:8,title:"TN-журнал Regular",desc:"Компактный журнал 110×210 мм: 3 резинки, 3 вставки, замыкающая резинка, без кармана.",p:{bookDesign:"band_journal",bookW:110,bookH:210,journalBands:3,journalInserts:3,elasticW:3.5,journalClosure:true,journalPocket:false,penLoop:false,color:"#4a2e1c",finish:"smooth",patina:35,thick:1.6,open:150,bookConfirmed:true}}]
 };
 function rrPath2(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
 function refArt(x,W,H,r,fam){
@@ -3114,6 +3255,7 @@ htm("refsGrid",list.map(r=>{
 let did="book_cover";
 if(fam==="case")did=r.p.design;
 else if(fam==="card")did=r.p.cardDesign;
+else if(fam==="book")did=r.p.bookDesign||"book_cover";
 return '<div class="ref" data-n="'+r.n+'"><div class="ra"><canvas width="480" height="360"></canvas><span class="ph2">эскиз</span></div><div class="rb"><h4>'+r.title+'</h4><p>'+r.desc+'</p><div class="rt"><i>'+reg[did][0]+'</i><i>'+r.p.finish+'</i></div><div class="row"><button class="btn brass sm grow apply">Применить</button></div></div></div>';
 }).join(""));
 qa(".ref").forEach(c=>{
@@ -3589,6 +3731,62 @@ const back=raw.find(p=>p.id==="back")||raw[0];
 const wrapP=raw.find(p=>p.id==="wrap");
 const rad=Math.min(.008,W*.06,H*.06);
 const panelRad=(w,h)=>Math.min(.006,Math.min(w,h)/5);
+if(wrapP&&M.journal){
+const J=journalInfo();
+const spine=J.spine/1000,panelW=J.panelW/1000,stack=J.stack/1000,insT=J.insT/1000;
+const theta=(op-180)*DEG,gClose=(1-Math.cos(theta))/2,gOpen=1-gClose;
+const elasticMat=track(new T3.MeshStandardMaterial({color:0x191613,roughness:.6,metalness:.04}));
+const paperMat=track(new T3.MeshStandardMaterial({color:0xf3ecdb,roughness:.92}));
+const left=new T3.Group();group.add(left);left.position.set(-panelW/2-spine/2,0,0);
+panel(panelW,H,t,lm,left,panelRad(panelW,H)*.8);
+if(sd){const l=panel(panelW-.006,H-.006,liningT()/1000,sd,left,panelRad(panelW,H)*.7);l.position.z=-t/2-liningT()/2000}
+const piv=new T3.Group();group.add(piv);piv.position.set(spine/2,0,0);
+const right=new T3.Group();piv.add(right);
+right.position.set(panelW/2,0,-(t+.0008+stack*gClose));
+panel(panelW,H,t,lm,right,panelRad(panelW,H)*.8);
+if(sd){const l=panel(panelW-.006,H-.006,liningT()/1000,sd,right,panelRad(panelW,H)*.7);l.position.z=-t/2-liningT()/2000}
+piv.rotation.y=theta;
+const spm=new T3.Mesh(track(new T3.BoxGeometry(spine,H,t+stack*gClose)),lm2);spm.position.set(0,0,-t/2+stack*gClose/2);spm.castShadow=true;spm.receiveShadow=true;group.add(spm);
+const insW=J.cardW/1000,insH=J.cardH/1000;
+const insG=new T3.Group();group.add(insG);
+insG.position.set(-J.panelW/2000+panelW*gOpen,0,0);
+const insCols=[0x4a6076,0x7a4a3a,0x3f6656,0x6a5a3a];
+for(let i=0;i<J.nI;i++){
+const zc=t/2+insT*(i+.5);
+const pg=new T3.Mesh(track(new T3.BoxGeometry(insW-.004,insH-.003,insT*.72)),paperMat);pg.position.set(0,0,zc);pg.castShadow=true;pg.receiveShadow=true;insG.add(pg);
+const covMat=track(new T3.MeshStandardMaterial({color:insCols[i%insCols.length],roughness:.72}));
+const c1=new T3.Mesh(track(new T3.BoxGeometry(insW,insH,insT*.14)),covMat);c1.position.set(0,0,zc-insT*.43);c1.castShadow=true;insG.add(c1);
+const c2=new T3.Mesh(track(new T3.BoxGeometry(insW,insH,insT*.14)),covMat);c2.position.set(0,0,zc+insT*.43);c2.castShadow=true;insG.add(c2);
+}
+for(let i=0;i<J.nB;i++){
+const y1=J.holes[i*2].y,y2=J.holes[i*2+1].y,ry=Math.max(.02,((y2-y1)/2)/1000),yc=H/2-((y1+y2)/2)/1000;
+const band=new T3.Mesh(track(new T3.TorusGeometry(.02,.0014,8,40)),elasticMat);
+band.scale.set(1,ry/.02,1.5);band.position.set(insG.position.x,yc,t/2+stack+.0016);band.castShadow=true;group.add(band);
+}
+if(S.journalClosure){
+const cx=panelW/2-0.012;
+const top=new T3.Mesh(track(new T3.BoxGeometry(.0024,H+.002,.0012)),elasticMat);top.position.set(cx,0,t/2+.0008);right.add(top);
+const bot=new T3.Mesh(track(new T3.BoxGeometry(.0024,H+.002,.0012)),elasticMat);bot.position.set(cx,0,-t/2-.0008);right.add(bot);
+const edg=new T3.Mesh(track(new T3.BoxGeometry(.0024,H+.002,t+.0032)),elasticMat);edg.position.set(panelW/2+.0009,0,0);right.add(edg);
+}
+const pocketP=raw.find(p=>p.id==="pocket");
+if(pocketP){
+const pw=(pocketP.w-2*M.seam)/1000,ph=(pocketP.h-2*M.seam)/1000;
+const pk=panel(pw,ph,t*.5,lm2,left,panelRad(pw,ph)*.6);
+pk.position.set(0,-H/2+ph/2+.006,t/2+t*.25+.0006);
+projectMarks(pocketP,pw,ph,t*.25+.0006,pk,false);
+}
+if(S.penLoop){
+const pd=(S.penDia||14)/1000;
+const loop=new T3.Mesh(track(new T3.TorusGeometry(pd/2+.0018,.0032,10,26)),lm2);
+loop.rotation.x=Math.PI/2;loop.position.set(-panelW*.36,-H*.12,t*1.35);loop.castShadow=true;left.add(loop);
+const penMat=track(new T3.MeshStandardMaterial({color:0x21324a,metalness:.55,roughness:.35}));
+const pen=new T3.Mesh(track(new T3.CylinderGeometry(pd/2,pd/2,.145,18)),penMat);
+pen.position.copy(loop.position);pen.castShadow=true;left.add(pen);
+}
+frameModel(panelW*2+spine,H,Math.max(D,t+stack));
+return;
+}
 if(wrapP){
 const spineMm=isBook()?M.spine:Math.max(4,M.depth+2*S.thick);
 const spine=spineMm/1000;
@@ -4720,8 +4918,9 @@ applyTheme();applyLightPreset();
 hid("casePanel",S.family!=="case");
 hid("cardPanel",S.family!=="card");
 hid("bookPanel",S.family!=="book");
-const isRing=isBook()&&S.bookDesign==="ring_cover";
-hid("ringPanel",!isRing);hid("bookDDim",isRing);hid("penDiaRow",!S.penLoop);hid("bookFmtRow",isRing);
+const isRing=isBook()&&S.bookDesign==="ring_cover",isJournal=isBook()&&S.bookDesign==="band_journal";
+hid("ringPanel",!isRing);hid("journalPanel",!isJournal);hid("bookDDim",isRing||isJournal);hid("penDiaRow",!S.penLoop);hid("bookFmtRow",isRing);hid("bookmarkRow",isJournal);
+txt("bookFmtLbl",isJournal?"Формат вставки":"Формат книги");
 if(isBook()&&!isRing){let bfk="";Object.keys(BOOK_FORMATS).forEach(k=>{const f=BOOK_FORMATS[k];if(f&&Math.abs(f[1]-S.bookW)<.5&&Math.abs(f[2]-S.bookH)<.5)bfk=k});val("bookFormat",bfk)}
 hid("commonDims",isBook());
 hid("pocketPanel",S.family!=="case");
@@ -4729,19 +4928,19 @@ hid("lock",r);hid("asmLock",r);
 renderInv();
 txt("chInv",invTitle());
 let msg="Нужно выбрать модель/формат и конструкцию.";
-if(isBook())msg=isRing?"Задайте размеры блокнота (или формат), настройте кольца и подтвердите размер, затем выберите конструкцию.":"Задайте размеры книги и подтвердите их, затем выберите конструкцию.";
+if(isBook())msg=isRing?"Задайте размеры блокнота (или формат), настройте кольца и подтвердите размер, затем выберите конструкцию.":(isJournal?"Задайте формат вставок (или размеры), число резинок и вставок, подтвердите размер и выберите «Журнал на резинках».":"Задайте размеры книги и подтвердите их, затем выберите конструкцию.");
 else if(isCard())msg="Задайте количество карт и выберите конструкцию картхолдера.";
 txt("lockMsg",msg);
 txt("chFamily",famName());
 if(r){
-if(isBook())txt("chDims",S.bookDesign==="ring_cover"?fmt(S.bookW)+"×"+fmt(S.bookH)+" · Ø"+fmt(S.ringD):fmt(S.bookW)+"×"+fmt(S.bookH)+"×"+fmt(S.bookD));
+if(isBook())txt("chDims",S.bookDesign==="ring_cover"?fmt(S.bookW)+"×"+fmt(S.bookH)+" · Ø"+fmt(S.ringD):(isJournal?fmt(S.bookW)+"×"+fmt(S.bookH)+" · "+S.journalBands+" рез. · "+S.journalInserts+" вст.":fmt(S.bookW)+"×"+fmt(S.bookH)+"×"+fmt(S.bookD)));
 else txt("chDims",fmt(S.A)+"×"+fmt(S.B)+"×"+fmt(S.C));
 }else txt("chDims","—");
 txt("chThick",fmt(S.thick)+" мм");
 txt("chEdge",r?edgeLabel(useGus()):"—");
 if(r){
 let hud="<b>"+designName()+"</b> · "+edgeLabel(useGus())+" · кожа "+fmt(S.thick)+" мм · ";
-if(isBook())hud+=S.bookDesign==="ring_cover"?fmt(S.bookW)+"×"+fmt(S.bookH)+" мм · кольца Ø"+fmt(S.ringD):fmt(S.bookW)+"×"+fmt(S.bookH)+"×"+fmt(S.bookD)+" мм";
+if(isBook())hud+=S.bookDesign==="ring_cover"?fmt(S.bookW)+"×"+fmt(S.bookH)+" мм · кольца Ø"+fmt(S.ringD):(isJournal?fmt(S.bookW)+"×"+fmt(S.bookH)+" мм · "+S.journalBands+" рез. · "+S.journalInserts+" вст.":fmt(S.bookW)+"×"+fmt(S.bookH)+"×"+fmt(S.bookD)+" мм");
 else hud+=fmt(S.A)+"×"+fmt(S.B)+"×"+fmt(S.C)+" мм";
 htm("hudDims",hud);
 }else txt("hudDims","Выберите параметры");
@@ -4752,7 +4951,7 @@ const fit=S.ease>=(isCard()?1:2);
 const fb=el("fitBadge");
 if(fb){
 fb.className="badge "+((fit||isBook())?"ok":"warn");
-fb.textContent=isBook()?(isRing?"✓ Обложка блокнота строится по размерам и кольцам":"✓ Обложка строится по размерам книги"):((fit?"✓ Входит свободно":"! Плотная посадка")+" · припуск "+fmt(S.seam)+" мм");
+fb.textContent=isBook()?(isRing?"✓ Обложка блокнота строится по размерам и кольцам":(isJournal?"✓ Журнал строится по формату вставок и числу резинок":"✓ Обложка строится по размерам книги")):((fit?"✓ Входит свободно":"! Плотная посадка")+" · припуск "+fmt(S.seam)+" мм");
 }
 const g=useGus(),lim=flatLimit();
 const pill=el("edgePill");
@@ -4760,13 +4959,14 @@ if(pill){
 if(isBook()){pill.textContent="Не применяется";pill.className="edge-pill flat"}
 else{pill.textContent=edgeLabel(g);pill.className="edge-pill "+(g?"gus":"flat")}
 }
-txt("edgeNums",isBook()?(isRing?("корешок "+fmt(S.ringD+2*(S.thick+S.ringBoard)+4)+" мм"):("корешок "+fmt(S.bookD+2*S.thick+4)+" мм")):("C "+fmt(S.C)+" / предел "+fmt(lim)+" мм"));
-const scaleMax=Math.max(lim*1.8,(isBook()?S.bookD:S.C)*1.15,isCard()?12:20);
-const ef=el("edgeFill");if(ef)ef.style.width=clamp((isBook()?S.bookD:S.C)/scaleMax*100,2,100)+"%";
+const bookThick=isBook()?(isJournal?journalInfo().spine:S.bookD):S.C;
+txt("edgeNums",isBook()?(isRing?("корешок "+fmt(S.ringD+2*(S.thick+S.ringBoard)+4)+" мм"):(isJournal?("корешок "+fmt(bookThick)+" мм"):("корешок "+fmt(S.bookD+2*S.thick+4)+" мм"))):("C "+fmt(S.C)+" / предел "+fmt(lim)+" мм"));
+const scaleMax=Math.max(lim*1.8,(isBook()?bookThick:S.C)*1.15,isCard()?12:20);
+const ef=el("edgeFill");if(ef)ef.style.width=clamp((isBook()?bookThick:S.C)/scaleMax*100,2,100)+"%";
 const em=el("edgeMark");if(em)em.style.left=clamp((isBook()?100:lim)/scaleMax*100,0,100)+"%";
 txt("edgeNote",edgeNoteText());
 let eh="Авто: кромка только при толщине выше предела гибкости кожи.";
-if(isBook())eh="Для обложек книг боковина не используется — корешок входит в развёртку.";
+if(isBook())eh=isJournal?"Журнал на резинках: обложка цельная, корешок — мягкий сгиб; боковина не используется.":"Для обложек книг боковина не используется — корешок входит в развёртку.";
 else if(isCard())eh="Авто: кромка при толстом стеке. Молния и аккордеон всегда с боковиной. Паспорт РБ — только вкладыш в крупных конструкциях.";
 txt("edgeHint",eh);
 qa("#segEdge button").forEach(b=>{b.classList.toggle("on",b.dataset.edge===S.edgeMode);b.disabled=isBook()});
@@ -4791,6 +4991,8 @@ atr("penLoopToggle","aria-checked",String(S.penLoop));
 val("penDia",S.penDia);txt("penDiaOut","Ø"+fmt(S.penDia)+" мм");dis("penDia",!S.penLoop);
 val("ringD",S.ringD);txt("ringDOut","Ø"+fmt(S.ringD)+" мм");
 val("ringCnt",S.ringCnt);val("ringSp",S.ringSp);val("ringGap",S.ringGap);val("ringBoard",S.ringBoard);val("ringPreset",S.ringPreset);dis("ringGap",S.ringCnt%2===1);
+val("journalBands",S.journalBands);val("journalInserts",S.journalInserts);val("elasticW",S.elasticW);
+atr("journalClosureToggle","aria-checked",String(S.journalClosure));atr("journalPocketToggle","aria-checked",String(S.journalPocket));
 let rfk="custom";["a4","a5","a6","b5","b6","personal","pocket"].forEach(k=>{const f=RING_FORMATS[k];if(f&&Math.abs(f[1]-S.bookW)<.5&&Math.abs(f[2]-S.bookH)<.5)rfk=k});val("ringFormat",rfk);
 const ri=el("ringInfo");
 if(ri){
@@ -4802,6 +5004,9 @@ if(bi){
 if(isRing){
 const rp=ringPositions(S.ringCnt,S.ringSp,S.ringGap),span=rp.length>1?rp[rp.length-1]-rp[0]:0;
 bi.textContent="Блокнот "+fmt(S.bookW)+"×"+fmt(S.bookH)+" мм · корешок "+fmt(S.ringD+2*(S.thick+S.ringBoard)+4)+" мм · клапан "+fmt(clamp(S.bookW*.3,32,64))+" мм · кольца "+S.ringCnt+" × Ø"+fmt(S.ringD)+" мм (размах "+fmt(span)+" мм)"+(S.bookConfirmed?"":" · подтвердите размер");
+}else if(isJournal){
+const J=journalInfo();
+bi.textContent="Вставка "+fmt(S.bookW)+"×"+fmt(S.bookH)+" мм × "+J.nI+" шт · обложка "+fmt(J.WW)+"×"+fmt(J.HH)+" мм · корешок "+fmt(J.spine)+" мм · "+plural(J.nB,"резинка","резинки","резинок")+" шириной "+fmt(J.ew)+" мм (отверстия Ø"+fmt(J.dEl)+")"+(S.journalClosure?" · замыкающая резинка ~"+fmt(J.closLen)+" мм":"")+(S.journalPocket?" · карман "+fmt(J.pocketW)+"×"+fmt(J.pocketH)+" мм":"")+(S.bookConfirmed?"":" · подтвердите размер")+(J.holeFits?"":" · ⚠ резинки не помещаются по высоте");
 }else{
 const spine=S.bookD+2*S.thick+4,flap=clamp(S.bookW*.45,42,78);
 bi.textContent="Корешок "+fmt(spine)+" мм · клапан "+fmt(flap)+" мм · подгибка 18 мм · посадка +4 по ширине, +6 по высоте · закладка "+(S.bookmark?"включена":"выключена")+(S.bookConfirmed?"":" · подтвердите размер");
@@ -5094,6 +5299,11 @@ const p={};p[k]=Math.round(S[k]+d);p.bookConfirmed=false;set(p);
 });
 on("bookmarkToggle","click",()=>set({bookmark:!S.bookmark}));
 on("penLoopToggle","click",()=>set({penLoop:!S.penLoop}));
+on("journalClosureToggle","click",()=>set({journalClosure:!S.journalClosure}));
+on("journalPocketToggle","click",()=>set({journalPocket:!S.journalPocket}));
+on("journalBands","change",e=>set({journalBands:clamp(Math.round(nv(e.target.value,2)),1,4)}));
+on("journalInserts","change",e=>set({journalInserts:clamp(Math.round(nv(e.target.value,2)),1,4)}));
+on("elasticW","change",e=>set({elasticW:clamp(nv(e.target.value,4),2,10)}));
 on("penDia","input",e=>set({penDia:+e.target.value},true));
 on("ringFormat","change",e=>{const f=RING_FORMATS[e.target.value];if(!f)return;set({bookW:f[1],bookH:f[2],bookConfirmed:true})});
 on("bookFormat","change",e=>{const f=BOOK_FORMATS[e.target.value];if(!f)return;set({bookW:f[1],bookH:f[2],bookConfirmed:false});toast("Формат "+f[0]+" · "+f[1]+"×"+f[2]+" мм — подтвердите размер")});
